@@ -28,7 +28,7 @@ sources:
   - original field notes (2026-10 to 2026-11)
   - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-11-30)
   - RoDesigner kit pack `fx`, release 0.1.76: `docs/FX.md` section 0.1 and the function list of `FxLayers` (read 2026-12-02, not run by us); two engine measurements relayed by RoDesigner the same day (a streak's axis under `VelocityParallel`, a flash cut by the floor)
-  - RoDesigner particle texture effects lab, 2026-12-10 (a rift, a nebula and a sword cut on the `ParticleTextureEffects` Studio beta in Studio 0.750, Edit mode and Play, our own pictures painted in Python; the engine facts of section 3o measured there; not run in a live client or on a phone) and DevForum t/5016333 (published games draw the particle without the effects; no client date as of 2026-12-09)
+  - RoDesigner particle texture effects lab, 2026-12-10 (a rift, a nebula and a sword cut, then a second batch of eight looks with events of plain emitters, on the `ParticleTextureEffects` Studio beta in Studio 0.750, Edit mode and Play, our own pictures painted in Python; the engine facts of section 3o measured there; not run in a live client or on a phone) and DevForum t/5016333 (published games draw the particle without the effects; no client date as of 2026-12-09)
 ---
 
 # Game feel: audio, effects, lighting
@@ -1545,12 +1545,12 @@ Crystal pictures sat at `Brightness` 1.3-2.4 and the white masses at 6-7 (their 
 
 ## 3o. Particle texture effects (Studio beta): a burning edge and a window onto another space (rift, nebula, sword cut)
 
-Three beta property groups on `ParticleEmitter` draw what a plain particle cannot: `AlphaErosion` eats the picture away from its lowest alpha up, a warp map pushes the picture around so its edge shimmers (`WarpEnabled`, `WarpContent`), and a second picture drawn inside the particle can hold still in the world while the particle moves (`DetailEnabled`, `DetailContent`). This section is the method behind three looks built on them: a tear in space that rises like smoke with a still crimson space seen through it (rift), the same tear onto a night sky (nebula), and a sword cut drawn as a hairline that opens into a lens, shimmers and thins out like smoke (cut). Build order:
+Three beta property groups on `ParticleEmitter` draw what a plain particle cannot: `AlphaErosion` eats the picture away from its lowest alpha up, a warp map pushes the picture around so its edge shimmers (`WarpEnabled`, `WarpContent`), and a second picture drawn inside the particle can hold still in the world while the particle moves (`DetailEnabled`, `DetailContent`). This section is the method behind three looks built on them: a tear in space that rises like smoke with a still crimson space seen through it (rift), the same tear onto a night sky (nebula), and a sword cut drawn as a hairline that opens into a lens, shimmers and thins out like smoke (cut). A second batch (a gate, breaking glass, a black hole, lightning, a burning hole, claw marks, a circle on the ground, an eye) added how the picture orders a shape, the curve as the animation and the event round each look. Build order:
 
 1. Tell the user the limits below before anything else: today the result is for Studio previews and clips, not for a live game.
 2. Paint your own pictures (a base shape whose alpha is a height, one smooth warp map, an opaque detail tile), look at what erosion leaves on a sheet, then upload them to the account or group that owns the game (uploads are permanent: ask first).
 3. Build one look as three layers (glow, rim, body) on one 0.05-stud part, all emitted in the same frame with one picture, one warp map and one erosion curve shifted per layer (recipe 1). Tune the erosion curve first, then the warp, then the colours.
-4. Give the body the detail picture and the window scroll (recipe 2), then the motion: a stream of fixed variants (recipe 3) or a stroke with a flash (recipe 4).
+4. Give the body the detail picture and the window scroll (recipe 2), then the motion: a stream of fixed variants (recipe 3) or a stroke with a flash (recipe 4). Then the event round it, so the look says what it is (recipe 5).
 5. Capture it in Studio with the beta on and with it off, and go through the check list at the end.
 
 **Limits, state them to the user first.**
@@ -1560,7 +1560,7 @@ Three beta property groups on `ParticleEmitter` draw what a plain particle canno
 - Not measured or checked yet: what these looks show in a live client; their cost on a phone (one piece is about 25 stacked quads of 16-20 studs); whether uploaded image ids draw in a game owned by another account. Keep the PNG files and the upload step with the effect, not only the ids.
 - The engine API reference listed none of these properties on 2026-12-10: every name below is spelled as it ran in Studio 0.750.
 
-Evidence: built and measured in Studio 0.750 with the beta on, 2026-12-10, in Edit mode and Play, on a stage with a dark slate floor (46, 52, 64) and a camera fixed 38 studs away at `FieldOfView` 40, the looks 8.6-11.6 studs above the floor. Our own pictures, painted in Python (numpy and Pillow). Recorded version by version at 60 fps. Not run in a live client, on a phone, or in a game owned by another account.
+Evidence: built and measured in Studio 0.750 with the beta on, 2026-12-10, in Edit mode and Play, on a stage with a dark slate floor (46, 52, 64) and a camera fixed 38 studs away at `FieldOfView` 40, the looks 8.6-11.6 studs above the floor. Our own pictures, painted in Python (numpy and Pillow). Recorded version by version at 60 fps. The second batch: the same floor, a camera 37-38 studs away, the looks 10 studs up (the lightning 12.1 so its feet land, the circle on the ground 0.25); its counts are read from the build. Not run in a live client, on a phone, or in a game owned by another account.
 
 **Engine facts.**
 
@@ -1574,6 +1574,8 @@ Evidence: built and measured in Studio 0.750 with the beta on, 2026-12-10, in Ed
 | `Squash` | positive = taller and narrower | measured, Studio 0.750, 2026-12-10 |
 | Warp map | R and G push, 0.5 = no push; 256 px; low bands only | measured, Studio 0.750, 2026-12-10 |
 | `Emit` | works in Edit mode; a newly uploaded picture needs a few seconds before it draws | measured, Studio 0.750, 2026-12-10 |
+| `DetailRotSpeed` | a `NumberRange`, like `RotSpeed`; a fixed value turns the detail picture inside the shape (ours -80 on a spiral seen through a round gate). Unit and direction not measured | seen on a recording, Studio 0.750, 2026-12-10 |
+| Flat on the ground | `Orientation` VelocityPerpendicular with `Speed` 0.01 and `EmissionDirection` Top: the quad lies flat (a circle on the ground, a scar, a ground ring), ours 0.25-0.35 studs over the floor | seen on a recording, Studio 0.750, 2026-12-10 |
 
 **Pictures to paint.** Ours were painted with numpy and Pillow from periodic noise (a filtered random spectrum), so the noise tiles. 512 x 512 px RGBA unless said.
 
@@ -1584,6 +1586,18 @@ Evidence: built and measured in Studio 0.750 with the beta on, 2026-12-10, in Ed
 | Cut | a leaning lens with pointed ends; its alpha highest on the spine near the start, so a falling erosion first leaves a hairline from the start to the end (the stroke), then opens the lens | start at (0.68, 0.07) of the picture (upper right), end at (0.33, 0.93) (lower left), a soft bow; half width 0.082 x sin(pi t)^0.8 along the stroke t; height across^0.75 x (1 - 0.24 t); outside it a blurred copy of the shape (5 px) kept under 0.5 as the skirt |
 | Warp map (`WarpContent`) | 256 px. R and G 0.5 plus a smooth push, B 0.5, alpha 1. Smooth swirls: low bands and a moderate range, not the full 0-1 range | R and G each 0.5 + 0.16 x band-limited noise at about 2.6 cycles across, two seeds. One map for every layer of every look |
 | Detail tile (`DetailContent`) | opaque and tileable, colour in RGB, with mid-bright shapes of its own: clouds, veins or filaments, stars. A dark picture under a dark body colour reads as plain black | one lab tile of ours: clouds from smooth noise; filaments where two other noises cross their middle (thin ridges); stars on about 0.15% of the pixels, each a soft 3 x 3 dot; a floor of 0.18 so nothing is black; the hue from one more noise. A grey copy of the same tile takes the emitter's colour instead |
+
+**The order of appearance comes from the picture.** Erosion leaves the highest alpha first, so the height field decides the order in which a shape appears as the curve falls, and the reverse order in which it goes as the curve climbs back (this follows from the erosion fact; the orders below were seen on recordings, Studio 0.750, 2026-12-10):
+
+| Height field in the base picture | What a falling erosion draws | Used for |
+|---|---|---|
+| highest at the centre, falling to the rim | a point that grows into a disc | a gate, a black hole, a burning hole (with noise added) |
+| lines higher than the cells between them | the cracks, then the pieces open | glass that breaks |
+| strokes painted a step lower each, each also falling along its length | one stroke after another, each from its start | three claw marks; a lightning trunk before its side trunks and branches |
+| falling with the angle round the centre | a circle drawn like a clock hand | a circle on the ground |
+| highest on a horizontal line, falling above and below it | a slit that parts | eyelids |
+
+Leave a gap in alpha between two steps where the curve can hold: the glass's crack lines peak above alpha 0.8 and its cells stay under it, so a hold at 0.8 shows the cracks alone before the break. The preview sheet below shows the order before any upload.
 
 A base shape and its preview sheet (what each erosion value leaves):
 
@@ -1616,6 +1630,19 @@ for e in (0.6, 0.72, 0.85):  # what erosion e leaves: alpha > e
 | Body | 0.05 / 0.045 / 0.045 higher: a smaller shape | 14 | alpha blended, `LightEmission` 0 | (235, 225, 225) / (205, 205, 235) / (225, 210, 245); `ZOffset` 0.06; carries the detail picture | covers the rim's light inside, so the rim shows only as a band round it |
 
 Stacking is what makes the edge crisp: one particle's edge is a soft ramp (the fact table), many copies of one shape in one place are not. A body count of 4 read as smoke. The body's tint is pale (205-235 per channel) so the detail picture shows in its own colours.
+
+**The curve is the animation.** A look is one `Emit`; everything it does on screen comes from its `AlphaErosion` keypoints and its warp over the `Lifetime`. Curve shapes from the second batch (seen on recordings at 60 fps, Studio 0.750, 2026-12-10):
+
+| Curve | Reads as | Ours |
+|---|---|---|
+| falls, then holds | opens and stays | the hold value picks how much of the picture shows |
+| a hairline stage, then a sharp drop | a crack that snaps open | lightning: a hairline within 0.02 s, then a drop of 0.34 in the next 0.03 s; glass: the cracks, a hold, then a drop of 0.24 in 0.06 s |
+| back and forth after opening | a flicker (lightning) | four swings shrinking from 0.2 to 0.05 over about 0.7 s |
+| down, up to almost closed (0.97), down again | a blink | about 0.55 s from open to open |
+| climbs back to 0.995-1 with the warp kept low | closes the way it opened, in the reverse of the height order: a hole heals, a crack shuts like a seam | glass and a burning hole end at 0.995; the lightning shuts in 0.42 s at warp 0.03, branches first, then the trunk from its foot up |
+| climbs to 1 under a warp rising to 1.6-1.9 | frays and thins out like smoke | the cut of recipe 4, the claw marks, the circle on the ground |
+
+A layer whose erosion sits below the curve (a glow or an aura: a positive offset) still keeps every pixel whose alpha is above 1 minus its offset when the curve reaches 1, so it never closes by erosion alone. Fade it out with `Transparency` keypoints while the shape shuts (ours start with the close and reach 1 a little before it ends). Without the fade a fat ghost of the lightning's trunk stayed after the crack had shut, until the particle died (seen on a 30 fps strip, Studio 0.750, 2026-12-10).
 
 **Recipe 2: the inside stays still (a window onto another space).** On the body layer:
 
@@ -1662,14 +1689,50 @@ e.Parent = part -- 0.05-stud anchored part, Transparency 1; Glow and Rim sit on 
 e:Emit(14) -- in the same frame as the Glow's Emit(1) and the Rim's Emit(10)
 ```
 
+**Recipe 5: give the look an event (a shape alone does not say what it is).** On the second batch's recordings, looks that only appeared and went did not say what they were ("cannot tell what it is"). Each was rebuilt as the texture-effect core plus plain emitters (no warp, no erosion) started by the same cast, each on a delay or a rate window (seen on recordings, Studio 0.750, 2026-12-10).
+
+- The event tells what happened. Glass breaks: a flash and shards that fly out and fall with gravity, drag and spin. A gate or a black hole: streaks fall INTO it from all round while it is open; the black hole ends in a flash and an expanding ring as it collapses. Lightning: sky flashes, then where each trunk meets the ground a flash, sparks, fast streaks, a flat scar and a ring. A circle on the ground: a flash, a pillar of light and motes rising over it once the drawing is complete. An eye: a ring pulse goes out as it stares.
+- Hosts, each a small anchored invisible part placed when the look is built: a ring of parts on a circle in the plane the camera sees the look in (our camera was fixed), each turned to the centre and emitting from its Front face (the snippet); a box the size of an area (particles are born anywhere inside the part); an offset point, such as the ground under a lightning foot.
+- Time each event to a key of the curve: the burst on the drop, the inflow while the curve holds open, the cast flash as the drawing completes, a pulse just after the eye opens, the collapse burst as the curve closes.
+- Streaks: `Orientation` VelocityParallel, and `Speed` x `Lifetime` about the ring's radius minus the look's, so each streak dies on the rim (computed from the build). Event sprites at `ZOffset` 0.2 draw in front of the look; a sky flash at -0.5 behind it.
+- Height: hold the look above the floor by more than it reaches down: half its quad (`Size` studs) and its lowest host (a ring's radius). Ours stood 10 studs up with rings of 8.8 and 10.5 studs: the larger ring's lowest host sat 0.5 studs inside the floor (not checked on screen). A circle on the ground needs free height above it for its pillar. A look that must touch the ground (lightning) goes (v - 0.5) x 2 x `Size` studs up, v being its feet's height in the picture from the top (0-1).
+
+A ring of hosts that sends streaks into a look from `on` to `off` seconds after its cast:
+
+```lua
+-- n hosts round a look that faces a fixed camera along Z; each emits from its Front face toward the centre
+local function inflow(centre: Vector3, n: number, radius: number, rim: number, tex: string, on: number, off: number)
+	local set = {}
+	for i = 1, n do
+		local a = (i - 1) / n * 2 * math.pi
+		local host = Instance.new("Part")
+		host.Anchored, host.CanCollide, host.CanQuery, host.Transparency = true, false, false, 1
+		host.Size, host.Parent = Vector3.new(0.05, 0.05, 0.05), workspace
+		host.CFrame = CFrame.lookAt(centre + Vector3.new(math.cos(a), math.sin(a), 0) * radius, centre)
+		local e = Instance.new("ParticleEmitter")
+		e.Texture, e.Rate, e.EmissionDirection = tex, 0, Enum.NormalId.Front -- a streak picture
+		e.Orientation, e.LightEmission, e.LightInfluence = Enum.ParticleOrientation.VelocityParallel, 1, 0
+		e.Lifetime, e.Speed = NumberRange.new(0.7), NumberRange.new((radius - rim) / 0.7) -- dies on the rim
+		e.SpreadAngle, e.Parent = Vector2.new(12, 12), host
+		table.insert(set, e)
+	end
+	task.delay(on, function() for _, e in set do e.Rate = 8 end end)
+	task.delay(off, function() for _, e in set do e.Rate = 0 end end)
+end
+```
+
 **Counts** (from the build, not a frame-cost measurement): a rift or nebula piece is 3 emitters and 25 particles; a stream of 5 variants is 5 parts and 15 emitters and keeps about 2 pieces (50 quads of 16 studs) alive; a cut is 4 emitters and 28 particles of 20 studs.
+Five looks of the second batch with their events (upper bounds read from the build; phone not measured): 6-18 emitters; 9-30 core quads of 15-17 studs stacked on one point; event bursts of 1-32 particles; rate windows (streaks falling in, rising motes) at up to about 46-69 particles alive (hosts x rate x the longest lifetime); a cast lasts 4.2-6.1 s.
 
 **Pitfalls met.**
 
 - A flat cut at a particle's bottom was the floor hiding the quad, not the texture: raise the emitter. Our stage held each look a little more than `Size` studs up (8.6 for `Size` 8, 11.6 for `Size` 10), so the 2 x `Size` quad cleared the floor.
 - Content the warp pushes past the quad's border is cut off flat: keep 8-12% empty margin in every picture.
 - A random range on `Rotation` or `WarpRotation`, or another picture or warp on one layer: the layers stop drawing one shape. A 1-stud part smears the stack. Vary a look with fixed variants (recipe 3).
-- A newly uploaded picture draws a few seconds late: wait before calling it missing.
+- A newly uploaded picture draws a few seconds late: wait before calling it missing. A newly uploaded detail picture drew white for about the first second of the first take, and a new or 1024 px base picture drew blank on its first cast: run one cast before recording (seen on recordings, Studio 0.750, 2026-12-10).
+- Thin additive lines turned white against a bright sky: draw lines mostly alpha-blended (`LightEmission` 0.1) and add a faint additive glow (one particle, `LightEmission` 1, `Transparency` 0.75) (seen on a recording, Studio 0.750, 2026-12-10).
+- Rigid looks keep the warp tiny: 0.04 on glass, 0.03 on lightning, 0.02-0.04 on a circle on the ground while it shows. A round gate stays round at 0.25-0.3 while open; on an earlier tall oval gate 0.5 made a potato (seen on recordings, Studio 0.750, 2026-12-10).
+- Tip: more layers on the same picture give an edge a character. A dark alpha-blended layer (`LightEmission` 0, `ZOffset` just under the others) 0.11 lower than the curve draws a burnt border round a hole; an additive layer 0.4 lower draws a halo, but only over a wide blurred skirt painted into the picture for it (ours blurred 26 px of 512 instead of 6). Both sit below the curve, so both need the closing fade (the curve block above).
 - Recording a Studio window in the background at 60 fps: emitter `TimeScale` 1/4 and every wait x 4, record 30 s, speed the clip up 4 times, and read its frame times for stalls before showing it (3k, "Watching an effect from an agent").
 
 **Check list.**
@@ -1684,6 +1747,8 @@ e:Emit(14) -- in the same frame as the Glow's Emit(1) and the Rim's Emit(10)
 | Edges | frozen frames through the life | a straight cut at the bottom (the floor) or at a side (no margin) |
 | The cut | a recording at 1/4 speed | no hairline before it opens; a white blob at the start (the flash's offset too big); an S instead of a lens (`WarpSize` too big) |
 | Without the beta | the same shot with the beta off (restart Studio) | the effect reads only with the beta on: a game that ships now needs its fallback look. Whether a live client draws what this shot shows is not checked |
+| The look says what it is | a real-speed recording shown without a title to someone who did not build it | they cannot name it: the shape only appears and goes; add the event (recipe 5) |
+| Nothing stays after it closes | frozen frames from the end of the close to the particle's death | a ghost of the shape: a layer below the curve without a `Transparency` fade |
 | The recording | its frame times | a gap over about 3 times the median: a stall, record again |
 
 ## 4. Lighting and atmosphere (docs)
