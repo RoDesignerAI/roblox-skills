@@ -1,6 +1,6 @@
 ---
 name: roblox-feel-audio-vfx
-description: "Use when adding or tuning game feel in Roblox: particles, beams, trails, hit feedback, screen shake, FOV kicks, hit stop, jump feel (coyote time, faster fall, short hop), screen flash and edge tint, vibration (haptics), coin fly-to-counter and other reward feedback layered per moment, in-game animation (Animator, priorities, animation events, emotes), lighting and atmosphere for mood, with mobile budgets and a checklist. Sound effects and music: roblox-audio. Also when a game feels flat or its effects feel simple, a jump feels floaty or a press just after walking off a ledge does nothing, effects are invisible or too heavy on phones or look thin and cheap next to concept art, an animation does not play, replicate or gets overridden, lighting looks washed out or too dark (also a night area that reads as a dark blob), bloom bleeds light everywhere, a night scene needs glow under a light budget or must match a concept's mood, the camera swings or shakes until players feel dizzy, when an effect needs a worked layer recipe (fire slash, hit impact, level-up aura), textures that work without uploads or a freeze-frame capture, when building a flashy skill cutscene (impact frames, dutch-angle shot list, lightning, energy sphere, debris, sound-effect lettering, flash cap), when rebuilding an effect from a reference clip (polygon seal with an orb, sky pillar), when fire or an explosion looks like pasted sprites or cotton balls, when a swirl should be a glowing mesh, when a fast sword cut's trail looks like a polygon, waves or a white blob, when something that flies (an arrow, a fireball, a magic bolt, a thrown item, something falling from the sky) needs a trail, a warning on the floor and an impact, when a trail breaks into dots at speed or an effect stays behind while its object moves, when an existing game needs a feel audit (every button, prompt, pickup, reward and refusal listed, scored and sorted by impact before anything is built), or when planning the 'feel' decision cards in roblox-game-pipeline stage 4."
+description: "Use when adding or tuning game feel in Roblox: particles, beams, trails, hit feedback, screen shake, FOV kicks, hit stop, jump feel (coyote time, faster fall, short hop), screen flash and edge tint, vibration (haptics), coin fly-to-counter and other reward feedback layered per moment, in-game animation (Animator, priorities, animation events, emotes), lighting and atmosphere for mood, with mobile budgets and a checklist. Sound effects and music: roblox-audio. Also when a game feels flat or its effects feel simple, a jump feels floaty or a press just after walking off a ledge does nothing, effects are invisible or too heavy on phones or look thin and cheap next to concept art, an animation does not play, replicate or gets overridden, lighting looks washed out or too dark (also a night area that reads as a dark blob), bloom bleeds light everywhere, a night scene needs glow under a light budget or must match a concept's mood, the camera swings or shakes until players feel dizzy, when an effect needs a worked layer recipe (fire slash, hit impact, level-up aura), textures that work without uploads or a freeze-frame capture, when building a flashy skill cutscene (impact frames, dutch-angle shot list, lightning, energy sphere, debris, sound-effect lettering, flash cap), when rebuilding an effect from a reference clip (polygon seal with an orb, sky pillar), when fire or an explosion looks like pasted sprites or cotton balls, when a swirl should be a glowing mesh, when a fast sword cut's trail looks like a polygon, waves or a white blob, when something that flies (an arrow, a fireball, a magic bolt, a thrown item, something falling from the sky) needs a trail, a warning on the floor and an impact, when a trail breaks into dots at speed or an effect stays behind while its object moves, when a particle should burn away with a crisp glowing edge or show a still picture inside it (the Studio beta texture effects Detail, Warp and AlphaErosion: a tear or a cut in space), when an existing game needs a feel audit (every button, prompt, pickup, reward and refusal listed, scored and sorted by impact before anything is built), or when planning the 'feel' decision cards in roblox-game-pipeline stage 4."
 last_reviewed: 2026-11-25
 sources:
   - https://create.roblox.com/docs/audio (objects, effects, assets)
@@ -28,6 +28,7 @@ sources:
   - original field notes (2026-10 to 2026-11)
   - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-11-30)
   - RoDesigner kit pack `fx`, release 0.1.76: `docs/FX.md` section 0.1 and the function list of `FxLayers` (read 2026-12-02, not run by us); two engine measurements relayed by RoDesigner the same day (a streak's axis under `VelocityParallel`, a flash cut by the floor)
+  - RoDesigner particle texture effects lab, 2026-12-10 (a rift, a nebula and a sword cut on the `ParticleTextureEffects` Studio beta in Studio 0.750, Edit mode and Play, our own pictures painted in Python; the engine facts of section 3o measured there; the last version approved by the owner on a recording; not run in a live client or on a phone) and DevForum t/5016333 (published games draw the particle without the effects; no client date as of 2026-12-09)
 ---
 
 # Game feel: audio, effects, lighting
@@ -1152,6 +1153,7 @@ The rules that the owner's verdicts and our test builds keep coming back to, in 
 | A reveal cutscene (a rare roll, an unlock, a title card) | 3e: its build order and rules come first |
 | Fire, an explosion or smoke at large size | 3g |
 | A floor that breaks, smoke that erodes | 3h |
+| A tear or cut in space, an edge that burns away, a still picture seen inside a particle (Studio beta texture effects: previews and clips only today) | 3o |
 | Copying a reference clip | 3f |
 | Camera shake, screen flash, hit stop, FOV | 3b |
 
@@ -1540,6 +1542,149 @@ Crystal pictures sat at `Brightness` 1.3-2.4 and the white masses at 6-7 (their 
 - Painted pictures show in Play and in a Play screenshot of a held clock; particles need a running clock.
 
 **Still different from the target**: its knots read as glassy domes with bright drawn outlines and dark insides, ours as fire with a white core in a faint shell; its white masses have sharper, more torn edges; it has more small sparkles and lens ghosts; a thin cold line it leaves round the arc while cooling had to be drawn at 0.06 studs and 50% (at 0.09 and 75% it read as a neon wire). Cost of the worked effect, counted in Studio: about 1,040 instances (120 billboards, 70 beams, 26 floor parts, 196 emitters), at most 59 beams and 39 billboards in use in one frame, sampled every frame over two casts at real speed; particles alive not counted; not profiled, one cast at a time.
+
+## 3o. Particle texture effects (Studio beta): a burning edge and a window onto another space (rift, nebula, sword cut)
+
+Three beta property groups on `ParticleEmitter` draw what a plain particle cannot: `AlphaErosion` eats the picture away from its lowest alpha up, a warp map pushes the picture around so its edge shimmers (`WarpEnabled`, `WarpContent`), and a second picture drawn inside the particle can hold still in the world while the particle moves (`DetailEnabled`, `DetailContent`). This section is the method behind three looks built on them: a tear in space that rises like smoke with a still crimson space seen through it (rift), the same tear onto a night sky (nebula), and a sword cut drawn as a hairline that opens into a lens, shimmers and thins out like smoke (cut). Build order:
+
+1. Tell the user the limits below before anything else: today the result is for Studio previews and clips, not for a live game.
+2. Paint your own pictures (a base shape whose alpha is a height, one smooth warp map, an opaque detail tile), look at what erosion leaves on a sheet, then upload them to the account or group that owns the game (uploads are permanent: ask first).
+3. Build one look as three layers (glow, rim, body) on one 0.05-stud part, all emitted in the same frame with one picture, one warp map and one erosion curve shifted per layer (recipe 1). Tune the erosion curve first, then the warp, then the colours.
+4. Give the body the detail picture and the window scroll (recipe 2), then the motion: a stream of fixed variants (recipe 3) or a stroke with a flash (recipe 4).
+5. Capture it in Studio with the beta on and with it off, and go through the check list at the end.
+
+**Limits, state them to the user first.**
+
+- Studio beta only: beta feature id `ParticleTextureEffects`, off by default; restart Studio after switching it on. With the beta off the properties can be set and nothing changes on screen.
+- Published games currently draw the particle without the effects (DevForum t/5016333); no client release date was known on 2026-12-09. So today this is for Studio previews, clips and getting a look ready, not for a live game. An effect that must ship now needs a fallback look that reads without the texture effects (from 3g, 3i or 3n).
+- Not measured or checked yet: what these looks show in a live client; their cost on a phone (one piece is about 25 stacked quads of 16-20 studs); whether uploaded image ids draw in a game owned by another account. Keep the PNG files and the upload step with the effect, not only the ids.
+- The engine API reference listed none of these properties on 2026-12-10: every name below is spelled as it ran in Studio 0.750.
+
+Evidence: built and measured in Studio 0.750 with the beta on, 2026-12-10, in Edit mode and Play, on a stage with a dark slate floor (46, 52, 64) and a camera fixed 38 studs away at `FieldOfView` 40, the looks 8.6-11.6 studs above the floor. Our own pictures, painted in Python (numpy and Pillow). Recorded version by version; the last version was approved by the owner on a 60 fps recording. Not run in a live client, on a phone, or in a game owned by another account.
+
+**Engine facts.**
+
+| Fact | Value | Evidence |
+|---|---|---|
+| `AlphaErosion` e | alpha a becomes (a - e) / (1 - e). What is left always ramps from 0 at its edge to 1 where a is 1, so erosion alone never gives a crisp edge (recipe 1 makes one). What is left is where a > e | measured, Studio 0.750, 2026-12-10 |
+| Where particles are born | anywhere inside the emitter's part: a 1-stud part smears a stack emitted in one frame; use a 0.05-stud part | measured, Studio 0.750, 2026-12-10 |
+| Quad size | 2 x `Size` studs wide; it shows one detail tile at `DetailSize` 1. Section 3 has a ring texture about 1.05 x `Size` across, measured without the beta; the two are not reconciled, so check it on your own stage | measured, Studio 0.750, 2026-12-10 |
+| `DetailScrollSpeedX`, `DetailScrollSpeedY` | tiles per second; +Y moves the picture up, +X moves it left | measured, Studio 0.750, 2026-12-10 |
+| `DetailSize` 2 | magnifies the picture about its centre | measured, Studio 0.750, 2026-12-10 |
+| `Squash` | positive = taller and narrower | measured, Studio 0.750, 2026-12-10 |
+| Warp map | R and G push, 0.5 = no push; 256 px; low bands only | measured, Studio 0.750, 2026-12-10 |
+| `Emit` | works in Edit mode; a newly uploaded picture needs a few seconds before it draws | measured, Studio 0.750, 2026-12-10 |
+
+**Pictures to paint.** Ours were painted with numpy and Pillow from periodic noise (a filtered random spectrum), so the noise tiles. 512 x 512 px RGBA unless said.
+
+| Picture | What it must be | How ours were painted |
+|---|---|---|
+| Base shape (the particle's `Texture`) | RGB white, tinted by the emitter's `Color`. Alpha is a height field: the body in 0.5-1, a soft skirt under 0.5, so erosion 0.5 -> 1 sweeps the whole shape from its rim to its peak. Keep 8-12% empty margin: the warp pushes content past the quad's border and it is cut off flat | height = a radial falloff plus band-limited noise of about 3 cycles across plus a little of 6, times a soft mask that empties the border (the snippet below). A steep spectrum gave one potato; high bands and a full-range warp gave straight bars and mess |
+| Rift pieces (5) | one shape per picture, about half the quad, off its centre, so pieces emitted from one point land in different places (recipe 2) | the same height recipe with noise of 4.6 and 9 cycles across the whole quad, each shape round its own centre (up to 0.3 of the half width out) |
+| Cut | a leaning lens with pointed ends; its alpha highest on the spine near the start, so a falling erosion first leaves a hairline from the start to the end (the stroke), then opens the lens | start at (0.68, 0.07) of the picture (upper right), end at (0.33, 0.93) (lower left), a soft bow; half width 0.082 x sin(pi t)^0.8 along the stroke t; height across^0.75 x (1 - 0.24 t); outside it a blurred copy of the shape (5 px) kept under 0.5 as the skirt |
+| Warp map (`WarpContent`) | 256 px. R and G 0.5 plus a smooth push, B 0.5, alpha 1. Smooth swirls: low bands and a moderate range, not the full 0-1 range | R and G each 0.5 + 0.16 x band-limited noise at about 2.6 cycles across, two seeds. One map for every layer of every look |
+| Detail tile (`DetailContent`) | opaque and tileable, colour in RGB, with mid-bright shapes of its own: clouds, veins or filaments, stars. A dark picture under a dark body colour reads as plain black | one lab tile of ours: clouds from smooth noise; filaments where two other noises cross their middle (thin ridges); stars on about 0.15% of the pixels, each a soft 3 x 3 dot; a floor of 0.18 so nothing is black; the hue from one more noise. A grey copy of the same tile takes the emitter's colour instead |
+
+A base shape and its preview sheet (what each erosion value leaves):
+
+```python
+import numpy as np
+from PIL import Image
+N = 512
+def band(n, k0, width, seed):  # periodic noise with its energy round k0 cycles across
+    r = np.random.default_rng(seed)
+    fy = np.fft.fftfreq(n)[:, None] * n; fx = np.fft.fftfreq(n)[None, :] * n
+    spec = (r.normal(size=(n, n)) + 1j * r.normal(size=(n, n))) * np.exp(-((np.hypot(fx, fy) - k0) / width) ** 2)
+    a = np.real(np.fft.ifft2(spec)); return (a - a.mean()) / a.std()
+def height_to_alpha(h):  # body in 0.5..1, skirt 0..0.5 for h in -0.05..0
+    return np.clip(np.where(h > 0, 0.5 + 0.5 * np.clip(h, 0, 1), np.clip(1 + h / 0.05, 0, 1) * 0.5), 0, 1)
+y, x = np.mgrid[0:N, 0:N] / (N - 1) * 2 - 1
+r = np.hypot(x, y); edge = np.clip((0.95 - r) / 0.3, 0, 1) ** 0.7  # keeps the border empty
+h = 0.42 + 0.20 * (1 - r / 0.8) + 0.21 * band(N, 2.8, 1.3, 1) + 0.035 * band(N, 6, 2, 2)
+a = height_to_alpha(h * edge - (1 - edge) * 0.3)
+Image.fromarray((np.dstack([np.ones((N, N, 3)), a]) * 255 + 0.5).astype(np.uint8), "RGBA").save("base.png")
+for e in (0.6, 0.72, 0.85):  # what erosion e leaves: alpha > e
+    Image.fromarray(((a > e) * 255).astype(np.uint8)).save("cut_%.2f.png" % e)
+```
+
+**Recipe 1: a crisp glowing edge (every look).** Three emitters on one anchored, invisible 0.05-stud part, `Rate` 0, each fired with `Emit(count)` in the same frame. Every layer has the same base picture, the same warp map and warp values, a fixed `Rotation` and a fixed `WarpRotation` (a random range breaks the match), `LightInfluence` 0 and `Orientation` FacingCamera. Each layer's `AlphaErosion` is the look's curve moved by a fixed offset and clamped to 0-1:
+
+| Layer | Erosion against the curve | Count | Blend | Colour and the rest (rift / nebula / cut) | Job |
+|---|---|---|---|---|---|
+| Glow | 0.03 lower (0.035 on the rift): a slightly bigger shape | 1 | additive: `LightEmission` 1, `Brightness` 1.3 / 1.2 / 1.2 | (255, 24, 16) / (120, 130, 255) / (190, 90, 255); `Transparency` 0.4 / 0.5 / 0.5; `ZOffset` 0 | a soft coloured halo just outside the edge |
+| Rim | the curve itself | 10 / 8 / 10 | `LightEmission` 0.4 / 0.45 / 0.5, `Brightness` 4 / 2.4 / 3 | (255, 36, 28) / (235, 240, 255) / (240, 175, 255); `ZOffset` 0.03 | the bright edge: its stacked copies saturate on the ramp |
+| Body | 0.05 / 0.045 / 0.045 higher: a smaller shape | 14 | alpha blended, `LightEmission` 0 | (235, 225, 225) / (205, 205, 235) / (225, 210, 245); `ZOffset` 0.06; carries the detail picture | covers the rim's light inside, so the rim shows only as a band round it |
+
+Stacking is what makes the edge crisp: one particle's edge is a soft ramp (the fact table), many copies of one shape in one place are not. A body count of 4 read as smoke. The body's tint is pale (205-235 per channel) so the detail picture shows in its own colours.
+
+**Recipe 2: the inside stays still (a window onto another space).** On the body layer:
+
+- `DetailWarpStrength` 0, `DetailScrollSpeedX` 0, `DetailScrollSpeedY` = -`Speed` / (2 x `Size`). The quad is 2 x `Size` studs and shows one tile, and +Y moves the picture up, so this scroll cancels the particle's rise (-1.15 / 16 on the rift).
+- A constant `Size` (one value), no `Rotation`, every piece emitted from the same point (the 0.05-stud part), no jitter; otherwise the pieces' pictures do not line up where they overlap.
+- Pieces still land in different places because their shapes sit off-centre in a big quad (the rift pieces above).
+
+**Recipe 3: a rift that rises and keeps changing (a stream).**
+
+- The look built 5 times, each with its own piece picture and its own fixed `WarpRotation` (ours 0, 70, 160, 250 and 310 degrees), each on its own 0.05-stud part at the same place.
+- Emit them in turn every 2.2 s. `Lifetime` 4.4 s, `Speed` 1.15 up, `LockedToPart` false, `Size` 8 (a 16-stud quad). With the life twice the interval, two pieces are alive at a time: they open, drift up, join and tear apart.
+- `AlphaErosion` 0.97 -> 0.6 (at 18% of the life) -> 0.67 (at 50%) -> 1: it opens, holds, tears.
+- `BaseWarpStrength` 0.9 -> 2.0 over the life, `WarpSize` 1, `WarpScrollSpeedX` 0.08, `WarpScrollSpeedY` 0.16: a slow shimmer.
+- The nebula is the same shape data with the nebula colours above and a night-sky inside: stars and lightning.
+
+**Recipe 4: a sword cut (a stroke, it opens, shimmers, thins out like smoke).**
+
+- The cut picture above, `Speed` 0, `Lifetime` 3.4 s, `Size` 10 (a 20-stud quad), window on. One cast is one `Emit` of every layer; ours repeated every 3.7 s.
+- `AlphaErosion` 0.985 -> 0.87 (at 4.5%) -> 0.55 (15%) -> 0.6 (60%) -> 1: the hairline, the opening, a hold, then the edge frays.
+- `BaseWarpStrength` 0.08 -> 0.35 (15%) -> 0.7 (60%) -> 1.9, `WarpSize` 0.9, `WarpScrollSpeedX` 0.05, `WarpScrollSpeedY` 0.2. `WarpSize` 1.4 bent the whole lens into an S.
+- A fourth layer, the flash: additive (`LightEmission` 1, `Brightness` 4), colour (255, 225, 255), erosion 0.015 lower than the curve, count 3, `ZOffset` 0.1, visible for about the first 0.2 s (its `Transparency` keypoints: 0 to 5% of the life, 1 from 11%). At 0.06 lower it was a fat white blob.
+
+The body layer in code (the rift's, one variant; the three ids are your own uploads; the base picture is a plain id string, the other two go through `Content.fromUri`):
+
+```lua
+local NS, K = NumberSequence.new, NumberSequenceKeypoint.new
+local e = Instance.new("ParticleEmitter") -- the rift's Body layer, one variant
+e.Texture = PIECE_ID -- your base picture, "rbxassetid://..."
+e.Rate, e.Lifetime, e.Speed = 0, NumberRange.new(4.4), NumberRange.new(1.15)
+e.Size, e.Rotation, e.LockedToPart = NS(8), NumberRange.new(0), false
+e.Color = ColorSequence.new(Color3.fromRGB(235, 225, 225))
+e.LightEmission, e.LightInfluence, e.ZOffset = 0, 0, 0.06
+e.WarpEnabled = true
+e.WarpContent = Content.fromUri(WARP_ID)
+e.BaseWarpStrength = NS({ K(0, 0.9), K(1, 2.0) })
+e.WarpSize, e.WarpScrollSpeedX, e.WarpScrollSpeedY = NS(1), NS(0.08), NS(0.16)
+e.WarpRotation = NumberRange.new(70) -- fixed per variant, never a range
+e.AlphaErosion = NS({ K(0, 1), K(0.18, 0.65), K(0.5, 0.72), K(1, 1) }) -- the curve + 0.05
+e.DetailEnabled = true
+e.DetailContent = Content.fromUri(DETAIL_ID)
+e.DetailSize, e.DetailWarpStrength, e.DetailScrollSpeedX = NS(1), NS(0), NS(0)
+e.DetailScrollSpeedY = NS(-1.15 / (2 * 8)) -- window: cancels the rise
+e.Parent = part -- 0.05-stud anchored part, Transparency 1; Glow and Rim sit on it too
+e:Emit(14) -- in the same frame as the Glow's Emit(1) and the Rim's Emit(10)
+```
+
+**Counts** (from the build, not a frame-cost measurement): a rift or nebula piece is 3 emitters and 25 particles; a stream of 5 variants is 5 parts and 15 emitters and keeps about 2 pieces (50 quads of 16 studs) alive; a cut is 4 emitters and 28 particles of 20 studs.
+
+**Pitfalls met.**
+
+- A flat cut at a particle's bottom was the floor hiding the quad, not the texture: raise the emitter. Our stage held each look a little more than `Size` studs up (8.6 for `Size` 8, 11.6 for `Size` 10), so the 2 x `Size` quad cleared the floor.
+- Content the warp pushes past the quad's border is cut off flat: keep 8-12% empty margin in every picture.
+- A random range on `Rotation` or `WarpRotation`, or another picture or warp on one layer: the layers stop drawing one shape. A 1-stud part smears the stack. Vary a look with fixed variants (recipe 3).
+- A newly uploaded picture draws a few seconds late: wait before calling it missing.
+- Recording a Studio window in the background at 60 fps: emitter `TimeScale` 1/4 and every wait x 4, record 30 s, speed the clip up 4 times, and read its frame times for stalls before showing it (3k, "Watching an effect from an agent").
+
+**Check list.**
+
+| Check | Capture | Wrong looks like |
+|---|---|---|
+| The beta is on | one look emitted in Edit mode | the properties are set and nothing changes: the beta is off, or Studio was not restarted |
+| Each stage of the sweep | Edit mode: the look on a row of 0.05-stud parts with its curve held at fixed values (each layer keeps its offset), `Lifetime` 30, emitted once | a soft smoky edge (counts too low), one potato (spectrum too steep), straight bars and mess (high bands, a full-range warp) |
+| One shape per look | a frozen frame | the rim or the glow not following the body's outline |
+| The window | a real-speed recording | the inside rises with the piece, or overlapping pieces show different pictures |
+| The inside | a frozen frame | plain black |
+| Edges | frozen frames through the life | a straight cut at the bottom (the floor) or at a side (no margin) |
+| The cut | a recording at 1/4 speed | no hairline before it opens; a white blob at the start (the flash's offset too big); an S instead of a lens (`WarpSize` too big) |
+| Without the beta | the same shot with the beta off (restart Studio) | the effect reads only with the beta on: a game that ships now needs its fallback look. Whether a live client draws what this shot shows is not checked |
+| The recording | its frame times | a gap over about 3 times the median: a stall, record again |
 
 ## 4. Lighting and atmosphere (docs)
 
