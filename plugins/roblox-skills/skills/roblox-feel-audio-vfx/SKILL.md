@@ -28,7 +28,7 @@ sources:
   - original field notes (2026-10 to 2026-11)
   - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-11-30)
   - RoDesigner kit pack `fx`, release 0.1.76: `docs/FX.md` section 0.1 and the function list of `FxLayers` (read 2026-12-02, not run by us); two engine measurements relayed by RoDesigner the same day (a streak's axis under `VelocityParallel`, a flash cut by the floor)
-  - RoDesigner particle texture effects lab, 2026-12-10 (a rift, a nebula and a sword cut on the `ParticleTextureEffects` Studio beta in Studio 0.750, Edit mode and Play, our own pictures painted in Python; the engine facts of section 3o measured there; the last version approved by the owner on a recording; not run in a live client or on a phone) and DevForum t/5016333 (published games draw the particle without the effects; no client date as of 2026-12-09)
+  - RoDesigner particle texture effects lab, 2026-12-10 (a rift, a nebula and a sword cut on the `ParticleTextureEffects` Studio beta in Studio 0.750, Edit mode and Play, our own pictures painted in Python; the engine facts of section 3o measured there; not run in a live client or on a phone) and DevForum t/5016333 (published games draw the particle without the effects; no client date as of 2026-12-09)
 ---
 
 # Game feel: audio, effects, lighting
@@ -1560,7 +1560,7 @@ Three beta property groups on `ParticleEmitter` draw what a plain particle canno
 - Not measured or checked yet: what these looks show in a live client; their cost on a phone (one piece is about 25 stacked quads of 16-20 studs); whether uploaded image ids draw in a game owned by another account. Keep the PNG files and the upload step with the effect, not only the ids.
 - The engine API reference listed none of these properties on 2026-12-10: every name below is spelled as it ran in Studio 0.750.
 
-Evidence: built and measured in Studio 0.750 with the beta on, 2026-12-10, in Edit mode and Play, on a stage with a dark slate floor (46, 52, 64) and a camera fixed 38 studs away at `FieldOfView` 40, the looks 8.6-11.6 studs above the floor. Our own pictures, painted in Python (numpy and Pillow). Recorded version by version; the last version was approved by the owner on a 60 fps recording. Not run in a live client, on a phone, or in a game owned by another account.
+Evidence: built and measured in Studio 0.750 with the beta on, 2026-12-10, in Edit mode and Play, on a stage with a dark slate floor (46, 52, 64) and a camera fixed 38 studs away at `FieldOfView` 40, the looks 8.6-11.6 studs above the floor. Our own pictures, painted in Python (numpy and Pillow). Recorded version by version at 60 fps. Not run in a live client, on a phone, or in a game owned by another account.
 
 **Engine facts.**
 
