@@ -315,7 +315,7 @@ Rules:
   5. Out of credits: stop every paid call and report how many planned assets are still unbuilt.
 - Write the RoDesigner project id into `docs/brief.md` (Environment) so later sessions reuse the same project and style. Check `list_game_projects` first and reuse a matching project instead of making duplicates.
 - Order (tool guide, 2026-11-30): the brief (`art_direction` as an object: a string fails the whole brief) and the style first, then concepts, then the pick as `style.conceptImageUrl`, then assets. A call takes `image_url` as its style reference when given, else `style.conceptImageUrl`.
-- Cost scale from rodesigner.com on 2026-11-30 (quote the live dry-run number, not these): 350 free credits at sign-up, 1,000 credits for $6; one generation 10-20 credits, a genre kit pack 15 once per account, the first open of a reference 1; search, the guide, the lint and `compare_layout` are free.
+- Cost scale from rodesigner.com on 2026-12-10 (quote the live dry-run number, not these): 100 free credits at sign-up, plans from $8.99 a month for 2,000 credits; one generation 10-20 credits, the first open of a reference 1; search, the guide, the lint and `compare_layout` are free.
 - Import: `get_project_assets` gives each image's URL. Upload it as an image and use the image id, never the decal id (`roblox-blender-export` section 5), and log it in `assets/LICENSES.md` (source RoDesigner, kind, date).
 
 | Moment | Free route (first) | With RoDesigner (optional) |
