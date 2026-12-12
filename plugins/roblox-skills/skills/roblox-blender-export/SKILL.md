@@ -301,18 +301,18 @@ The first run on a market stall found 68 coplanar pairs that no render showed: p
 Flat palette colours (section 3) put no shadow in corners and no light on edges, and up close the pieces read as toy blocks (eat-chips, 2026-12). Bake both into the piece's colour map:
 
 - colour = the face's base colour (its palette swatch or its material colour) x surface noise by kind x ambient occlusion, plus a light edge from a Bevel node, written by a Cycles `EMIT` bake (no lights) into one map on a new UV;
-- `scripts/kit_bake.py` does it headless: `bake(obj, out_png)` reads each face's kind from its material name or a face attribute, unwraps (smart project at 66 degrees, then the concave packer), bakes, leaves one textured material and only the bake UV, and returns the texels per stud. A 10,000-triangle stall baked in under 6 s on an M4 Pro CPU (2026-12-13).
+- `scripts/kit_bake.py` does it headless: `bake(obj, out_png)` reads each face's kind from its material name or a face attribute, unwraps (smart project at 66 degrees, a box pack, then the concave packer), bakes, leaves one textured material and only the bake UV, and returns the texels per stud. A 10,000-triangle stall baked in about 6 s on an M4 Pro CPU (2026-12-13). The packer is the slow part on small pieces: 0.6-47 s per piece on eat-chips furniture, where it filled 11-31 percent more of the map than the box pack alone on a chair, a bedside table, a plant and a spoon (the same on box-built pieces). Straight from smart project it took 45 s on a plain box (2026-12-13).
 
 | Kind | AO strength | Edge light | Noise (scale, amount) |
 |---|---|---|---|
 | paint | 0.62 | 0.05 | 1.6, 0.03 |
 | wood | 0.55 | 0.07 | 2.2 stretched along the grain, 0.2 |
-| cloth | 0.42 | 0 | 26 on small props, 3 on big ones; 0.05-0.07 |
+| cloth | 0.42 | 0 | 26, 0.07 on small props; 3, 0.05 on big ones |
 | plain | 0.5 | 0.03 | 1.6, 0.03 |
 | metal | 0.45 | 0.16 | 1.6, 0.03, plus a fixed light direction |
-| food crust | 0.5 | 0.03 | 2.5, 0.1, tops darker |
+| crust (food) | 0.5 | 0.03 | 2.5, 0.1, tops darker |
 
-AO node: 24 samples, distance 1.4, only local. Bevel node: radius 0.07-0.1, 6 samples; the edge is min((1 - dot(bevel normal, normal)) x 9, 1) x the amount. The values are the eat-chips kits' (2026-12); the stall's cloth and wood noise were scaled down for its lower texel density.
+AO node: 24 samples, distance 1.4, only local. Bevel node: radius 0.07-0.1, 6 samples; the edge is min((1 - dot(bevel normal, normal)) x 9, 1) x the amount. Take the dot product from the Vector Math node's `Value` output: a link from its hidden `Vector` output is dropped, the input falls back to 0.5, and every face gets the full edge light (the stall's first bake, 2026-12-13). The values are the eat-chips kits' (2026-12); the stall's cloth and wood noise were scaled down for its lower texel density, and `kit_bake` takes the scaled-down ones below 20 texels per stud (eat-chips furniture measured 26-108, the stall 12).
 
 - Colours stay exact when the base comes through an Image Texture node in sRGB (the palette PNG) or from hex converted to linear; plain hex typed into an RGB node bakes washed out (section 3). Check: a flat, open face of the map equals its swatch.
 - Texel density decides where the bake pays: `bake` returns texels per stud. A 15-stud stall got 12 at 1024 (smart project alone packed a quarter of the map and gave 10.9; the concave packer filled a third): enough for occlusion and noise, soft on fine edges. Bake props up to about 10 studs and hero pieces; leave big structures on the palette or split them into pieces with their own maps. Delete faces nobody sees before the unwrap, so they take no texels.
