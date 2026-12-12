@@ -1,8 +1,8 @@
 # kit_bake: colour bake for close props (roblox-blender-export section 16).
 # Each face's base colour (its palette texel, or its material's Principled Base Color) x surface noise by kind x
 # ambient occlusion, plus a light edge from a Bevel node, written by a Cycles EMIT bake (no lights) into one map on a
-# new UV (smart project at 66 degrees, then the concave packer). The object is left with one Principled material
-# showing the map and only the bake UV, named "UVMap". Kinds: paint, cloth, wood, plain, metal, crust.
+# new UV (smart project at 66 degrees, a box pack, then the concave packer). The object is left with one Principled
+# material showing the map and only the bake UV, named "UVMap". Kinds: paint, cloth, wood, plain, metal, crust.
 #   Python: import kit_bake; kit_bake.bake(obj, "/out/Piece.png", palette=None, kinds=None) -> dict
 #   CLI:    blender -b scene.blend --python kit_bake.py -- <out_dir> [ObjectName ...] [--palette path]
 #           (no names = every mesh object) writes <out_dir>/<Name>.png and <Name>.fbx (section 2's export call, so

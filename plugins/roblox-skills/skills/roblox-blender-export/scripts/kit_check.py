@@ -98,9 +98,10 @@ def coplanar(obj, eps=0.004, min_dot=0.999, min_area=0.004):
     return {k: d for k, d in pairs.items() if d["area"] > min_area}, n
 
 
-def report(obj, tris_cap=12000, ground_tol=0.05):
-    """All checks on one mesh object. ground_z is the lowest vertex in object space: with the pivot at the centre of
-    the base (section 1) a ground piece has it at 0."""
+def report(obj, tris_cap=20000, ground_tol=0.05):
+    """All checks on one mesh object. tris_cap: pass the piece's budget from section 1 (the default is Roblox's hard
+    limit per mesh). ground_z is the lowest vertex in object space: with the pivot at the centre of the base
+    (section 1) a ground piece has it at 0."""
     me = obj.data
     tris = sum(len(p.vertices) - 2 for p in me.polygons)
     zmin = min(v.co.z for v in me.vertices)

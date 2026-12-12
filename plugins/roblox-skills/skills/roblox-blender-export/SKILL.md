@@ -54,6 +54,8 @@ Measuring it without eyeballing: read the vertices from the imported MeshPart (`
 
 ## 1. Scale, pivot, structure
 
+A piece the player sees up close (a stall, furniture, a vehicle, a hero prop) is made in four steps, in this order: a model sheet (section 13), the compare loop (section 14), checks as code (section 15) and a colour bake (section 16). They come later in this guide, with their scripts.
+
 - Unit System None, Unit Scale 1.0, and model in studs: 1 Blender unit = 1 stud (1 stud = 28 cm). The player is about 5 studs tall.
 - Pivot at the centre of the base at (0, 0, 0) for ground props. A tool's pivot goes at the grip.
 - Apply all transforms before export:
