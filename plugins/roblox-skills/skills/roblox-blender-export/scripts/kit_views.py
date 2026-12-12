@@ -7,6 +7,7 @@
 #           kit_views.pairs("/in/sheet.png", paths, "/out/pairs.png")
 #   CLI:    blender -b scene.blend --python kit_views.py -- <sheet.png> <out_dir> <ObjectName>
 #           writes <out_dir>/<ObjectName>_{front,side,q}.png and <ObjectName>_pairs.png
+# A sheet whose side view faces the other way: kit_views.VIEWS["side"] = (-1.0, 0.0, 0.12) before rendering.
 # Only bpy and numpy (Blender's Python has no PIL). MIT, RoDesignerAI/roblox-skills.
 import math
 import os
