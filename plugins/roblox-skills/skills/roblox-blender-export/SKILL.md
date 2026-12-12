@@ -14,7 +14,7 @@ sources:
   - https://create.roblox.com/docs/art/modeling/gltf-export
   - https://create.roblox.com/docs/art/blender
   - https://github.com/ahujasid/blender-mcp (renamed MCP for Blender)
-  - original field notes (2026-10 to 2026-11)
+  - original field notes (2026-10 to 2026-12)
 ---
 
 # Blender to Roblox
@@ -80,6 +80,7 @@ Measuring it without eyeballing: read the vertices from the imported MeshPart (`
 - Kit trick: model every kit piece in ONE script with one shared palette material, export ONE file, and upload ONCE (assetType Model). Each object becomes its own MeshPart named after the object.
 - Rings and repeats: a piece that repeats around an axis (ring segments, pillars of a portal) can be one mesh cloned N times and rotated in code. That gives one MeshId, and one texture at full density per piece instead of one atlas shared by all (field note, 2026-11-09).
 - Sets with tiers or variants: the one driver script also validates a per-tier size contract (size range per axis, tris, no floating parts; a violation fails the run) and writes per-asset meta that game code reads, for example a `meta.json` with the grip or contact height (Blender Z is Roblox Y, section 0).
+- **Cut the faces no camera sees** before the budget check of a detailed kit (field note, 2026-12-12). A face goes only when every sample point on it (corners, edge midpoints, centre, more points on big faces) lies more than 0.02 studs inside an occluder, on the surface of one that faces against it (two pieces pressed together), or under the ground. Occluders are the closed, consistently wound islands (every edge has two faces that run it in opposite directions) of the same object and of the other objects of the kit in one coordinate frame, plus boxes for the ground; `mathutils.bvhtree.BVHTree.find_nearest` gives the nearest surface point and its normal for the inside test. Bounding boxes stay the same, so sizes and placements do not move. Prove it with renders: the uncut and the cut kit from 16 views (EEVEE 1600x900) differed in at most 4 pixels by more than 24 of 255, where two renders of the same scene differ by up to 3. Cuts in that kit: a bush cluster 16,740 to 11,366 triangles, blossom trees 6,248 to about 2,500, a house 59,707 to 54,205, a yard 60,207 to 40,459. Pieces with `Precise` collision stayed whole: their collision is built from the mesh, and a face hidden only by decor that does not collide still has to stop the player (judgment).
 
 ## 2. Export call
 
@@ -107,7 +108,7 @@ bpy.ops.export_scene.fbx(filepath=OUT, use_selection=True, object_types={'MESH'}
 - Studio renders brighter than EEVEE, so judge colors in Studio.
 - A bake through an Emission shader writes linear values. Convert sRGB colors with `c ** 2.2` before baking, or colors come out grey or white in Roblox (field observation).
 - Headless bake that worked (field note, 2026-11-09): a Cycles `EMIT` bake of an emission shader mixing an AO node, an edge mask (dot product of a Bevel node's normal and the true normal) and noise for edge wear gave a 1024 map in about 6 s on CPU. `bpy.ops.uv.smart_project` and `uv.pack_islands` run under `-b`. Blender 5.2 (tested here): the compositor tree is `scene.compositing_node_group`, and `Material.use_nodes` warns that it goes away in 6.0.
-- Tint variants (rarity, colorways): white or grey areas in a `SurfaceAppearance` color map plus `SurfaceAppearance.Color` at runtime (`MeshPart.Color` does not tint a textured mesh, tested 2026-11-08, and an SA in a Rojo-built place uploads a texture pack in every Studio session: both in `roblox-pitfalls` section 4), or one palette PNG per variant on the same mesh (`TextureID` swap). Distinct tiers need distinct silhouettes, not tints (section 6).
+- Tint variants (rarity, colorways): white or grey areas in a `SurfaceAppearance` color map plus `SurfaceAppearance.Color` at runtime (`MeshPart.Color` does not tint a textured mesh, tested 2026-11-08, and an SA in a Rojo-built place uploads a texture pack in every Studio session: both in `roblox-pitfalls` section 4), or one palette PNG per variant on the same mesh (`TextureID` swap). Distinct tiers need distinct silhouettes, not tints (section 6). One makeover got five house colours from one mesh set by the swap (field note, 2026-12-12): four extra palette PNGs that differ from the base only in the wall swatches. Skyline towers and street props put their main colour on the same swatches, so the same five images recolour them too, and game code picks each plot's image so facing and neighbouring houses never share a colour.
 
 ## 4. Genre look (chunky cartoon)
 

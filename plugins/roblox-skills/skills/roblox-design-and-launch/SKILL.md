@@ -51,7 +51,7 @@ sources:
   - https://github.com/kociden/sakurai-skill (unofficial AI summary of the Japanese captions of Masahiro Sakurai's YouTube series Masahiro Sakurai on Creating Games, 2022-2025; no licence, rules re-authored, not checked against the videos; read 2026-11-25)
   - original field notes (2026-10 to 2026-11)
   - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-11-30)
-  - Lazzaro, "Why We Play Games: Four Keys to More Emotion Without Story" (XEODesign, 2004), https://killscreen.com/content/files/xeodesign_whyweplaygames.pdf; Hunicke, LeBlanc and Zubek, "MDA: A Formal Approach to Game Design and Game Research" (2004), https://users.cs.northwestern.edu/~hunicke/MDA.pdf; PLEX playful experiences framework, 22 categories (Lucero et al. 2014), https://users.aalto.fi/~luceroa1/research/plex/ (feeling words in section 1c, read 2026-12-01)
+  - 'Lazzaro, "Why We Play Games: Four Keys to More Emotion Without Story" (XEODesign, 2004), https://killscreen.com/content/files/xeodesign_whyweplaygames.pdf; Hunicke, LeBlanc and Zubek, "MDA: A Formal Approach to Game Design and Game Research" (2004), https://users.cs.northwestern.edu/~hunicke/MDA.pdf; PLEX playful experiences framework, 22 categories (Lucero et al. 2014), https://users.aalto.fi/~luceroa1/research/plex/ (feeling words in section 1c, read 2026-12-01)'
   - https://arxiv.org/abs/2502.04379 ("Can Large Language Models Capture Video Game Engagement?", 2025) and https://arxiv.org/abs/2603.18480 ("Do Vision-Language Models Understand Human Engagement in Games?", 2026) (section 1c audit, read 2026-12-01)
 ---
 
