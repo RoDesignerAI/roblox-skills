@@ -1,7 +1,7 @@
 ---
 name: roblox-blender-export
-description: "Use when making Roblox meshes in Blender (weapons, props, kit pieces, voxel animals, icons) and getting them into Studio: scale, pivot, axis, FBX export call, color-as-texture, triangle budgets, collision, upload. Also when an imported mesh is the wrong size, faces the wrong way, renders white/untextured, is inside-out, too heavy, or collides badly; before scripting a Blender asset pipeline or Open Cloud upload; when driving a live Blender through MCP or sharing it between sessions; when tiers or variants in a batch look alike."
-last_reviewed: 2026-11-09
+description: "Use when making Roblox meshes in Blender (weapons, props, kit pieces, voxel animals, icons) and getting them into Studio: scale, pivot, axis, FBX export call, color-as-texture, triangle budgets, collision, upload. Also when an imported mesh is the wrong size, faces the wrong way, renders white/untextured, is inside-out, too heavy, or collides badly; before scripting a Blender asset pipeline or Open Cloud upload; when driving a live Blender through MCP or sharing it between sessions; when tiers or variants in a batch look alike. Also before building a prop from a concept image (model sheet, side-by-side compare loop), when pieces flicker or show through in Studio (coplanar or inside-out checks), and when baking ambient occlusion and edge light into a colour map."
+last_reviewed: 2026-12-13
 sources:
   - https://github.com/brain-xiang/grok-studio (skills/blender-assets, reference/roblox_export.py; MIT)
   - https://github.com/Crazyshermy/-Roblox (.claude/skills/roblox-blender-modelling; no license, facts re-authored)
@@ -107,7 +107,7 @@ bpy.ops.export_scene.fbx(filepath=OUT, use_selection=True, object_types={'MESH'}
 - Glow pieces: separate objects named `<Part>_Glow`, one flat color each. In Roblox they become untextured Neon with `Color` set, because Neon does not glow on a textured MeshPart (`roblox-pitfalls` section 4). In EEVEE with the Standard view transform, emission strength 4 clipped violet to pink-white and about 1.25 kept the hue; Roblox Neon is brighter, so judge the color in Studio (field note, 2026-11-11).
 - Studio renders brighter than EEVEE, so judge colors in Studio.
 - A bake through an Emission shader writes linear values. Convert sRGB colors with `c ** 2.2` before baking, or colors come out grey or white in Roblox (field observation).
-- Headless bake that worked (field note, 2026-11-09): a Cycles `EMIT` bake of an emission shader mixing an AO node, an edge mask (dot product of a Bevel node's normal and the true normal) and noise for edge wear gave a 1024 map in about 6 s on CPU. `bpy.ops.uv.smart_project` and `uv.pack_islands` run under `-b`. Blender 5.2 (tested here): the compositor tree is `scene.compositing_node_group`, and `Material.use_nodes` warns that it goes away in 6.0.
+- Headless bake that worked (field note, 2026-11-09): a Cycles `EMIT` bake of an emission shader mixing an AO node, an edge mask (dot product of a Bevel node's normal and the true normal) and noise for edge wear gave a 1024 map in about 6 s on CPU. `bpy.ops.uv.smart_project` and `uv.pack_islands` run under `-b`. The recipe with values per kind, and when it pays: section 16. Blender 5.2 (tested here): the compositor tree is `scene.compositing_node_group`, and `Material.use_nodes` warns that it goes away in 6.0.
 - Tint variants (rarity, colorways): white or grey areas in a `SurfaceAppearance` color map plus `SurfaceAppearance.Color` at runtime (`MeshPart.Color` does not tint a textured mesh, tested 2026-11-08, and an SA in a Rojo-built place uploads a texture pack in every Studio session: both in `roblox-pitfalls` section 4), or one palette PNG per variant on the same mesh (`TextureID` swap). Distinct tiers need distinct silhouettes, not tints (section 6). One makeover got five house colours from one mesh set by the swap (field note, 2026-12-12): four extra palette PNGs that differ from the base only in the wall swatches. Skyline towers and street props put their main colour on the same swatches, so the same five images recolour them too, and game code picks each plot's image so facing and neighbouring houses never share a colour.
 
 ## 4. Genre look (chunky cartoon)
@@ -149,6 +149,7 @@ bpy.ops.export_scene.fbx(filepath=OUT, use_selection=True, object_types={'MESH'}
 
 ## 6. Renders for previews and icons
 
+- A piece built to a model sheet: render it from the sheet's three angles beside the sheet (section 14).
 - Contact sheet of every asset (EEVEE, key plus rim light, flat background) for review at phone size before uploading. Make one per batch and label each cell with its asset id.
 - To match a Roblox camera, set `sensor_fit = 'VERTICAL'` and the vertical angle: Roblox `FieldOfView` is vertical. `to_track_quat('-Z', 'Y')` breaks on a straight-down view; give a top view rotation (0, 0, 0) (field note, 2026-11-11).
 - A full headless run (build, checks, FBX export and six EEVEE renders) took about 5 s, so several look passes cost less than one Cube job wait (field note, 2026-11-11).
@@ -256,3 +257,66 @@ Field notes (2026-11): a headless Cube body cut into R15 parts in Blender. Try A
    - Keep only the largest connected piece per part.
    - Cap every open boundary with `bmesh.ops.holes_fill` and put the cap faces' UVs on a skin-coloured texel, or the joints show see-through holes as soon as they rotate.
 3. Export with section 2 and give every part one shared 1024 colour map as `MeshPart.TextureID`, which scripts can set (`SurfaceAppearance` maps cannot: `roblox-pitfalls` section 4).
+
+## 13. Model sheet first
+
+A piece the player sees up close (a stall, furniture, a vehicle, a hero prop) gets a model sheet before any modelling: the same piece drawn three times in one row on plain grey (front, side, three-quarter), no text. It is the target the build is judged against (section 14).
+
+- One sheet per piece; two related pieces at most (a table and its chair): more get too few pixels to model from.
+- Draw every sheet from the game's one approved scene image as the style reference, so the pieces share one look. Never from another game's frames.
+- Description: the parts, how they join, and the colours limited by name ("only lilac, white, cream and golden brown; no pink"). A colour the reference carries and the description does not name tends to come back.
+- With the RoDesigner MCP connected (section 4): `generate_game_asset` kind `model_sheet` (dry run first, `image_url` = the approved scene image). Its prompt carries the sheet rules and its review rejects text, a missing view or a busy background. Without it: any image tool, with those rules written into the prompt.
+- Read proportions inside one view, not across views: a generated sheet is not drawn to scale. On one sheet the three views stood on different ground lines and their heights differed by 9 percent (measured, 2026-12-13).
+- Keep the sizes the game needs, match the sheet everywhere else, and say which sizes you kept: a market stall's counter stayed at 3.75 studs for a 5-5.5 stud avatar, so the stall stood taller against its counter than on its sheet (2026-12-13).
+
+Field note (eat-chips furniture kits, 2026-12): Roblox Cube props were rejected for tone, and a first Blender kit on flat palette colours read as toy blocks. The third try was accepted: a sheet per piece drawn from one approved room image, every piece built in one kit script, compared side by side (section 14) and baked (section 16). Sheets cost 10 RoDesigner credits each.
+
+## 14. Compare loop
+
+The step that decides how close a piece gets to its sheet. Run it before the bake and once more after it.
+
+1. Render the model from the sheet's three angles, framed to its bounding box: front (camera on Blender -Y, a little above), side (camera on +X, so the front points to the image's left as on most sheets; mirror the camera when the sheet's side view faces the other way) and three-quarter (+X and -Y, higher). `scripts/kit_views.py` renders them (Cycles with denoising) and lays each sheet view beside the same model view at one height (`pairs`).
+2. Compare view by view at that size, with the sheet read again in the same turn, not from memory. A whole sheet above three small renders hid that the goods were a third too small (2026-12-13).
+3. Write the gaps per part (posts, roof, trim, goods, lamp): proportion, construction (one slab where the sheet has boards), silhouette, missing or extra parts, colour. Measure on the sheet where you can (a loaf is about a ninth of the counter's width), fix in the script, render again.
+4. At least two full passes. Stop when the list is empty or every gap left is named with its reason, then show the user the last pairs image with that list: their verdict decides, not the loop.
+5. Left and right: with section 2's export, Blender +X lands on Roblox -X, and Roblox +X is on the viewer's left when they face the front (Roblox -Z). Positions written in Roblox coordinates are easy to mirror by mistake. The Blender front render shows what Roblox shows from the front, so check the order of parts there, never in the numbers.
+
+What the passes found on one market stall (2026-12-13, five passes): posts and base blocks too thin; bargeboards hidden under the canvas; a flat roof pitch; an opening too low for the upper shelf; the goods in mirrored order against the sheet; bread a third too small; the lamp hidden behind the valance. In a furniture kit, a second pass after a first one called "close" found inflated cushions, a TV console 3.4 studs high where the sheet's stood taller on feet (now 4.3) and a TV far wider than on the sheet (eat-chips, 2026-12). None of it showed in the model alone.
+
+## 15. Checks as code
+
+Some faults show in no Blender render and do show in Roblox: a coplanar pair flickers, an inside-out piece shows what is behind it. Run `scripts/kit_check.py` (`report(obj)`) on every piece before export; it returns one dict with `ok`.
+
+| Check | Test | Fix |
+|---|---|---|
+| Inside-out | the signed volume of every closed island is positive | flip that island (`inside_out(obj, fix=True)`); open shells are skipped |
+| Coplanar | faces of two islands in one plane (within 0.004 studs), facing the same way and overlapping | move or inset one piece by 0.01-0.02 studs; stagger repeated items |
+| Ground | the lowest point at Blender z 0 for a piece that stands on the ground | |
+| Triangles | at most the budget (section 1) | |
+
+The first run on a market stall found 68 coplanar pairs that no render showed: post collars ending on the counter's underside, tray rims flush with the tray base, a sign frame flush with its back plate, five croissants with their crests at one height (2026-12-13). After the fixes: 0 pairs, 0 inside-out, 10,756 triangles.
+
+## 16. Colour bake for close props
+
+Flat palette colours (section 3) put no shadow in corners and no light on edges, and up close the pieces read as toy blocks (eat-chips, 2026-12). Bake both into the piece's colour map:
+
+- colour = the face's base colour (its palette swatch or its material colour) x surface noise by kind x ambient occlusion, plus a light edge from a Bevel node, written by a Cycles `EMIT` bake (no lights) into one map on a new UV;
+- `scripts/kit_bake.py` does it headless: `bake(obj, out_png)` reads each face's kind from its material name or a face attribute, unwraps (smart project at 66 degrees, then the concave packer), bakes, leaves one textured material and only the bake UV, and returns the texels per stud. A 10,000-triangle stall baked in under 6 s on an M4 Pro CPU (2026-12-13).
+
+| Kind | AO strength | Edge light | Noise (scale, amount) |
+|---|---|---|---|
+| paint | 0.62 | 0.05 | 1.6, 0.03 |
+| wood | 0.55 | 0.07 | 2.2 stretched along the grain, 0.2 |
+| cloth | 0.42 | 0 | 26 on small props, 3 on big ones; 0.05-0.07 |
+| plain | 0.5 | 0.03 | 1.6, 0.03 |
+| metal | 0.45 | 0.16 | 1.6, 0.03, plus a fixed light direction |
+| food crust | 0.5 | 0.03 | 2.5, 0.1, tops darker |
+
+AO node: 24 samples, distance 1.4, only local. Bevel node: radius 0.07-0.1, 6 samples; the edge is min((1 - dot(bevel normal, normal)) x 9, 1) x the amount. The values are the eat-chips kits' (2026-12); the stall's cloth and wood noise were scaled down for its lower texel density.
+
+- Colours stay exact when the base comes through an Image Texture node in sRGB (the palette PNG) or from hex converted to linear; plain hex typed into an RGB node bakes washed out (section 3). Check: a flat, open face of the map equals its swatch.
+- Texel density decides where the bake pays: `bake` returns texels per stud. A 15-stud stall got 12 at 1024 (smart project alone packed a quarter of the map and gave 10.9; the concave packer filled a third): enough for occlusion and noise, soft on fine edges. Bake props up to about 10 studs and hero pieces; leave big structures on the palette or split them into pieces with their own maps. Delete faces nobody sees before the unwrap, so they take no texels.
+- A pattern that must stay sharp (a rug's border, a sign's frame) stays geometry with its own colour, not pixels in the map (eat-chips).
+- The unwrap is redone on every run: export a mesh and its map from the same run and upload them together.
+- In Roblox: the map as `TextureID` on the MeshPart (uploaded as an Image at 1024, section 5), `Material` SmoothPlastic (Fabric for cloth), `Color` white. Judge colours in Studio Play under the game's own lighting: pale oak 0xD9AA6A read orange-yellow there and became 0xD8BD98, and the sky tinted white furniture blue indoors until `Lighting.EnvironmentDiffuseScale` was set to 0.05 (eat-chips, 2026-12).
+- Memory: every map in view sits in client memory, about 4.7 MB per 1024 map in one measurement (`roblox-character-design` section 7: 90 maps added about 420 MB). One map per piece type; its copies share it.
