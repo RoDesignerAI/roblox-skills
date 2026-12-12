@@ -46,7 +46,7 @@ Skip this section for horror, realistic or night games.
 - The Brainrot / Egg look:
   - Studs on floors (a stud texture, or `Enum.SurfaceType.Studs` on parts that use surface types; there is no stud Material), saturated bright green ground, red carpet paths.
   - Dark grey base frames, brown brick perimeter walls, wooden fences.
-  - Avoid pastel SmoothPlastic.
+  - Avoid pastel SmoothPlastic in this look. A pastel look the user picked from drafts is fine (`roblox-game-pipeline` section 7b).
 - Saturated color goes on what the player uses (machines, pads, shops); the surroundings are calmer.
 - **Floor rules:**
   - One slab per area, butted edge to edge. No coplanar overlap; offset decals and paths by 0.05 stud or more.
@@ -63,6 +63,8 @@ Skip this section for horror, realistic or night games.
 - **Relief:** one real height change per area, with the landmark on the high point.
 - **Layout:** break straight outlines and perfect rings and grids.
 - **Backdrop:** derive every backdrop radius (skyline rings, far towers) from the layout constants, never from absolute studs. When one lane length grew from 336 to 480, a far tower stood on the road in front of the enemy gate (field note, 2026-11-11). After any layout number change, capture each lane end, not only the spawn view.
+- **Overlaps from the play camera:** from every camera the player has, look for tree crowns, lamp heads or roofs through a sign, a board or a window, and for signs hidden behind crowns. Move or raise the sign rather than cut the tree: one street raised its boards and their pillars 7 studs after the owner pointed at a crown through a sign (field note, 2026-12-12).
+- **The whole frame follows a look change:** a picked look is a whole frame, so the skyline, road, street props and open ground move to its palette with the buildings (judgment; the accepted makeover did all four, `roblox-game-pipeline` section 7b).
 - **Repetition:** two or more templates with unequal weights, full random yaw, scale 0.8-1.25, clusters and clearings.
 - **Player scale:**
   - The player is about 5 studs; a door is 4 wide x 7 high; ceilings are 10-14; a counter is 3.5-4.
