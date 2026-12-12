@@ -79,7 +79,7 @@ GUIDES = [
     ("roblox-audio", None, "audio"),
     ("roblox-engine-2026", ["2"], "ui-engine"),
     ("roblox-game-pipeline", ["3", "6a", "7b", "10"], "art-direction"),
-    ("roblox-blender-export", ["1", "2", "3", "4", "6"], "mesh-art"),
+    ("roblox-blender-export", ["1", "2", "3", "4", "6", "13", "14", "15", "16"], "mesh-art"),
 ]
 # (folder under SKILLS, topic, section_ref): README.md becomes a guide, images become images
 ASSET_DIRS = [
@@ -136,6 +136,9 @@ SCRIPTS = [
     ("roblox-feel-audio-vfx/scripts/cine_stage.luau", "effects", "roblox-feel-audio-vfx/SKILL.md#3e"),
     ("roblox-feel-audio-vfx/scripts/cine_sky.luau", "effects", "roblox-feel-audio-vfx/SKILL.md#3e"),
     ("roblox-feel-audio-vfx/scripts/cine_demos.luau", "effects", "roblox-feel-audio-vfx/SKILL.md#3e"),
+    ("roblox-blender-export/scripts/kit_views.py", "mesh-art", "roblox-blender-export/SKILL.md#14"),
+    ("roblox-blender-export/scripts/kit_check.py", "mesh-art", "roblox-blender-export/SKILL.md#15"),
+    ("roblox-blender-export/scripts/kit_bake.py", "mesh-art", "roblox-blender-export/SKILL.md#16"),
 ]
 HEADING = re.compile(r"^## ([0-9]+[a-z]?)\. ")
 # styles.json keeps the Lua keys of PRESETS; units are given here
