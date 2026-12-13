@@ -54,7 +54,7 @@ One standard for every genre. The genre skills set the look (pick it first: `rob
 |---|---|---|
 | Left column, from about 20% to 60% of the height | menu buttons (shop, inventory, pets), 3-4 at most | Stop above the thumbstick keep box. Below a third of the height the column is in the thumbstick start area, which section 1 allows for a left-edge column. On a 280 px phone frame, three 44 px buttons from the top end at 144 px, 36 px above the keep box (tested) |
 | Bottom-left, above the keep box | currency and stat readouts (not tappable) | Stack upward from 110 px above the bottom on phones, 200 px on large touch |
-| Bottom-right, around the jump button | action buttons (attack, ability, interact) | On an arc left of and above the jump button, sized 0.8-1x of it (docs sample places buttons relative to the jump button) |
+| Bottom-right, around the jump button | action buttons (attack, ability, interact) | On an arc left of and above the jump button, sized 0.8-1x of it (docs sample places buttons relative to the jump button); the main one 0.14-0.17 vh, others down to 0.12 vh (section 4) |
 | Right column, above the jump keep box | offers, secondary buttons | Out of the player list's column on desktop, or disable the player list |
 | Top centre, under the bar | one objective or timer line, toasts | One line, short text |
 | Top strip right (`TopbarSafeInsets` ScreenGui) | small status chips | Only through that ScreenGui; it can be zero wide (portrait) |
@@ -71,12 +71,12 @@ Phone HUD budgets. The top-game numbers are measured on 23 in-play phone HUD fra
 
 | Budget (phone, in-play HUD at idle) | Target | Warn | Fail | Top games |
 |---|---|---|---|---|
-| HUD coverage: union of game UI rects, without Roblox core UI, touch controls, toasts and world labels | 11% | over 16% | over 20% | median 10.6%, p25-p75 7.3-15.9%, max 20.3% |
+| HUD coverage: union of game UI rects, without Roblox core UI, touch controls, toasts and world labels | 11% | over 22% | over 25% | median 10.6%, p25-p75 7.3-15.9%, max 20.3% |
 | Centre 50% x 50% box covered | 0% | over 2% | over 10% | median 0%, p75 1.4% |
 | Largest clear rectangle around the centre, share of the screen | 38% or more | | under 38% | median 53.8%, p25 38.4% (same frames, RoDesigner lint PH-8) |
 | Visible menu buttons: every tappable HUD button, offer tiles and boost chips included; hotbar slots and the touch action buttons beside the jump button excluded (how the top-game frames were counted) | 5 (8 in simulators) | over 9 | over 12 | median 5, p75 8.5 |
 
-Horror and RPG HUDs that show vitals or a party list may sit in the warn band (their frames ran 18-20%). Menu buttons beyond 8 go into one "more" drawer button. On a phone, an offer card becomes an icon button of about 0.09 vh with a price badge, and boost or timer chips merge into one stacked chip in the top band (judgment).
+The coverage warn and fail lines sit above the top-game max on purpose: four library HUD frames we rated 5 of 5 covered 20.2-21.4%, and horror and RPG HUDs that show vitals or a party list ran 18-20% (the lines were 16% and 20% until 2026-12-12, KitLint 0.1.101). Menu buttons beyond 8 go into one "more" drawer button. On a phone, an offer card becomes an icon button of about 0.09 vh with a price badge, and boost or timer chips merge into one stacked chip in the top band (judgment).
 
 A card that opens when the player walks near something (an action or build card) goes beside the play area, never over the spot where the action happens. On phone and tablet, let it take a HUD column's slot and hide that column while the card shows; on desktop it fits under the column. In one game that cut the centre box covered while the card shows from 56% to 9.3% on a phone (field note, 2026-11-08).
 
@@ -122,7 +122,8 @@ Phone details from the docs (read 2026-11-12):
   |---|---|---|---|
   | Menu or HUD button, visible size | 0.09 vh (34 px) | 0.06-0.105 vh | measured: median 0.088, p25-p75 0.058-0.103 |
   | Its hit area | 44 x 44 px or more | | Roblox top bar cells are 44 px (client source); WCAG 2.1 target size (AAA) and Apple's HIG default are 44; Android asks 48 dp with 8 dp between targets; the docs' UI tutorial cites 9 x 9 mm (about 57 px) for frequent buttons |
-  | Touch action button (attack, sprint, ability, use) | 0.17 vh (64 px) | 0.12-0.20 vh, never under 44 px | measured median 0.168; the Roblox jump button measured 0.172 vh; docs: frequent buttons 9 x 9 mm, about 57 px |
+  | Main touch action button (attack, the main ability) | 0.14-0.17 vh (53-64 px) | 0.14-0.17 vh | our blind picks (2026-12-13): the HUD with the smaller action buttons won 3 of 3; top games measured median 0.168, the Roblox jump button 0.172 vh; docs: frequent buttons 9 x 9 mm, about 57 px |
+  | Other touch action buttons (sprint, use, more abilities) | smaller than the main one | down to 0.12 vh (45 px); hit area never under 44 px | our rule since 2026-12-13 (KitLint PH-2, 0.1.105); a 39 px face whose stroke makes it 44 px still fails a 44 px hit-area check (our lint, 2026-12-13): put a smaller face in an invisible 44 px pad |
   | HUD label or timer | TextSize 12, bold, with a stroke or on an opaque plate | cap height 0.017-0.028 vh | measured cap height (median 0.022 vh, 8 px); TextSize assumes cap = 0.7 x TextSize, not measured |
   | Currency number | TextSize about 14, bold, with a stroke or on an opaque plate | cap height 0.022-0.038 vh | same (median cap 0.027 vh, 10 px) |
   | Currency row height | 0.06 vh (22 px) | 0.04-0.086 vh, tycoon up to 0.12 | measured: median 0.059 |
