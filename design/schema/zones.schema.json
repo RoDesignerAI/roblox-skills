@@ -2234,6 +2234,7 @@
             "hit_area_min_px",
             "hit_pitch_min_px",
             "touch_action_button_share",
+            "touch_action_button_main_range_share",
             "touch_action_button_range_share",
             "hud_text_cap_share",
             "hud_text_min_px",
@@ -2351,6 +2352,27 @@
                       "type": "number",
                       "minimum": 0,
                       "maximum": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "touch_action_button_main_range_share": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/leaf"
+                },
+                {
+                  "properties": {
+                    "v": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
                     }
                   }
                 }
