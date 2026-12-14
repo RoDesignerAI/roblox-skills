@@ -367,7 +367,7 @@ Use this for every choice of how something looks or moves, after the bundled exa
 | UI style (HUD, shop, buttons) | Same screen layout in each style (phone landscape); with Studio MCP prefer a free Studio mockup (`scripts/ui_style_mock.luau`, `assets/ui-styles/README.md`) |
 | Loading screen, logo | 3-4 candidates (`roblox-store-art-pack` sections 6-7) |
 | Lighting and mood (day, night, horror, neon) | Same spot of the map in each mood |
-| Hit effects, particles, rewards | A still of the effect at its peak per option |
+| Hit effects, particles, rewards | A still of the effect at its peak per option, cast by the default dummy or the user's avatar, never a new character (`roblox-feel-audio-vfx` 3k, Characters) |
 | Map layout or a zone | Top-down or overview per option |
 | Camera, cinematic style, motion (only if the user wants motion) | A 4-5 s clip per option; otherwise storyboard stills |
 
