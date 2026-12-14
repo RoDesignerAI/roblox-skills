@@ -165,8 +165,10 @@ def _cut(a, bg):
 def split_sheet(sheet, n):
     """Column ranges (x0, x1) of the sheet's n views: runs of columns with content, split by background-only columns.
     The narrowest gaps are closed until n runs are left (a view may have gaps of its own). Fewer runs than n (views
-    that touch, or a gap with a few stray pixels): n equal-width columns, as the sheet is drawn with even spacing."""
-    cols = _content(sheet, _background(sheet)).sum(axis=0) > 2      # 3+ content pixels: specks open no view
+    that touch, or a gap with a few stray pixels): n columns of about equal width, as the sheet is drawn with even
+    spacing, each cut moved to the emptiest column within a third of a view's width of its equal position."""
+    count = _content(sheet, _background(sheet)).sum(axis=0)
+    cols = count > 2      # 3+ content pixels: specks open no view
     runs, x, w = [], 0, len(cols)
     while x < w:
         if cols[x]:
@@ -180,9 +182,16 @@ def split_sheet(sheet, n):
         i = min(range(len(runs) - 1), key=lambda k: runs[k + 1][0] - runs[k][1])
         runs[i:i + 2] = [[runs[i][0], runs[i + 1][1]]]
     if len(runs) < n:
-        print("kit_views: sheet split found %d views, expected %d; cut into %d equal-width columns"
+        print("kit_views: sheet split found %d views, expected %d; cut into %d columns of about equal width"
               % (len(runs), n, n))
-        return [(w * i // n, w * (i + 1) // n) for i in range(n)]
+        # the search windows are a third of a view apart, so the cuts stay in order at least that far apart
+        view = w / n
+        cuts = [0]
+        for i in range(1, n):
+            lo, hi = round(view * i - view / 3), round(view * i + view / 3)
+            cuts.append(min(range(lo, hi + 1), key=lambda x: (count[x], abs(x - view * i))))
+        cuts.append(w)
+        return [(cuts[i], cuts[i + 1]) for i in range(n)]
     return [tuple(r) for r in runs]
 
 
