@@ -1,7 +1,7 @@
 ---
 name: roblox-blender-export
 description: "Use when making Roblox meshes in Blender (weapons, props, kit pieces, voxel animals, icons) and getting them into Studio: scale, pivot, axis, FBX export call, color-as-texture, triangle budgets, collision, upload. Also when an imported mesh is the wrong size, faces the wrong way, renders white/untextured, is inside-out, too heavy, or collides badly; before scripting a Blender asset pipeline or Open Cloud upload; when driving a live Blender through MCP or sharing it between sessions; when tiers or variants in a batch look alike. Also before building a prop from a concept image (model sheet, side-by-side compare loop), when pieces flicker or show through in Studio (coplanar or inside-out checks), and when baking ambient occlusion and edge light into a colour map."
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-14
 sources:
   - https://github.com/brain-xiang/grok-studio (skills/blender-assets, reference/roblox_export.py; MIT)
   - https://github.com/Crazyshermy/-Roblox (.claude/skills/roblox-blender-modelling; no license, facts re-authored)
@@ -10,6 +10,8 @@ sources:
   - https://create.roblox.com/docs/art/modeling/specifications
   - https://create.roblox.com/docs/art/modeling/export-requirements
   - https://create.roblox.com/docs/art/modeling/texture-specifications
+  - https://create.roblox.com/docs/art/characters/specifications
+  - https://create.roblox.com/docs/art/validation-errors
   - https://create.roblox.com/docs/art/modeling/roblox-blender-plugin
   - https://create.roblox.com/docs/art/modeling/gltf-export
   - https://create.roblox.com/docs/art/blender
@@ -280,14 +282,15 @@ The step that decides how close a piece gets to its sheet. Run it before the bak
 1. Render the model from the sheet's three angles, framed to its bounding box: front (camera on Blender -Y, a little above), side (camera on +X, so the front points to the image's left as on most sheets; mirror the camera when the sheet's side view faces the other way) and three-quarter (+X and -Y, higher). `scripts/kit_views.py` renders them (Cycles with denoising) and lays each sheet view beside the same model view at one height (`pairs`).
 2. Compare view by view at that size, with the sheet read again in the same turn, not from memory. A whole sheet above three small renders hid that the goods were a third too small (2026-12-13).
 3. Write the gaps per part (posts, roof, trim, goods, lamp): proportion, construction (one slab where the sheet has boards), silhouette, missing or extra parts, colour. Measure on the sheet where you can (a loaf is about a ninth of the counter's width), fix in the script, render again.
-4. At least two full passes. Stop when the list is empty or every gap left is named with its reason, then show the user the last pairs image with that list: their verdict decides, not the loop.
-5. Left and right: with section 2's export, Blender +X lands on Roblox -X, and Roblox +X is on the viewer's left when they face the front (Roblox -Z). Positions written in Roblox coordinates are easy to mirror by mistake. The Blender front render shows what Roblox shows from the front, so check the order of parts there, never in the numbers.
+4. Run `scripts/kit_check.py` (section 15) after every pass, not only before export: it renders nothing and takes under a second per piece. Fix what it lists before the next pass and put its numbers in the gap list (floating groups, zero-area faces, coplanar pairs, transforms, UV, and the open-edge and hole warnings), with a part that floats on purpose named there and its reason (2026-12-14).
+5. At least two full passes. Stop when the list is empty or every gap left is named with its reason, then show the user the last pairs image with that list: their verdict decides, not the loop.
+6. Left and right: with section 2's export, Blender +X lands on Roblox -X, and Roblox +X is on the viewer's left when they face the front (Roblox -Z). Positions written in Roblox coordinates are easy to mirror by mistake. The Blender front render shows what Roblox shows from the front, so check the order of parts there, never in the numbers.
 
 What the passes found on one market stall (2026-12-13, five passes): posts and base blocks too thin; bargeboards hidden under the canvas; a flat roof pitch; an opening too low for the upper shelf; the goods in mirrored order against the sheet; bread a third too small; the lamp hidden behind the valance. In a furniture kit, a second pass after a first one called "close" found inflated cushions, a TV console 3.4 studs high where the sheet's stood taller on feet (now 4.3) and a TV far wider than on the sheet (eat-chips, 2026-12). None of it showed in the model alone.
 
 ## 15. Checks as code
 
-Some faults show in no Blender render and do show in Roblox: a coplanar pair flickers, an inside-out piece shows what is behind it. Run `scripts/kit_check.py` (`report(obj)`) on every piece before export; it returns one dict with `ok`.
+Some faults show in no Blender render and do show in Roblox: a coplanar pair flickers, an inside-out piece shows what is behind it, a part hangs a hair above its support. Run `scripts/kit_check.py` after every compare pass (section 14) and before export. `report(obj)` checks one piece and returns one dict with `ok`; a piece made of several objects (a body, its lid, its glow) takes `report(obj, alone=False)` per object and `floating(objs)` over all of them, which also holds the ground check. CLI: `blender -b scene.blend --python kit_check.py -- [--held] Body Lid Glow` prints a line per object and one for the piece, exit code 1 on a fault. Every row below is part of `ok` except the last, which only warns. Roblox's own checks quoted below are from the creator docs (read 2026-12-14); they validate avatar items, and the docs name no check for a place's MeshParts.
 
 | Check | Test | Fix |
 |---|---|---|
@@ -295,8 +298,19 @@ Some faults show in no Blender render and do show in Roblox: a coplanar pair fli
 | Coplanar | faces of two islands in one plane (within 0.004 studs), facing the same way and overlapping | move or inset one piece by 0.01-0.02 studs; stagger repeated items |
 | Ground | the lowest point at Blender z 0 for a piece that stands on the ground | |
 | Triangles | at most the budget (section 1) | |
+| Floating parts | islands within 0.01 studs of each other or interpenetrating (across all objects of the piece) form groups; a ground piece: every group has an island reaching z 0; a tool, held item or hanging piece (`grounded=False`, CLI `--held`): one group. Roblox fails avatar bodies and heads with more than 10 disconnected components and rigid accessories with loose geometry ("Mesh data is not centered") | rest the part on its support (move it by the gap the report's bbox shows) or let it reach in. A part that floats on purpose (a curtain rod for the wall, a bulb inside its shade): `obj["kit_float_ok"] = True` on its object, and the part and its reason in the gap list |
+| Zero-area faces | no face under 1e-6 studs^2 and no edge under 1e-4 studs (Blender's Merge by Distance default). Roblox fails avatar meshes on a zero-area triangle ("Detected zero-area triangle in model mesh") and warns on degenerate triangles in any avatar part | `degenerate(obj, fix=True)`: bmesh `dissolve_degenerate`, then the shortest edge of any face still too small is collapsed |
+| Transforms | world rotation and scale are identity within 1e-4 (parents included); location is not checked, so pivot parts pass (section 1). Roblox: "All translation, rotation, and scale values must be frozen" (avatar specifications) | `transform_apply(location=False, rotation=True, scale=True)` |
+| UV | a mesh whose material uses an Image Texture node (also inside a node group) has a UV layer. Roblox: one UV set per mesh, all UVs inside 0-1 (texture specifications) | unwrap, or write the swatch UVs (section 3) |
+| Open edges and holes (warning) | boundary edges (one face) and non-manifold edges (three or more) per island (`open_top`). A loop counts as covered when its corners and centre sit on the ground, within 0.02 studs of another island or boxed in by the piece (rays along +-x, +-y and +z all hit it): the face there is hidden, as after the cut of section 1. A hole is an island whose uncovered loops, filled, would add at most a quarter of its area: a box with a face missing is one, a card or a bowl is open but not a hole. Roblox: "All geometry must be watertight without exposed holes or backfaces" (modeling specifications); its avatar check only warns ("mesh is not watertight") | close the hole; single-sided cards, glass panes and open bags stay open on purpose |
 
 The first run on a market stall found 68 coplanar pairs that no render showed: post collars ending on the counter's underside, tray rims flush with the tray base, a sign frame flush with its back plate, five croissants with their crests at one height (2026-12-13). After the fixes: 0 pairs, 0 inside-out, 10,756 triangles.
+
+The shape checks' first run (2026-12-14) covered 16 props from a model-sheet test (chests, lanterns, pickaxes, watering cans), two eat-chips furniture kits (24 pieces) and three market stalls, 62,095 faces in all:
+- Floating: none in the 16 props. 8 of the 27 furniture pieces and stalls had parts hovering 0.015-0.085 studs over their support (gaps measured, none shown by the review renders; up close the leg, croissant, cupcake and rod gaps show as a light seam): coffee table legs over their foot caps (0.015), croissants over a tray (0.017), a curtain rod (0.019), 15 cupcakes over their rack (0.029), the picture mats of two frames (0.03), a shelf ornament (0.05), a bulb inside its lamp shade (0.085).
+- Zero-area: 3 of the 16 props, 26 faces and 32 edges in all, on the bevelled feet and locks of two chests and a fan of triangles on a watering can's rose. Their areas were 0 to 7.5e-9 studs^2, while the smallest real face in the 62,095 was 2e-5 studs^2 and the shortest real edge 0.0012 studs. `degenerate(fix=True)` cleared them all (8-32 triangles fewer); the meshes stayed closed and renders differed by at most 5 of 255.
+- Transforms and UV: none in any of them.
+- Open edges: the cut of section 1 opened 1,063-1,157 edges per stall, all covered (0 holes). The only hole was the open top of a chip bag, made that way; the open-edge warnings were glass panes, a rug, a lamp shade, picture planes and coffee table foot caps open under their legs.
 
 ## 16. Colour bake for close props
 
