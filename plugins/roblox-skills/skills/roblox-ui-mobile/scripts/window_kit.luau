@@ -810,23 +810,33 @@ function Kit.card(parent: Instance, o: CardOptions?)
 	end
 	outer.Parent = parent
 	if opt.hit and opt.button then
-		local k = scaleAbove(outer)
-		local size = outer.Size
-		local w = size.X.Scale == 0 and size.X.Offset * k or outer.AbsoluteSize.X
-		local h = size.Y.Scale == 0 and size.Y.Offset * k or outer.AbsoluteSize.Y
-		if w > 0 and h > 0 and (w < opt.hit or h < opt.hit) then
-			local pad = make("TextButton", {
-				Name = "Hit",
-				Text = "",
-				AutoButtonColor = false,
-				BackgroundTransparency = 1,
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.fromScale(0.5, 0.5),
-				Size = UDim2.fromOffset(math.ceil(math.max(w, opt.hit + 1) / k), math.ceil(math.max(h, opt.hit + 1) / k)),
-				ZIndex = 3,
-			}, outer)
-			pad:SetAttribute("KitHit", true)
+		-- The pad is always made (it is the tap target: Kit.target) and follows the screen scale, so a window built at a desktop
+		-- scale and then shown on a phone (a Device Simulator switch in one Play session, a resized window) keeps its tap area.
+		-- Until 2026-12-14 it was made only for a button under hit px at creation, with its size fixed then: built at desktop size,
+		-- the phone run had no pad and failed TOUCH_SMALL (round 3 of the RoDesigner blind HUD loop).
+		local hit = opt.hit
+		local pad = make("TextButton", {
+			Name = "Hit",
+			Text = "",
+			AutoButtonColor = false,
+			BackgroundTransparency = 1,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromScale(1, 1),
+			ZIndex = 3,
+		}, outer)
+		pad:SetAttribute("KitHit", true)
+		local function fit()
+			local k = scaleAbove(outer)
+			local size = outer.Size
+			local w = size.X.Scale == 0 and size.X.Offset * k or outer.AbsoluteSize.X
+			local h = size.Y.Scale == 0 and size.Y.Offset * k or outer.AbsoluteSize.Y
+			if w > 0 and h > 0 and k > 0 then
+				pad.Size = UDim2.fromOffset(math.ceil(math.max(w, hit + 1) / k), math.ceil(math.max(h, hit + 1) / k))
+			end
 		end
+		fit()
+		outer:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 	end
 	return outer, content
 end
@@ -3667,11 +3677,18 @@ function Kit.tabs(parent: Instance, items: { { key: string, text: string, count:
 		end
 		lines[item.key] = make("UIStroke", { Color = onLine or on, Thickness = 1.5, Enabled = false }, button)
 		if opt.hit then
-			local k = scaleAbove(button)
-			if h * k < opt.hit then
-				local pad = make("TextButton", { Name = "Hit", Text = "", BackgroundTransparency = 1, AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, 0, 0, math.ceil((opt.hit + 1) / k)), ZIndex = 3 }, button)
-				pad:SetAttribute("KitHit", true)
+			-- always made and kept at hit px on screen as the scale changes (same reason as Kit.card's pad, 2026-12-14)
+			local hit = opt.hit
+			local pad = make("TextButton", { Name = "Hit", Text = "", BackgroundTransparency = 1, AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), ZIndex = 3 }, button)
+			pad:SetAttribute("KitHit", true)
+			local function fit()
+				local k = scaleAbove(button)
+				if k > 0 then
+					pad.Size = UDim2.new(1, 0, 0, math.ceil(math.max(h * k, hit + 1) / k))
+				end
 			end
+			fit()
+			button:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 		end
 		self.buttons[item.key] = button
 		texts[item.key] = item
