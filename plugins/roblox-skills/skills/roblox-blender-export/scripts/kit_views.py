@@ -1,13 +1,15 @@
 # kit_views: renders and pairs for the compare loop (roblox-blender-export section 14).
-# render_views renders one object alone from the model sheet's three angles, framed to its bounding box: front
-# (camera on -Y, a little above), side (camera on +X) and three-quarter (+X and -Y, higher); Cycles with denoising,
-# a soft sun, a fill and a light grey world so white paint keeps its form. pairs cuts the sheet into its views at
-# background-only column gaps and lays each sheet view (left) beside the same model view (right) at one height.
+# render_views renders one object alone from the model sheet's four angles, framed to its bounding box: front
+# (camera on -Y, a little above), side (camera on +X), back (camera on +Y) and three-quarter (+X and -Y, higher);
+# Cycles with denoising, a soft sun, a fill and a light grey world so white paint keeps its form. pairs cuts the sheet
+# into its views at background-only column gaps and lays each sheet view (left) beside the same model view (right) at
+# one height.
 #   Python: import kit_views; paths = kit_views.render_views(obj, "/out", "stall")
 #           kit_views.pairs("/in/sheet.png", paths, "/out/pairs.png")
 #   CLI:    blender -b scene.blend --python kit_views.py -- <sheet.png> <out_dir> <ObjectName>
-#           writes <out_dir>/<ObjectName>_{front,side,q}.png and <ObjectName>_pairs.png
+#           writes <out_dir>/<ObjectName>_{front,side,back,q}.png and <ObjectName>_pairs.png
 # A sheet whose side view faces the other way: kit_views.VIEWS["side"] = (-1.0, 0.0, 0.12) before rendering.
+# An older three-view sheet (front, side, three-quarter): render_views(..., views=("front", "side", "q")).
 # Only bpy and numpy (Blender's Python has no PIL). MIT, RoDesignerAI/roblox-skills.
 import math
 import os
@@ -17,7 +19,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-VIEWS = {"front": (0.0, -1.0, 0.12), "side": (1.0, 0.0, 0.12), "q": (1.0, -1.0, 0.45)}
+VIEWS = {"front": (0.0, -1.0, 0.12), "side": (1.0, 0.0, 0.12), "back": (0.0, 1.0, 0.12), "q": (1.0, -1.0, 0.45)}
 BG_TOL = 18 / 255      # a pixel is background when the luminance of its difference from the background is this or less
 PAIRS_BG = (36, 36, 42)
 PAD = 20
@@ -47,7 +49,7 @@ def fit_dist(cam, corners, c, d, fill=0.9):
     return hi
 
 
-def render_views(obj, out_dir, prefix, res=(640, 560), views=("front", "side", "q"), engine="CYCLES"):
+def render_views(obj, out_dir, prefix, res=(640, 560), views=("front", "side", "back", "q"), engine="CYCLES"):
     """Renders obj alone to <out_dir>/<prefix>_<view>.png and returns the paths. Other objects are hidden from the
     render and the scene settings are put back afterwards."""
     sc = bpy.context.scene
@@ -162,8 +164,11 @@ def _cut(a, bg):
 
 def split_sheet(sheet, n):
     """Column ranges (x0, x1) of the sheet's n views: runs of columns with content, split by background-only columns.
-    The narrowest gaps are closed until n runs are left (a view may have gaps of its own)."""
-    cols = _content(sheet, _background(sheet)).sum(axis=0) > 2      # 3+ content pixels: specks open no view
+    The narrowest gaps are closed until n runs are left (a view may have gaps of its own). Fewer runs than n (views
+    that touch, or a gap with a few stray pixels): n columns of about equal width, as the sheet is drawn with even
+    spacing, each cut moved to the emptiest column within a third of a view's width of its equal position."""
+    count = _content(sheet, _background(sheet)).sum(axis=0)
+    cols = count > 2      # 3+ content pixels: specks open no view
     runs, x, w = [], 0, len(cols)
     while x < w:
         if cols[x]:
@@ -177,7 +182,16 @@ def split_sheet(sheet, n):
         i = min(range(len(runs) - 1), key=lambda k: runs[k + 1][0] - runs[k][1])
         runs[i:i + 2] = [[runs[i][0], runs[i + 1][1]]]
     if len(runs) < n:
-        raise ValueError("sheet split found %d views, expected %d" % (len(runs), n))
+        print("kit_views: sheet split found %d views, expected %d; cut into %d columns of about equal width"
+              % (len(runs), n, n))
+        # the search windows are a third of a view apart, so the cuts stay in order at least that far apart
+        view = w / n
+        cuts = [0]
+        for i in range(1, n):
+            lo, hi = round(view * i - view / 3), round(view * i + view / 3)
+            cuts.append(min(range(lo, hi + 1), key=lambda x: (count[x], abs(x - view * i))))
+        cuts.append(w)
+        return [(cuts[i], cuts[i + 1]) for i in range(n)]
     return [tuple(r) for r in runs]
 
 

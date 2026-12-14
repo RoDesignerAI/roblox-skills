@@ -153,7 +153,7 @@ bpy.ops.export_scene.fbx(filepath=OUT, use_selection=True, object_types={'MESH'}
 
 ## 6. Renders for previews and icons
 
-- A piece built to a model sheet: render it from the sheet's three angles beside the sheet (section 14).
+- A piece built to a model sheet: render it from the sheet's four angles beside the sheet (section 14).
 - Contact sheet of every asset (EEVEE, key plus rim light, flat background) for review at phone size before uploading. Make one per batch and label each cell with its asset id.
 - To match a Roblox camera, set `sensor_fit = 'VERTICAL'` and the vertical angle: Roblox `FieldOfView` is vertical. `to_track_quat('-Z', 'Y')` breaks on a straight-down view; give a top view rotation (0, 0, 0) (field note, 2026-11-11).
 - A full headless run (build, checks, FBX export and six EEVEE renders) took about 5 s, so several look passes cost less than one Cube job wait (field note, 2026-11-11).
@@ -264,12 +264,12 @@ Field notes (2026-11): a headless Cube body cut into R15 parts in Blender. Try A
 
 ## 13. Model sheet first
 
-A piece the player sees up close (a stall, furniture, a vehicle, a hero prop) gets a model sheet before any modelling: the same piece drawn three times in one row on plain grey (front, side, three-quarter), no text. It is the target the build is judged against (section 14).
+A piece the player sees up close (a stall, furniture, a vehicle, a hero prop) gets a model sheet before any modelling: the same piece drawn four times in one row on plain grey (front, side, back, three-quarter), no text. It is the target the build is judged against (section 14).
 
 - One sheet per piece; two related pieces at most (a table and its chair): more get too few pixels to model from.
-- Draw every sheet from the game's one approved scene image as the style reference, so the pieces share one look. Never from another game's frames.
+- Make the piece's concept first, with the game's one approved scene image as the style reference so the pieces share one look, then draw the sheet from that concept: the sheet copies the concept's object. Never from another game's frames.
 - Description: the parts, how they join, and the colours limited by name ("only lilac, white, cream and golden brown; no pink"). A colour the reference carries and the description does not name tends to come back.
-- With the RoDesigner MCP connected (section 4): `generate_game_asset` kind `model_sheet` (dry run first, `image_url` = the approved scene image). Its prompt carries the sheet rules and its review rejects text, a missing view or a busy background. Without it: any image tool, with those rules written into the prompt.
+- With the RoDesigner MCP connected (section 4): `generate_game_asset` kind `image` of the piece first (dry run first, `image_url` = the approved scene image), then kind `model_sheet` with `image_url` = that approved concept. Its prompt carries the sheet rules and its review rejects text, a missing view or a busy background. Without it: any image tool, with those rules written into the prompt.
 - Read proportions inside one view, not across views: a generated sheet is not drawn to scale. On one sheet the three views stood on different ground lines and their heights differed by 9 percent (measured, 2026-12-13).
 - Keep the sizes the game needs, match the sheet everywhere else, and say which sizes you kept: a market stall's counter stayed at 3.75 studs for a 5-5.5 stud avatar, so the stall stood taller against its counter than on its sheet (2026-12-13).
 
@@ -279,7 +279,7 @@ Field note (eat-chips furniture kits, 2026-12): Roblox Cube props were rejected 
 
 The step that decides how close a piece gets to its sheet. Run it before the bake and once more after it.
 
-1. Render the model from the sheet's three angles, framed to its bounding box: front (camera on Blender -Y, a little above), side (camera on +X, so the front points to the image's left as on most sheets; mirror the camera when the sheet's side view faces the other way) and three-quarter (+X and -Y, higher). `scripts/kit_views.py` renders them (Cycles with denoising) and lays each sheet view beside the same model view at one height (`pairs`).
+1. Render the model from the sheet's four angles, framed to its bounding box: front (camera on Blender -Y, a little above), side (camera on +X, so the front points to the image's left as on most sheets; mirror the camera when the sheet's side view faces the other way), back (camera on +Y, a little above) and three-quarter (+X and -Y, higher). `scripts/kit_views.py` renders them (Cycles with denoising) and lays each sheet view beside the same model view at one height (`pairs`).
 2. Compare view by view at that size, with the sheet read again in the same turn, not from memory. A whole sheet above three small renders hid that the goods were a third too small (2026-12-13).
 3. Write the gaps per part (posts, roof, trim, goods, lamp): proportion, construction (one slab where the sheet has boards), silhouette, missing or extra parts, colour. Measure on the sheet where you can (a loaf is about a ninth of the counter's width), fix in the script, render again.
 4. Run `scripts/kit_check.py` (section 15) after every pass, not only before export: it renders nothing and takes under a second per piece. Fix what it lists before the next pass and put its numbers in the gap list (floating groups, zero-area faces, coplanar pairs, transforms, UV, and the open-edge and hole warnings), with a part that floats on purpose named there and its reason (2026-12-14).
