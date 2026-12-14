@@ -1,13 +1,15 @@
 # kit_views: renders and pairs for the compare loop (roblox-blender-export section 14).
-# render_views renders one object alone from the model sheet's three angles, framed to its bounding box: front
-# (camera on -Y, a little above), side (camera on +X) and three-quarter (+X and -Y, higher); Cycles with denoising,
-# a soft sun, a fill and a light grey world so white paint keeps its form. pairs cuts the sheet into its views at
-# background-only column gaps and lays each sheet view (left) beside the same model view (right) at one height.
+# render_views renders one object alone from the model sheet's four angles, framed to its bounding box: front
+# (camera on -Y, a little above), side (camera on +X), back (camera on +Y) and three-quarter (+X and -Y, higher);
+# Cycles with denoising, a soft sun, a fill and a light grey world so white paint keeps its form. pairs cuts the sheet
+# into its views at background-only column gaps and lays each sheet view (left) beside the same model view (right) at
+# one height.
 #   Python: import kit_views; paths = kit_views.render_views(obj, "/out", "stall")
 #           kit_views.pairs("/in/sheet.png", paths, "/out/pairs.png")
 #   CLI:    blender -b scene.blend --python kit_views.py -- <sheet.png> <out_dir> <ObjectName>
-#           writes <out_dir>/<ObjectName>_{front,side,q}.png and <ObjectName>_pairs.png
+#           writes <out_dir>/<ObjectName>_{front,side,back,q}.png and <ObjectName>_pairs.png
 # A sheet whose side view faces the other way: kit_views.VIEWS["side"] = (-1.0, 0.0, 0.12) before rendering.
+# An older three-view sheet (front, side, three-quarter): render_views(..., views=("front", "side", "q")).
 # Only bpy and numpy (Blender's Python has no PIL). MIT, RoDesignerAI/roblox-skills.
 import math
 import os
@@ -17,7 +19,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-VIEWS = {"front": (0.0, -1.0, 0.12), "side": (1.0, 0.0, 0.12), "q": (1.0, -1.0, 0.45)}
+VIEWS = {"front": (0.0, -1.0, 0.12), "side": (1.0, 0.0, 0.12), "back": (0.0, 1.0, 0.12), "q": (1.0, -1.0, 0.45)}
 BG_TOL = 18 / 255      # a pixel is background when the luminance of its difference from the background is this or less
 PAIRS_BG = (36, 36, 42)
 PAD = 20
@@ -47,7 +49,7 @@ def fit_dist(cam, corners, c, d, fill=0.9):
     return hi
 
 
-def render_views(obj, out_dir, prefix, res=(640, 560), views=("front", "side", "q"), engine="CYCLES"):
+def render_views(obj, out_dir, prefix, res=(640, 560), views=("front", "side", "back", "q"), engine="CYCLES"):
     """Renders obj alone to <out_dir>/<prefix>_<view>.png and returns the paths. Other objects are hidden from the
     render and the scene settings are put back afterwards."""
     sc = bpy.context.scene
