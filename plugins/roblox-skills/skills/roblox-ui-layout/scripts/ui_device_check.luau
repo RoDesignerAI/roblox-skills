@@ -307,7 +307,9 @@ local function check(name: string): string
 			zone(label, cx0, cy0, cx1, cy1, "warn")
 		end
 		if coreGui(Enum.CoreGuiType.PlayerList) then
-			zone("the player list (approx)", W - 214, 4, W - 4, 0.5 * H, "warn")
+			-- default player list column, measured (section 1): 320 px wide, 4 px from the right edge and 4 px under
+			-- the top bar, half the screen height tall; the list grows into it as players join
+			zone("the player list", W - 324, 4, W - 4, 4 + math.floor(0.5 * FH), "warn")
 		end
 	end
 

@@ -57,6 +57,7 @@
             "small_tablet_safe_frame_px",
             "test_presets_every_change",
             "test_presets_before_done",
+            "desktop_small_window_px",
             "docs_notched_phone_safe_frame_px",
             "touch_controls_large_when_short_side_over_px",
             "core_ui_small_when_height_under_px",
@@ -236,6 +237,26 @@
                       "items": {
                         "type": "string"
                       }
+                    }
+                  }
+                }
+              ]
+            },
+            "desktop_small_window_px": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/leaf"
+                },
+                {
+                  "properties": {
+                    "v": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
                     }
                   }
                 }
@@ -1243,7 +1264,10 @@
               "required": [
                 "phone",
                 "desktop_width_px",
-                "desktop_height_share"
+                "desktop_from_right_px",
+                "desktop_below_top_bar_px",
+                "desktop_height_share",
+                "desktop_one_player_end_px"
               ],
               "properties": {
                 "phone": {
@@ -1280,6 +1304,36 @@
                     }
                   ]
                 },
+                "desktop_from_right_px": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/leaf"
+                    },
+                    {
+                      "properties": {
+                        "v": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "desktop_below_top_bar_px": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/leaf"
+                    },
+                    {
+                      "properties": {
+                        "v": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  ]
+                },
                 "desktop_height_share": {
                   "allOf": [
                     {
@@ -1291,6 +1345,21 @@
                           "type": "number",
                           "minimum": 0,
                           "maximum": 1
+                        }
+                      }
+                    }
+                  ]
+                },
+                "desktop_one_player_end_px": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/leaf"
+                    },
+                    {
+                      "properties": {
+                        "v": {
+                          "type": "number",
+                          "minimum": 0
                         }
                       }
                     }
