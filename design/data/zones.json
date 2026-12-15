@@ -17,6 +17,7 @@
       "small_tablet_safe_frame_px": {"v": [959, 541], "p": "measured", "src": "Amazon Fire HD 10 (2023) preset (960x600) in Play; large touch controls", "date": "2026-11-12"},
       "test_presets_every_change": {"v": ["Samsung Galaxy A06", "iPhone 17 Pro", "iPad 10th Generation"], "p": "opinion", "src": "Studio Device Simulator preset names; roblox-ui-mobile section 1", "date": "2026-11-12"},
       "test_presets_before_done": {"v": ["Samsung Galaxy A06", "iPhone 17 Pro", "Amazon Fire HD 10 (2023)", "iPad 10th Generation", "Average Windows", "HD 1080"], "p": "opinion", "src": "the list ui_device_check.luau sweeps", "date": "2026-11-12"},
+      "desktop_small_window_px": {"v": [1288, 646], "p": "measured", "src": "Studio's default Play window, a custom desktop device (viewport 1287x645); a HUD that lints clean at 1920x1080 can fail here: everything draws about 0.6x, so 22-28 px text becomes 13-17 px, text under 18 px needs 4.5:1 contrast and gaps shrink until outlines merge; RoDesigner kit lint 0.1.115 Lint.simulate(\"desktop_small\")", "date": "2026-12-15"},
       "docs_notched_phone_safe_frame_px": {"v": [733, 313], "p": "documented"},
       "touch_controls_large_when_short_side_over_px": {"v": 500, "p": "measured", "src": "engine scripts"},
       "core_ui_small_when_height_under_px": {"v": 500, "p": "measured", "src": "engine scripts"},
@@ -86,8 +87,11 @@
       },
       "player_list": {
         "phone": {"v": "hidden; centred modal from the menu", "p": "measured"},
-        "desktop_width_px": {"v": [166, 210], "p": "measured", "src": "legacy values"},
-        "desktop_height_share": {"v": 0.5, "p": "measured", "src": "legacy values"}
+        "desktop_width_px": {"v": [320, 320], "p": "measured", "src": "one fixed width at every window size, not scaled (the range form is kept for schema 1.x); Studio Play, one player, CoreGui.PlayerList.Children: 320 x 539 at x 1595-1915 on a 1919x1079 viewport, 320 x 322 at x 963-1283 on 1287x645", "date": "2026-12-15"},
+        "desktop_from_right_px": {"v": 4, "p": "measured", "src": "same reads: the right edge is 4 px inside the viewport", "date": "2026-12-15"},
+        "desktop_below_top_bar_px": {"v": 4, "p": "measured", "src": "same reads: the list starts at y 4, where y 0 is the bottom of the 58 px top bar", "date": "2026-12-15"},
+        "desktop_height_share": {"v": 0.5, "p": "measured", "src": "of the screen height: 539 of 1079 px and 322 of 645 px; the column the list grows into as players join", "date": "2026-12-15"},
+        "desktop_one_player_end_px": {"v": 82, "p": "measured", "src": "with one player the header plus one row end at y 82, measured from the bottom of the top bar (the list starts at y 4)", "date": "2026-12-15"}
       },
       "emote_wheel_diameter_px": {
         "phone": {"v": [150, 300], "p": "measured"},
