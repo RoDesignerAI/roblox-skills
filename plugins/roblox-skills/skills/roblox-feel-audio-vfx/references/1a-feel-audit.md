@@ -61,7 +61,7 @@ Size the answer to the row: something that happens every second gets a tick unde
 - One feedback module that the other scripts call, which owns the camera's FOV and shake, tags what it creates and restores what it borrowed (the ownership, FOV and shake rules of 3b).
 - Hover effects are for a mouse; a touch screen gets the press only.
 - `GuiService.ReducedMotionEnabled` and the game's own "reduce effects" switch are honoured from the first build: no shake, kicks, flights or confetti with them on; sound, colour and numbers stay (3b).
-- Full-screen flashes at most twice a second in play (3b). Shakes combine by max, never by sum (section 3).
+- Full-screen flashes at most 3 in any second (3b). Shakes combine by max, never by sum (section 3).
 - Sounds come from the licensed catalog or the owner's own uploads: an id the game may not play is silent in the live game (`roblox-audio` section 7).
 
 **Output: the step 0 findings, then one table sorted by impact** (how often x how much it matters, highest first):
