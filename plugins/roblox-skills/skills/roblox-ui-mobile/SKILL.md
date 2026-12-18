@@ -184,7 +184,7 @@ Moved to [references/4-opening-a-panel.md](references/4-opening-a-panel.md) (pat
 
 ## 4a. HUD motion
 
-Moved to [references/4a-hud-motion.md](references/4a-hud-motion.md): how each HUD element moves: counters, currency flying to the counter, numbers over the world, bars, skill and action buttons, toasts, badges and idle attention, the HUD as a whole, native UI particles, and the HUD that leaves when a panel opens. Read it before animating any HUD element.
+Moved to [references/4a-hud-motion.md](references/4a-hud-motion.md): how each HUD element moves: counters, currency flying to the counter, numbers over the world, bars, skill and action buttons (press, cooldown, ready, hover, selected slot), toasts, badges and idle attention, the HUD as a whole, native UI particles, and the HUD that leaves when a panel opens. Read it before animating any HUD element.
 
 ## 5. Text entry and the keyboard
 
