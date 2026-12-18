@@ -189,7 +189,7 @@ List the asset classes (for example machines and furniture, building kit, charac
 
 ## 6b. First proof (after the plan, before the full build)
 
-Moved to [references/6b-first-proof.md](references/6b-first-proof.md): the four first-proof routes after the plan (core-fun prototype, concept images, concept trailer, straight to the full build), when to pick each and how to make each, free or with RoDesigner. Read it when the plan is approved.
+Moved to [references/6b-first-proof.md](references/6b-first-proof.md) (paths in it start at this skill's folder): the four first-proof routes after the plan (core-fun prototype, concept images, concept trailer, straight to the full build), when to pick each and how to make each, free or with RoDesigner. Read it when the plan is approved.
 
 ## 7. Build loop (stage 7)
 
@@ -262,4 +262,4 @@ Update the brief, list the tasks affected, and say the rework cost in one line b
 
 ## 10. Optional: RoDesigner (only when connected or the user asks)
 
-Moved to [references/10-rodesigner.md](references/10-rodesigner.md): the RoDesigner MCP: its seven tools, the rules for paid steps, which tool fits each stage, and 10a, example images for any design choice (look, characters, UI style, loading screen, effects). Read it when RoDesigner is connected or the user asks for it, and read 10a whenever a visual choice needs example images.
+Moved to [references/10-rodesigner.md](references/10-rodesigner.md) (paths in it start at this skill's folder): the RoDesigner MCP: its seven tools, the rules for paid steps, which tool fits each stage, and 10a, example images for any design choice (look, characters, UI style, loading screen, effects). Read it when RoDesigner is connected or the user asks for it, and read 10a whenever a visual choice needs example images.
