@@ -8,7 +8,7 @@
 --
 -- Stage.setup()      client, idempotent: floor, sky box, Lighting, bloom and grade (it changes Lighting and
 --                    removes the Atmosphere: a test place only, or replace it with your game's own stage)
--- Stage.buildRigs()  server Script or Studio Edit (Players:CreateHumanoidModelFromDescription): two R15 dummies in
+-- Stage.buildRigs()  server Script or Studio Edit (Players:CreateHumanoidModelFromDescriptionAsync): two R15 dummies in
 --                    workspace.CineStage, Hero at (0, 3.19, 0) facing -Z and Target 7 studs ahead facing it, root
 --                    anchored, every AnimationConstraint replaced by a Motor6D so pose_beats can pose them
 --                    (added in the port: the demo did the same joint swap in its place file; ran from a server
@@ -59,7 +59,7 @@ function Stage.buildRigs()
 		{ name = "Target", cf = CFrame.new(0, 3.192, -7) * CFrame.Angles(0, math.pi, 0), color = C(196, 193, 188) },
 	}
 	for _, s in spec do
-		local m = Players:CreateHumanoidModelFromDescription(Instance.new("HumanoidDescription"), Enum.HumanoidRigType.R15)
+		local m = Players:CreateHumanoidModelFromDescriptionAsync(Instance.new("HumanoidDescription"), Enum.HumanoidRigType.R15)
 		m.Name = s.name
 		-- AnimationConstraint joints (physics-driven) ignore Motor6D.Transform: replace each by a Motor6D with
 		-- Part0/Part1 = the attachments' parents and C0/C1 = their CFrames; drop the ball sockets
