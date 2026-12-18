@@ -66,6 +66,8 @@ other clients  <--  replicated Humanoid + VFX event
 
 With StreamingEnabled a client cast can miss unstreamed parts; the server sees everything, so the server cast decides.
 
+Single Collider avatars (the Consistent Gameplay preset; fixes rolling out from 2026-12-07, DevForum t/5022403): Hit & Touch Detection (`TouchAndQueryDetectionMode`) has a third option, Use hitbox, which adds an invisible `HitboxPart` of the same size on every avatar for Touched events and spatial queries; it is destroyed before Died handlers run, so nothing on the body can be touched or raycast after death (corpse looting, kill-feed raycasts). Limbs and torso are forced non-colliding, so scripted ragdolls fall through floors unless `Humanoid.EvaluateStateMachine` is false while ragdolling; destroying the CollisionPart weld or every joint kills the character; read a death position from `UpperTorso`.
+
 Lag tolerance rules (numbers are judgment):
 
 1. Take the shot origin from the server character (root plus 1.5 studs up), not from the client. If you accept a client origin, require it within 10 studs of the server root.
@@ -171,6 +173,7 @@ What changes (all from the docs page unless marked):
 - Synced custom state (health, ammo) goes in attributes on predicted instances; write them only inside bound functions.
 - Create instances in the simulation; do not `Destroy()` there (mark intent with an attribute, destroy in `RunService.PostSimulation`). Sounds and VFX run in a render connection that reads simulation results and can undo mispredicted effects.
 - Camera aim: the camera InputAction no longer replicates; `Player:GetCameraState()` returns CFrame, FieldOfView and ViewportSize synced from client to server (release post).
+- Debugging: since 2026-12-16 the Server Authority Visualizer also opens in the client, and the Studio Assistant skill `rbx-server-authority` builds, audits and debugs server-authoritative games (DevForum t/5035614).
 
 Caveats (each confirmed on the docs page or the release post):
 

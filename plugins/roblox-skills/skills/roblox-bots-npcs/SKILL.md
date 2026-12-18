@@ -25,7 +25,7 @@ Ask: how many agents per server at once, what must they do, can they be simpler 
 
 ## 2. Pathfinding (docs)
 
-- `PathfindingService:CreatePath(params)` computes a route over the navigation mesh. Agent parameters (radius, height, can jump, can climb) and `Costs` per material or region steer it, for example higher cost for water. `PathfindingModifier` and `PathfindingLink` mark regions to avoid or jump gaps.
+- `PathfindingService:CreatePath(params)` computes a route over the navigation mesh. Agent parameters (radius, height, can jump, can climb) and `Costs` per material or region steer it, for example higher cost for water. `PathfindingModifier` and `PathfindingLink` mark regions to avoid or jump gaps. Improved Navigation (Early Access since 2026-12-16) rebuilds pathfinding, but experiences that use it cannot be published yet: keep `PathfindingService` (`roblox-engine-2026` section 6).
 - In Studio, turn on **Navigation mesh** and **Pathfinding modifiers** in Visualization Options to see where agents can walk and what the engine thinks of your map.
 - Recompute when the path is blocked or the target moves far. Follow waypoints with `Humanoid:MoveTo`, and treat a jump waypoint as a jump.
 - Straight-line move (`MoveTo`, a tween) is enough when nothing is in the way. Use pathfinding only where the map needs it.

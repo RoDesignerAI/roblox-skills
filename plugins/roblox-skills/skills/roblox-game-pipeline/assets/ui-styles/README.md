@@ -30,7 +30,7 @@ Themed looks (words only, no card; build them on the closest basic style when th
 | Cozy wood | wood planks, cream parchment cards, amber price pills | Farming, garden, cooking, shop sims | Grow a Garden | Bright cards |
 | Illustrated | torn paper, hand-drawn ink outline, desaturated with one accent | Horror, survival, co-op | Dandy's World, DOORS, 99 Nights in the Forest | Dark flat (needs hand-drawn 9-slice art) |
 
-Not carded: glass (frosted translucent panels), a designer trend with no confirmed top game; a native per-element UI blur is on the roadmap for early 2027, so today it needs a screen-wide `BlurEffect` or fake glass.
+Not carded: glass (frosted translucent panels), a designer trend with no confirmed top game; a native per-element `UIBlur` has been a Studio Beta since 2026-12-09 that live games cannot publish with yet (DevForum t/5025072), so today it needs a screen-wide `BlurEffect` or fake glass.
 
 ## Build notes per style
 
