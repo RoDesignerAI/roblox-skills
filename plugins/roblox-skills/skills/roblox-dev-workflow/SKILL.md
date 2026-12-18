@@ -51,6 +51,8 @@ Doc map (official, no login; "never guess a URL", a wrong path returns an HTML 4
 | 7 Publish | Maturity questionnaire, icon, thumbnails, description, publish | Live place loads every asset; rollback version noted |
 | 8 Live ops | Analytics review, updates, events, monetization tuning | Weekly review of retention, funnel and crash data |
 
+These phases run inside the `roblox-game-pipeline` stages: phases 0-1 are its stages 0-6 (tool check to plan), phases 2-5 run inside stage 7 Build, phase 6 is stage 8 Verify, phase 7 is stage 9 Release and phase 8 follows it. Say "phase" for this table and "stage" for the pipeline's.
+
 Do phases in order. Skipping the greybox is the most common failure: art and UI built around a loop nobody has played.
 
 **The agent never builds final art from parts** (owner rule, 2026-11-05, tightened 2026-11-09: agent-made art looked too low quality).

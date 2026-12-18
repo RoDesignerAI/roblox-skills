@@ -44,15 +44,7 @@ Most players hold a phone, so the phone layout is the design and tablet and desk
 
 Measured in the Studio 0.747 Device Simulator, in Play, landscape (2026-11-12). The safe frame is where a default ScreenGui draws: the screen minus the notch insets and the 58 px top bar. `Camera.ViewportSize` still includes the top bar, so it reads 58 px taller: 705x338 on the Galaxy A06 and 750x381 on iPhone 17 Pro (read 2026-11-13).
 
-| Studio preset | Screen | Safe frame | Touch controls | `ViewportDisplaySize` | Keyboard height | Frame left above the keyboard |
-|---|---|---|---|---|---|---|
-| Samsung Galaxy A06 | 800x360 | 705x280 | small, jump button 70 px | Small | 162 px | top 140 px |
-| iPhone 17 Pro | 874x402 | 750x323 | small | Small | 181 px | top 143 px |
-| iPhone 16 Pro Max | 956x440 | 830x381 | small | Small | 198 px (preset value) | not run |
-| Amazon Fire HD 10 (2023) | 960x600 | 959x541 | large, jump button 120 px | Small | 302 px | top 240 px |
-| iPad 10th Generation | 1180x820 | 1179x761 | large | Medium | 413 px | top 349 px |
-| Average Windows | 1366x768 | 1365x710 | none | Medium | | |
-| HD 1080 | 1920x1080 | 1919x1021 | none | Medium | | |
+The preset table (screen, safe frame, touch controls, `ViewportDisplaySize`, keyboard height and the frame left above it) is `roblox-ui-layout` section 6, the one copy.
 
 When to use which (judgment, from section 0):
 

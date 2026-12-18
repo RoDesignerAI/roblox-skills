@@ -23,7 +23,7 @@ Numbers below were measured on **2026-11-01** from 76 games: the top 40 of Top P
 |---|---|---|---|
 | Thumbnails (images/videos) | median 3, p10 2, p90 6 | median 8, p10 3, p90 10 | Ship at least 3 custom at launch, add toward 8-10 as the game matures |
 | Description length (chars) | median 507, p10 244, p90 936 | median 504, p10 147 | Aim 250-900 chars; the first lines carry the how-to-play |
-| Max players per server | median 15, p10 5, p90 30 | median 20, p10 10, p90 45 | 12-20 is the common band; common values 7, 10, 12, 15, 16, 20, 30 |
+| Max players per server | median 15, p10 5, p90 30 | median 20, p10 10, p90 45 | 12-20 is the common band; common values 7, 10, 12, 15, 16, 20, 30; all 76 together: median 16 (`roblox-design-and-launch` section 1a) |
 | Active game passes | median 6, p10 0, p90 14 (7 of 46 have none) | median 6, p10 1, p90 14 | Plan about 4-8 passes; 0 is possible but rare |
 | Pass price (Robux) | median 199, p10 50, p90 699 | median 350, p10 95, p90 1,600 | Price ladder below |
 | Like ratio | median 0.906, p10 0.76 | median 0.908, p10 0.84 | A new game under about 0.76 is in the bottom decile of chart games |
