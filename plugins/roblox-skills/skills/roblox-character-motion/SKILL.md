@@ -47,7 +47,7 @@ Pair with `roblox-feel-audio-vfx` section 3a (loading, priorities, replication),
 
 Layered writes, measured (Studio, 2026-11-19, R15 rig with `AnimationConstraint` joints, client, a looping track playing): an offset written to the root joint's `Transform` showed only when written in `RunService.PreSimulation`; written in `PreAnimation`, `PostSimulation` or `PreRender` it was overwritten by the Animator or never drawn. With no track playing nothing resets `Transform`, so `offset * joint.Transform` adds up frame after frame: save a base once and write `offset * base`, then put the base back. `PreSimulation` fires once per physics step, four times per drawn frame on a 15 fps client, so per-frame counters belong in `PreRender`. `roblox-feel-audio-vfx` `scripts/hit_stop.luau` does all three.
 
-Not available yet (2026-11): shared animations across creators (early 2027), root motion (mid 2027). Animation ids follow new uploads only until 2027-03-31: after that an id without `&version=<n>` keeps the version current on that date (asset versioning, `roblox-engine-2026` section 6), so pin versions or use `AssetService:GetLatestVersionUriAsync`.
+Not available yet (2026-11): shared animations across creators (early 2027), root motion (mid 2027 on the roadmap; the High-Fidelity Motion Studio Beta of 2026-12-08 already uses Root Motion for default character movement, `roblox-engine-2026` section 2). Animation ids follow new uploads only until 2027-03-31: after that an id without `&version=<n>` keeps the version current on that date (asset versioning, `roblox-engine-2026` section 6), so pin versions or use `AssetService:GetLatestVersionUriAsync`.
 
 ## 2. Write a motion spec first
 
@@ -201,7 +201,7 @@ What follows:
 |---|---|
 | Animation Editor, Publish to Roblox | Manual. For a group game set the Creator to the group. To hand a baked sequence to the user, save it into the place (for example `ServerStorage`) and ask them to open and publish it in the Animation Editor |
 | Open Cloud Assets API, `assetType` Animation | `.rbxm` or `.rbxmx` up to 20 MB, `assets` write scope, owner in `creationContext` (user or group that owns the game), poll the operation. Docs warn that files made outside Studio may fail; a script-built sequence has not been tested by us. Ask before uploading (it creates an asset on the user's account) |
-| `AssetService:CreateAssetAsync` | Does not support animations |
+| `AssetService:CreateAssetAsync` | Does not support animations. `AssetService:CreatePlatformContentAsync` (full release 2026-12-16; plugins, Studio MCP with `asset:write`, Open Cloud Luau) supports `Animation` (DevForum t/5035325; not tested by us) |
 
 An animation owned by another account usually fails to load. After upload, replace the temporary id in code with the uploaded `rbxassetid://`, then test in a published place or a Team Test, not only Studio Play.
 

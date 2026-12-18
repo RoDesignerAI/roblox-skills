@@ -95,6 +95,8 @@ end
 
 Left out: bot fill, awards, teams, spectators. With `CharacterAutoLoads` off nobody spawns until `LoadCharacterAsync`, so also load players on join for Waiting and Intermission.
 
+Pre-roll ads (live from 2026-12-15, DevForum t/5032249) play while the game loads on a player's device. Keep a new player in a neutral waiting state (loading screen, still camera) and start their round, timer or tutorial when `player.Presence` is `Enum.PlayerPresence.Connected`, not on `PlayerAdded`.
+
 ## 3. Teams and spawns (each property confirmed on the live class pages)
 
 | Item | Behavior |
@@ -118,7 +120,7 @@ Both places live in one universe. On the match place set Access Control for Plac
 
 1. Lobby collects a group (queue, party or private code) and saves their data (section 5).
 2. The lobby server makes a GUID with `HttpService:GenerateGUID(false)`, sets `TeleportOptions.ReservedServerId` and `TeleportOptions:SetTeleportData` (ids and settings only), and calls `TeleportService:TeleportAsync(matchPlaceId, players, options)` inside `pcall`.
-3. The match server checks `game.PrivateServerId ~= "" and game.PrivateServerOwnerId == 0` (reserved) and reads `Player:GetJoinData()`. It waits a join timeout, then starts with bots for missing players.
+3. The match server checks `game.PrivateServerId ~= "" and game.PrivateServerOwnerId == 0` (reserved) and reads `Player:GetJoinData()`. It waits a join timeout, then starts with bots for missing players. In a place enrolled in the friend-join beta (from 2026-12-14, DevForum t/5025081) a player can also arrive by joining a friend, without that `TeleportData` and before the lobby's checks: read `Player.FollowUserId` on the server and run the checks, or teleport them back to the lobby.
 4. After Results it saves, then teleports everyone back to the lobby place with no private routing field.
 
 `TeleportOptions` (live docs 2026-11-03; devforum 4963250 announced the change 2026-10-28):
@@ -134,7 +136,7 @@ Both places live in one universe. On the match place set Access Control for Plac
 - Deprecated, still working: the TeleportOptions fields `ShouldReserveServer` and `ReservedServerAccessCode`; the TeleportService methods `ReserveServerAsync`, `ReserveServer`, `TeleportToPrivateServer`, `TeleportPartyAsync`; the client `Teleport`. Reserving first does nothing; it only returns a random GUID. Old access codes stay valid.
 - Generate GUIDs on the server only. Store the GUID (DataStore) if players must return to the same private match. `DataModel.PrivateServerId` stays the same across restarts of that server; `DataModel.JobId` does not. `TeleportAsyncResult.PrivateServerId` returns it after a private teleport.
 - Party teleport: one `TeleportAsync` call, up to 50 players, one experience. `Player.PartyId` (hidden) with `SocialService:GetPlayersByPartyId` lists a party. The arrivals see `Members` in `Player:GetJoinData`. Test party code with Studio's Party Simulator.
-- VIP: access can be removed at any moment, so handle `TeleportService.TeleportInitFailed`. A plain teleport with no routing field can land a player on the VIP server they recently used. An opt-out field was announced but is not in the docs yet: verify before relying on either. Known issue (staff post 2026-10-28, edited 2026-11-03, fix in progress): for a VIP server joined through a link code, a `VipServerId` teleport to a place other than the root place fails when Secure Teleports is on for the experience; teleports to the root place are not affected. Retest before selling private servers that span places.
+- VIP: access can be removed at any moment, so handle `TeleportService.TeleportInitFailed`. A plain teleport with no routing field can land a player on the VIP server they recently used. An opt-out field was announced but is not in the docs yet: verify before relying on either. Known issue (staff post 2026-10-28, edited 2026-11-03, fix in progress): for a VIP server joined through a link code, a `VipServerId` teleport to a place other than the root place fails when Secure Teleports is on for the experience; teleports to the root place are not affected. Retest before selling private servers that span places. Since 2026-12-03 `MarketplaceService:PromptVIPServerPurchase(player)` sells a new private server inside the game at the price in its private server settings (Creator Dashboard > Creations > game > Audience > Advanced Settings > Private Servers); it creates only new servers (DevForum t/5014427).
 
 ## 5. Teleport safety and failure
 
