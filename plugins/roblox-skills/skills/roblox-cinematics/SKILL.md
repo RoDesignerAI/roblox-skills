@@ -42,7 +42,7 @@ If the genre is a simulator or tycoon and the developer is unsure, recommend a 5
 
 Keep the first minute interactive: a long intro before the first action costs the early retention that the platform data points to (median session about 7 min).
 
-Measured in one game: a 48 s first-join intro was finished by everyone who watched it, yet 77 percent of first sessions on phones and 66 percent on computers skipped it, at 7-9 s; on tablets 19 percent skipped, at 13-20 s (field note, 2026-11-16). Log a cutscene-end event with how it ended (finished or skipped) and when, per device. What the first 7-9 s show is all most players see (judgment).
+Measured in one game: a 48 s first-join intro was finished by everyone who watched it, yet 77 percent of first sessions on phones and 66 percent on computers skipped it, at 7-9 s; on tablets 19 percent skipped, at 13-20 s (field note, 2026-11-16). Log a cutscene-end event with how it ended (finished or skipped) and when, per device. What the first 7-9 s show is all most players see, so put the best shot there (judgment).
 
 ## 3. Three ways to make one
 
