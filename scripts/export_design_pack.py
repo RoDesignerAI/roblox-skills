@@ -523,8 +523,46 @@ def sections(text, wanted):
     return ["\n".join(found[w]).rstrip() for w in wanted]
 
 
+# A section moved out of a SKILL.md keeps its heading there with one line under it:
+# "Moved to [references/x.md](references/x.md): what it holds." The file starts with the same heading.
+STUB = re.compile(r"Moved to \[(references/[\w.-]+\.md)\]\(\1\)[^\n]*")
+
+
+def skill_text(skill):
+    """SKILL.md with each moved section read back from its references/ file: the text as one document."""
+    d = SKILLS / skill
+    out = []
+    for part in re.split(r"(?m)^(?=## )", (d / "SKILL.md").read_text()):
+        heading, _, body = part.partition("\n")
+        m = STUB.fullmatch(body.strip()) if part.startswith("## ") else None
+        if m:
+            moved = (d / m.group(1)).read_text()
+            if not moved.startswith(heading + "\n"):
+                raise ValueError("%s/%s must start with %r" % (skill, m.group(1), heading))
+            part = moved.rstrip("\n") + body[len(body.rstrip("\n")):]
+        out.append(part)
+    return "".join(out)
+
+
+def moved_errors():
+    """Every stub resolves, and every references/ file that starts with a section heading has a stub."""
+    errs = []
+    for d in sorted(SKILLS.iterdir()):
+        if not (d / "SKILL.md").is_file():
+            continue
+        try:
+            skill_text(d.name)
+        except (OSError, ValueError) as e:
+            errs.append("moved sections %s: %s" % (d.name, e))
+        linked = set(STUB.findall((d / "SKILL.md").read_text()))
+        for f in sorted(d.glob("references/*.md")):
+            if HEADING.match(f.read_text()) and "references/" + f.name not in linked:
+                errs.append("moved sections %s: references/%s has no stub in SKILL.md" % (d.name, f.name))
+    return errs
+
+
 def guide_text(skill, wanted):
-    text = (SKILLS / skill / "SKILL.md").read_text()
+    text = skill_text(skill)
     if wanted is None:
         return text
     head = ("# %s (sections %s)\n\n<!-- Sections %s of plugins/roblox-skills/skills/%s/SKILL.md. The other sections are left out of the pack; "
@@ -587,7 +625,7 @@ def refs(skill, text, packed, paths):
 
 def collect():
     """Return (files, errors). files: list of (pack path, bytes, manifest entry)."""
-    files, errs = [], []
+    files, errs = [], moved_errors()
     try:
         data = load_data()
     except (ValueError, IndexError, KeyError) as e:

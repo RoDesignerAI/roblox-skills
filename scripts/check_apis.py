@@ -2,7 +2,7 @@
 """Check that Roblox API names used in the skills still exist in the live docs.
 
 Usage: python3 -I scripts/check_apis.py [skills_dir]
-Reads every SKILL.md, finds Class.Member / Class:Method / Enum.Name.Item tokens whose
+Reads every SKILL.md and references/*.md, finds Class.Member / Class:Method / Enum.Name.Item tokens whose
 class is in the live engine index, fetches the class page and reports tokens that are
 missing or marked deprecated. Needs network, no login. Exit code 1 if anything is missing.
 """
@@ -27,15 +27,15 @@ for m in re.finditer(r"/reference/engine/(classes|datatypes|enums)/([A-Za-z0-9_]
 
 tok = re.compile(r"\b([A-Z][A-Za-z0-9]+)(?:[.:]([A-Z][A-Za-z0-9]+))(?:\.([A-Z][A-Za-z0-9]+))?")
 used = {}  # (kind, name, member) -> set(files)
-for f in sorted(skills.glob("*/SKILL.md")):
+for f in sorted([*skills.glob("*/SKILL.md"), *skills.glob("*/references/*.md")]):
     text = f.read_text(encoding="utf8")
     for m in tok.finditer(text):
         a, b, c = m.groups()
         if a == "Enum":
             if b in kinds and kinds[b] == "enums" and c:
-                used.setdefault(("enums", b, c), set()).add(f.parent.name)
+                used.setdefault(("enums", b, c), set()).add(f.parent.name if f.name == "SKILL.md" else f.parent.parent.name)
         elif a in kinds and kinds[a] != "enums":
-            used.setdefault((kinds[a], a, b), set()).add(f.parent.name)
+            used.setdefault((kinds[a], a, b), set()).add(f.parent.name if f.name == "SKILL.md" else f.parent.parent.name)
 
 pages = {}
 def page(kind, name):
