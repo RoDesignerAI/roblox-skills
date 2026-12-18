@@ -1138,6 +1138,7 @@ The rules that the owner's verdicts and our test builds keep coming back to, in 
 | Fire shrinks as it ends | a fire stops dead or thins out to one piece |
 | Reads at its distance | its pieces are under about 4 px on a phone (size table below) |
 | Nothing left behind | the effect stays where its object was while the object moves on |
+| Sound on its beat | a cue starts after its moment: an `AudioPlayer` created and played on the beat started 0.35-0.48 s late while it loaded, even for an asset already heard (field note, 2026-12-18). Make every cue's player before the cast and keep it ready (`roblox-audio` section 6) |
 
 **Which section.**
 
