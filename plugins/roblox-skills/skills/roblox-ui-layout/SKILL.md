@@ -154,14 +154,18 @@ Phone details from the docs (read 2026-11-12):
 
 ## 6. Check every UI change at these sizes
 
-| Studio preset | Screen (UI px) | Safe frame in Play | Why |
-|---|---|---|---|
-| Samsung Galaxy A06 | 800 x 360 | 705 x 280 | smallest common phone frame, the largest Android class, small controls |
-| iPhone 17 Pro | 874 x 402 | 750 x 323 | notch insets (62 px each side) |
-| Amazon Fire HD 10 (2023) | 960 x 600 | 959 x 541 | small tablet, large controls |
-| iPad 10th Generation | 1180 x 820 | 1179 x 761 | tablet reach, Medium display size |
-| Average Windows | 1366 x 768 | 1365 x 710 | small laptop, chat and player list |
-| HD 1080 | 1920 x 1080 | 1919 x 1021 | the most common desktop |
+Measured in the Studio 0.747 Device Simulator, in Play, landscape (2026-11-12); how to read the safe frame: `roblox-ui-mobile` section 1.
+
+| Studio preset | Screen (UI px) | Safe frame in Play | Touch controls | `ViewportDisplaySize` | Keyboard height (frame left above it) | Why |
+|---|---|---|---|---|---|---|
+| Samsung Galaxy A06 | 800 x 360 | 705 x 280 | small, jump button 70 px | Small | 162 px (top 140 px) | smallest common phone frame, the largest Android class, small controls |
+| iPhone 17 Pro | 874 x 402 | 750 x 323 | small | Small | 181 px (top 143 px) | notch insets (62 px each side) |
+| Amazon Fire HD 10 (2023) | 960 x 600 | 959 x 541 | large, jump button 120 px | Small | 302 px (top 240 px) | small tablet, large controls |
+| iPad 10th Generation | 1180 x 820 | 1179 x 761 | large | Medium | 413 px (top 349 px) | tablet reach, Medium display size |
+| Average Windows | 1366 x 768 | 1365 x 710 | none | Medium | | small laptop, chat and player list |
+| HD 1080 | 1920 x 1080 | 1919 x 1021 | none | Medium | | the most common desktop |
+
+Before a release, also iPhone 16 Pro Max: 956 x 440, safe frame 830 x 381, small touch controls, Small, keyboard 198 px (preset value, not run).
 
 Every change: Samsung Galaxy A06, iPhone 17 Pro and iPad 10th Generation. Before done: all six (the sweep script's list). Desktop gets two sizes, 1920x1080 and the small window 1288x646 (`Lint.simulate("desktop_small")` in the RoDesigner kit lint 0.1.115; in Studio a custom desktop device), because a HUD that lints clean at 1920x1080 can fail there. Studio's default Play window is about that size and draws everything about 0.6x, so 22-28 px text becomes 13-17 px (text under 18 px needs 4.5:1 contrast) and gaps shrink until outlines merge. Before release: add iPhone 16 Pro Max (956 x 440) and a real phone. Why these, and why not an old small preset such as iPhone 7: `roblox-ui-mobile` sections 0-1. Portrait only if the game allows it; console only if it ships there (section 5, the Xbox preset, by eye).
 
