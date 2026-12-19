@@ -13,6 +13,11 @@
 --                    anchored, every AnimationConstraint replaced by a Motor6D so pose_beats can pose them
 --                    (added in the port: the demo did the same joint swap in its place file; ran from a server
 --                    Script in Studio 0.748 Play, 2026-11-18: 15 Motor6Ds on the hero, pose_beats posed both)
+-- Stage.showcase(opts) client or Studio Edit, opt-in: the dusk look of the RoDesigner showcase clips (2026-12-18): a
+--                    navy twilight sky, low blue ambient and a blue haze, so a glowing effect reads on a dark
+--                    stage; opts.floor = true adds a 512-stud slate floor (ShowcaseFloor, top at y = 0) for a
+--                    place without one. Returns restore(), which puts the place's own Lighting and Atmosphere back
+--                    and removes the floor. It changes how the whole place looks: only with the user's yes.
 -- Stage.hero(), Stage.target() return the two dummies. Stage.HUE is the palette every element reads: change it
 -- here to recolour the whole cutscene.
 -- A player's own character usually has Motor6D joints already; a rig with AnimationConstraint joints ignores
@@ -209,6 +214,56 @@ function Stage.setup()
 	for _, d in workspace:WaitForChild("CineStage"):GetDescendants() do
 		if d:IsA("Humanoid") then
 			d.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+		end
+	end
+end
+
+
+-- The dusk stage of the showcase clips (values from the grapple and air combo stages, 2026-12-18): ClockTime 19.4 gives a
+-- navy sky with stars over a dim horizon glow; the Atmosphere's haze separates grey dummies from the sky.
+local SHOWCASE_LIGHT = { ClockTime = 19.4, Brightness = 2, Ambient = C(64, 66, 86), OutdoorAmbient = C(110, 115, 145) }
+local SHOWCASE_AIR = { Density = 0.32, Offset = 0.1, Color = C(48, 60, 96), Decay = C(24, 30, 56), Glare = 0, Haze = 1.4 }
+
+function Stage.showcase(opts)
+	opts = opts or {}
+	local savedLight = {}
+	for k in SHOWCASE_LIGHT do
+		savedLight[k] = Lighting[k]
+	end
+	setProps(Lighting, SHOWCASE_LIGHT)
+	local air = Lighting:FindFirstChildOfClass("Atmosphere")
+	local savedAir
+	if air then
+		savedAir = {}
+		for k in SHOWCASE_AIR do
+			savedAir[k] = air[k]
+		end
+	else
+		air = Instance.new("Atmosphere")
+		air.Name = "ShowcaseAtmosphere"
+		air.Parent = Lighting
+	end
+	setProps(air, SHOWCASE_AIR)
+	local floor
+	if opts.floor then
+		floor = Instance.new("Part")
+		floor.Name = "ShowcaseFloor"
+		floor.Anchored = true
+		floor.Size = Vector3.new(512, 2, 512)
+		floor.CFrame = CFrame.new(0, -1, 0)
+		floor.Material = Enum.Material.Slate
+		floor.Color = C(92, 90, 98)
+		floor.Parent = workspace
+	end
+	return function()
+		setProps(Lighting, savedLight)
+		if savedAir then
+			setProps(air, savedAir)
+		else
+			air:Destroy()
+		end
+		if floor then
+			floor:Destroy()
 		end
 	end
 end
