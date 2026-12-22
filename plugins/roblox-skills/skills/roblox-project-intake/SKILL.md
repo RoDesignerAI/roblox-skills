@@ -1,6 +1,6 @@
 ---
 name: roblox-project-intake
-description: "Use FIRST when a user starts a new Roblox game, prototype, or big feature, or opens a Roblox project the agent has not worked in before. The agent checks the tools (Studio, Studio MCP, git required; Script Sync or Rojo, Blender MCP, Open Cloud key optional), guides setup, interviews the user, and writes a project brief before any design, code or asset work. Also when the request is vague ('make me a Roblox game', 'add a shop'), when Studio MCP or Blender MCP is not connected or the user asks how to set them up, when no CLAUDE.md, AGENTS.md or docs/brief.md exists in the project, when the user switches genre or target audience, or before choosing between Blender, Roblox Cube, Creator Store and Assistant for art."
+description: "Use FIRST when starting a Roblox game or opening one for the first time: checks the tools (Studio, MCP, git, Blender, Open Cloud), guides setup, interviews the user and writes the project brief. Also when a request is vague ('make me a Roblox game') or the genre or audience changes."
 last_reviewed: 2026-12-22
 sources:
   - https://create.roblox.com/docs/production/game-design/prototyping

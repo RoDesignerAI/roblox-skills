@@ -1,6 +1,6 @@
 ---
 name: roblox-blender-export
-description: "Use when making Roblox meshes in Blender (weapons, props, kit pieces, voxel animals, icons) and getting them into Studio: scale, pivot, axis, FBX export call, color-as-texture, triangle budgets, collision, upload. Also when an imported mesh is the wrong size, faces the wrong way, renders white/untextured, is inside-out, too heavy, or collides badly; before scripting a Blender asset pipeline or Open Cloud upload; when driving a live Blender through MCP or sharing it between sessions; when tiers or variants in a batch look alike. Also before building a prop from a concept image (model sheet, side-by-side compare loop), when pieces flicker or show through in Studio (coplanar or inside-out checks), and when baking ambient occlusion and edge light into a colour map."
+description: "Use when making Roblox meshes in Blender and getting them into Studio: scale, pivot, axis, FBX export, palette colors, triangle budgets, collision, baking, Blender MCP (also shared by sessions). Also when a mesh is the wrong size, rotated, white or inside out, or flickers where pieces touch."
 last_reviewed: 2026-12-22
 sources:
   - https://github.com/brain-xiang/grok-studio (skills/blender-assets, reference/roblox_export.py; MIT)

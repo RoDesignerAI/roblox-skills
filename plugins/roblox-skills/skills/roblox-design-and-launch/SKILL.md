@@ -1,6 +1,6 @@
 ---
 name: roblox-design-and-launch
-description: "Use for Roblox game design and release decisions: core loops, risk and reward, difficulty and retries, rewards and quests, feelings to aim for, unit balance, prototyping, onboarding and UX, economy balance, monetization (passes, developer products, subscriptions, ads, Creator Rewards, DevEx), content maturity and age rules, generative-AI rules, icon/thumbnail/description, analytics and experiments, localization. Also when planning or reviewing a game idea against how Roblox players behave (solo-playable, session length, friends, devices, max players), before adding any purchase or chat/AI feature, before the first public publish, when choosing the target audience or maturity label, when a game needs a retention or funnel review, when players quit at one spot or units and weapons feel the same, when adding analytics events (AnalyticsService economy, funnel, journey or custom events), when Home recommendation impressions spike, drop or stay at zero after a release, or when asked what Roblox pays creators."
+description: "Use for Roblox game design and release decisions: core loop, difficulty, rewards, onboarding, economy, monetization (passes, products, ads, DevEx), maturity and AI rules, store text, analytics, localization. Also when players quit early, retention drops or Home impressions fall."
 last_reviewed: 2026-12-22
 sources:
   - https://create.roblox.com/docs/production/roblox-user-base

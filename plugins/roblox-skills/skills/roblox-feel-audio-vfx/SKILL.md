@@ -1,6 +1,6 @@
 ---
 name: roblox-feel-audio-vfx
-description: "Use when tuning Roblox game feel, auditing a game that feels flat, or planning roblox-game-pipeline stage 4 Feel cards. Covers particles, beams, trails, hit and reward feedback, coin fly-to-counter, screen shake, FOV kicks, hit stop, jump feel (coyote time, faster fall, short hop), flashes, tint, haptics, lighting, atmosphere and mobile budgets. Fix invisible or costly effects, washed-out lighting, dark scenes, bloom, dizzying cameras, or animation that fails to play, replicate or win priority. Includes Animator, events and emotes. Build fire slashes, hit impacts, level-up auras and skill cutscenes with impact frames and flash caps. Recreate VFX seals, orbs and sky pillars from clips. Use for fire, explosions, glowing swirls, sword or projectile trails, floor warnings, dotted or detached trails, no-upload textures and freeze-frame capture. Covers Studio particle betas Detail, Warp and AlphaErosion, plus audits of buttons, prompts, pickups, rewards and refusals. Use roblox-audio for sound effects and music."
+description: "Use when building Roblox effects or tuning game feel: particles, beams, trails, fire slashes, hits, auras, skill cutscenes, camera shake, hit stop, jump feel, lighting. Also when a game feels flat, an effect is invisible or heavy, or a scene looks washed out or dark."
 last_reviewed: 2026-12-22
 sources:
   - https://create.roblox.com/docs/audio (objects, effects, assets)

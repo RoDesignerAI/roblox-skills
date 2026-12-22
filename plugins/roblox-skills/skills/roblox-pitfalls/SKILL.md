@@ -1,6 +1,6 @@
 ---
 name: roblox-pitfalls
-description: "Use when publishing a place through Open Cloud, loading Creator Store models at runtime, testing in Studio through MCP, generating meshes with Roblox Cube (Studio MCP generate_mesh), or when something works in Lune tests but not in the engine. Field notes of failures hit while shipping Roblox games with an AI agent. Also on a 409 'Server is busy' publish error, Store models that load live but not in Studio or downloads returning 403, empty Output, MCP screenshots or inputs that fail, a Cube mesh of the wrong size, a blob or 'Too Many Requests', a texture that stays grey or ignores Color, a newly uploaded image that is blank in the live game, 'Failed to upload TexturePack' or 'TexturePack asset creation has failed' in the Studio log, 'User is not authorized' on every asset or a window stuck at login, a camera that clips near walls, characters that fall over or drop through a floor, broken non-Latin text, or a write that works in execute_luau but fails in a script."
+description: "Use when something in Roblox fails without a clear reason: publish error 409, 403 downloads, blank images, 'User is not authorized', failed MCP screenshots or inputs, bad Cube meshes, cameras clipping walls, characters falling through floors, code that passes in Lune but fails in Studio."
 last_reviewed: 2026-12-22
 sources:
   - original field notes (2026-10 to 2026-11)

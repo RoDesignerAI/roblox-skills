@@ -1,6 +1,6 @@
 ---
 name: roblox-studio-ai-tools
-description: "Use when connecting Claude Code to Roblox Studio (official Roblox Studio plugin or the built-in Studio MCP server), choosing among its tools or built-in rbx-* skills, using Studio Assistant (Planning Mode, /generate_mesh, /generate_procedural_model, skills, bring-your-own-key), generating materials/meshes/procedural models, or running Luau headlessly through Open Cloud. Also on 'Roblox_Studio MCP not connected', a tool name that no longer exists (run_code, insert_model, run_script_in_play_mode), a migration from the old studio-rust-mcp-server, multiple Studio windows, an MCP client that should call Open Cloud (open_cloud_invoke, MCP Permissions, import from Blender), MCP key or mouse input that misses its target, writing Assistant skills, or CI that needs to run Luau against a place."
+description: "Use when connecting Claude Code to Roblox Studio or choosing its tools: Studio MCP, plugin, Assistant, mesh and material generation, headless Luau through Open Cloud, CI. Also when MCP is not connected, a tool name is gone, input misses, or several Studio windows are open."
 last_reviewed: 2026-12-22
 sources:
   - Studio MCP built-in skills rbx-permissions and rbx-open-cloud-usage, and the open_cloud_invoke tool description (Studio build of 2026-11-05)
