@@ -2,7 +2,7 @@
 -- impact_frames: screen-wide impact states (33-100 ms each), played as a block of 3-5 states (0.15-0.25 s), the
 -- "dark before the hit" beat (0.25-0.7 s) and a white-out that decays (the peak of a burst). Client only.
 -- Those ranges were read from four public showcase clips (30 or 60 fps, 2026-11-17); roblox-feel-audio-vfx
--- section 3e. Ran in Studio 0.747 and 0.748 Play, 2026-11-18.
+-- section 3e. Ran in Studio 0.751 Play, 2026-12-23.
 --
 -- ImpactFrames.block(states, opts?) -> clock. states = { { kind, dur, ... } }, kinds:
 --   "white"   ColorCorrection Brightness +1 (pure white, the world and every effect)            L 1.0
