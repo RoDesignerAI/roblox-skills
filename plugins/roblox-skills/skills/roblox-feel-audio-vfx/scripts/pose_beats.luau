@@ -10,7 +10,8 @@
 -- Transform writes did nothing and C0 errored ("Unable to assign property C0. Property is read only"; measured).
 --
 -- PoseBeats.play(model, keys, opts?) -> clock. keys = { { t = s, pose = table | name, ease = "snap" |
---   "out" | "in" | "inout" | "linear" } }: the pose is reached AT t; ease shapes the move from the previous key
+--   "out" | "outExpo" | "in" | "inout" | "linear" } } (any other name errors; the camera's ease names differ): the
+--   pose is reached AT t; ease shapes the move from the previous key
 --   ("snap" holds the previous pose until t, then jumps: a move hidden by a cut).
 -- A pose: { [jointName] = CFrame } with jointName one of Root, Waist, Neck, RightShoulder, RightElbow,
 --   RightWrist, LeftShoulder, LeftElbow, LeftWrist, RightHip, RightKnee, RightAnkle, LeftHip, LeftKnee, LeftAnkle.

@@ -86,6 +86,16 @@ function Safety.request(root, t: number, L: number, label: string?, st0): boolea
 	return true
 end
 
+-- A state that ends or fades out: it leaves the screen whatever the count says, so the level follows even when the
+-- request is refused. With the level left at the state's own value the next flashes passed uncounted.
+function Safety.leave(root, t: number, L: number, label: string?)
+	if not Safety.request(root, t, L, label) then
+		local st = state(root)
+		st.dir = if L > st.anchor then 1 else -1
+		st.anchor = L
+	end
+end
+
 -- Would the whole sequence (items = { { t, L } } in time order) pass without a refusal? Tests on a copy.
 function Safety.fits(root, items): boolean
 	local st = state(root)

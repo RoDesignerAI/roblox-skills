@@ -30,7 +30,8 @@ local TweenService = game:GetService("TweenService")
 
 local Kit = {}
 
--- the kit release this file was last changed in (ShopPage and SpinWheel need 0.1.81 or newer)
+-- the RoDesigner kit release this file was taken from (ShopPage and SpinWheel need 0.1.81 or newer); fixes made
+-- here since then do not change it
 Kit.VERSION = "0.1.94"
 
 -- seconds; measured on a designer's window and on live games (section 4 and 4a)
@@ -256,6 +257,8 @@ local function run(owner: Instance, channel: string, delay: number, dur: number,
 			break
 		end
 		finishAnim(slot[channel])
+		slot = byOwner[owner] or {} -- the last channel to end drops the table, and its follow-up makes a new one
+		byOwner[owner] = slot
 	end
 	local pace = Kit.TONE.pace
 	local a = { owner = owner, channel = channel, t0 = os.clock() + delay * pace, dur = math.max(dur * pace, 0.001), style = style, dir = dir, step = step, done = done }
@@ -271,8 +274,8 @@ local function run(owner: Instance, channel: string, delay: number, dur: number,
 end
 
 local function stop(owner: Instance, channel: string)
-	local slot = byOwner[owner]
 	for _ = 1, 4 do
+		local slot = byOwner[owner] -- read again: the last channel to end drops the table
 		if not (slot and slot[channel]) then
 			break
 		end
@@ -467,6 +470,9 @@ local function release(state)
 	if fades[state.root] == state then
 		fades[state.root] = nil
 	end
+	if state.conn then
+		state.conn:Disconnect()
+	end
 end
 
 local function fadeState(root: Instance, skip: { [Instance]: boolean }?, takeover: boolean?)
@@ -474,7 +480,7 @@ local function fadeState(root: Instance, skip: { [Instance]: boolean }?, takeove
 	if not state then
 		state = { root = root, map = {}, alpha = 1 }
 		fades[root] = state
-		root.Destroying:Once(function()
+		state.conn = root.Destroying:Once(function()
 			release(state)
 		end)
 	end
@@ -1066,6 +1072,7 @@ function Kit.shake(gui: GuiObject, o: { reach: number?, time: number? }?)
 	local opt = o or {}
 	local reach = opt.reach or 6
 	stop(gui, "shake")
+	stop(gui, "move") -- still sliding in: take its resting place as home, not a point on the way
 	local home = gui.Position
 	if reduced() then
 		return
@@ -2609,6 +2616,7 @@ function Kit.charge(card: GuiObject, options: { color: Color3?, time: number?, d
 	local body = (card:FindFirstChild("Body") or card) :: GuiObject
 	local corner = body:FindFirstChildOfClass("UICorner")
 	stop(card, "shake")
+	stop(card, "move") -- still sliding in: take its resting place as home, not a point on the way
 	local home = card.Position
 	-- the light: a wash of the colour over the fill and an outline that thickens, inside the card's own scale
 	local wash = make("Frame", { Name = "Flash", Size = UDim2.fromScale(1, 1), BackgroundColor3 = color, BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 19 }, body)
@@ -2979,7 +2987,9 @@ end
 -- the stars burst from" (a judge, 2026-11-22). Kit.banner builds a title that reads as the moment.
 function Kit.stamp(label: GuiObject, hold: number?, done: (() -> ())?, options: { dim: GuiObject?, dimTransparency: number?, avoid: GuiObject? }?)
 	local s = scaleOf(label)
+	stop(label, "scale") -- a title that is still up: end its pop and its leave first (they hide it), then land it again
 	stop(label, "leave")
+	stop(label, "fade")
 	local rest = label.Position
 	label:SetAttribute("KitTransient", true)
 	label.Visible = true
@@ -3165,10 +3175,10 @@ end
 function Kit.callout(card: GuiObject, target: GuiObject, options: { hold: number?, gap: number?, done: (() -> ())? }?)
 	local opt = options or {}
 	local gap = opt.gap or 10
-	stop(card, "leave")
+	stop(card, "scale") -- a card that is still up: end its pop and its leave first (they hide it), then show it
+	Kit.settle(card)
 	card:SetAttribute("KitTransient", true)
 	card.Visible = true
-	Kit.settle(card)
 	local s = scaleOf(card)
 	s.Scale = 1
 	-- the window round the target (or the screen)
@@ -3332,12 +3342,24 @@ end
 
 -- a small float up and down with a tilt: a hero emblem that sits over the frame
 function Kit.bob(gui: GuiObject, px: number?, period: number?, tilt: number?)
+	if loops[gui] and loops[gui].bob then
+		loops[gui].bob:Disconnect()
+		loops[gui].bob = nil
+	end
+	stop(gui, "move") -- still sliding in: take its resting place as home, not a point on the way
 	local home, rest = gui.Position, gui.Rotation
 	loop(gui, "bob", period or 2.4, function(p)
 		local w = math.sin(p * math.pi * 2)
 		gui.Position = home + UDim2.fromOffset(0, -(px or 3) * w)
 		gui.Rotation = rest + (tilt or 0) * w
 	end)
+	local c = loops[gui].bob
+	if c then
+		loops[gui].bob = { Disconnect = function() -- stopped: back to its place, or every stop leaves it a little off
+			c:Disconnect()
+			gui.Position, gui.Rotation = home, rest
+		end }
+	end
 end
 
 -- A diagonal light band across a card or a button. once = true: one sweep now; otherwise a sweep every

@@ -24,7 +24,7 @@
 -- CineCamera.audit(shots, height?) -> { string }: shots where the subject is a dot (under 15% of the frame
 --   height), the camera is inside it, the head is larger than 45% of the frame height (an avatar's face is a flat
 --   shape at that size), the subject stays under 25% of the frame for more than 1.2 s in a row, the frame does not
---   move for more than 0.5 s, the last shot starts with the subject under 45% of the frame, runs over 2.9 s or
+--   move for more than 0.5 s, the last shot starts with the subject under 75% of the frame, runs over 2.9 s or
 --   under 2 s or is a short wider shot after the one the name lands on, a shot right after a burst pulls out or
 --   opens wider than the burst ended,
 --   there is no close shot, cuts keep one side and size for over 1.6 s, or a face close-up looks up from more than

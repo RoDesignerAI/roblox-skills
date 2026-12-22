@@ -308,8 +308,10 @@ function PanelStage:open(panel: GuiObject, options: OpenOptions?)
 	end
 	self:_setHidden(want)
 
-	if not swap and not instant() then
-		scale.Scale = 0.9
+	if not instant() then
+		if not swap then
+			scale.Scale = 0.9
+		end
 		tween(scale, OPEN_TIME, Enum.EasingStyle.Back, Enum.EasingDirection.Out, { Scale = 1 })
 	end
 end

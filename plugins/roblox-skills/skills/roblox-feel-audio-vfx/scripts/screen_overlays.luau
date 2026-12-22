@@ -17,7 +17,7 @@
 -- ScreenOverlays.title(text, opts) -> clock a name card that lands and holds; the fade keeps it on until the black is full
 -- ScreenOverlays.fade(opts) -> clock        the way out: cover the screen (0.5 s), restore under it, fade the game in
 -- ScreenOverlays.flash(opts) -> clock       the peak's flash: never a blank frame (an exposure jump under a thin cover), 2 frames up,
---                                           gone in 0.14 s, and refused by flash_safety when it would be the fourth in a second
+--                                           gone in 0.14 s, and refused by flash_safety when it would be the fourth in a second on its opts.clock (without one it is counted alone)
 -- All take opts.clock / opts.at. With reduced motion the speed lines are drawn once and not re-shaped.
 --
 -- Build of a speed line: a thin Frame rotated about its centre to point at the focus, laid from the clear radius
@@ -654,7 +654,7 @@ function ScreenOverlays.flash(opts)
 	end)
 	c:at(up + hold + down, function()
 		if cover then
-			Safety.request(root, root.t or 0, 0, "overlay flash end")
+			Safety.leave(root, root.t or 0, 0, "overlay flash end")
 		end
 	end)
 	if own then

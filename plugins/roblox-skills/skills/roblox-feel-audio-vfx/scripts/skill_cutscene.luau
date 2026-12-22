@@ -216,7 +216,7 @@ function Cutscene.play(opts)
 			ImpactFrames.dark({ clock = c, at = row.t, dur = row.dur, fadeIn = row.fadeIn, endL = row.endL, silhouette = if row.silhouette == false then nil else { hero, target } })
 		end,
 		block = function(row)
-			ImpactFrames.block(row.states or ImpactFrames.DEFAULT, { clock = c, at = row.t, endL = row.endL })
+			ImpactFrames.block(row.states or ImpactFrames.DEFAULT, { clock = c, at = row.t, endL = row.endL, subjects = { hero, target } })
 		end,
 		lettering = function(row)
 			Lettering.play(row.words, { clock = c, at = row.t })

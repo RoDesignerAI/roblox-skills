@@ -56,7 +56,12 @@ function JumpFeel.attach(character: Model): () -> ()
 	-- Runs right after the ControlModule (RenderPriority.Input), so Humanoid.Jump is this frame's input.
 	bindCount += 1
 	local bindName = "JumpFeel" .. bindCount
+	local stop: () -> ()
 	RunService:BindToRenderStep(bindName, Enum.RenderPriority.Input.Value + 1, function()
+		if not character.Parent then -- the character is gone (a respawn) and nobody called stop
+			stop()
+			return
+		end
 		local now = os.clock()
 		local held = hum.Jump
 		if held then
@@ -84,13 +89,14 @@ function JumpFeel.attach(character: Model): () -> ()
 		fall.Enabled = falling and JumpFeel.fallGravity ~= 1
 	end)
 
-	return function()
+	function stop()
 		stateConn:Disconnect()
 		stepConn:Disconnect()
 		RunService:UnbindFromRenderStep(bindName)
 		fall:Destroy()
 		attachment:Destroy()
 	end
+	return stop
 end
 
 return JumpFeel

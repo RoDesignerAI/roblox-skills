@@ -20,8 +20,9 @@
 --                    and removes the floor. It changes how the whole place looks: only with the user's yes.
 -- Stage.hero(), Stage.target() return the two dummies. Stage.HUE is the palette every element reads: change it
 -- here to recolour the whole cutscene.
--- A player's own character usually has Motor6D joints already; a rig with AnimationConstraint joints ignores
--- Motor6D.Transform writes (measured, section 3e) until its joints are converted as in buildRigs.
+-- A player's own character has AnimationConstraint joints where Avatar Joint Upgrade is on (the default for new
+-- experiences: docs, read 2026-12-22; roblox-engine-2026 section 3). Such a rig ignored Motor6D.Transform writes
+-- (measured, section 3e) until its joints were converted as in buildRigs; PoseBeats.prepare does it for a live one.
 
 local Lighting = game:GetService("Lighting")
 

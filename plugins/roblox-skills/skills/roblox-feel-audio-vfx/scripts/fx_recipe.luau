@@ -23,8 +23,9 @@
 -- same recipe and scale hold in a wide shot and in a close-up (a layer opts out with fit = false). opts.owner (a
 -- clock): the effect stops when that clock stops, so nothing outlives the cutscene that played it.
 --
--- Palette keys: white (the contact frame), hot (bright edge), mid (the saturated body), dark (the underlayer),
--- smoke0 -> smoke1 (smoke over its life), light (the PointLight). A layer names keys, never colours.
+-- Palette keys: white (the contact frame), hot (bright edge), mid (the saturated body), deep (what a glow cools
+-- to), dark (the underlayer), smoke0 -> smoke1 (smoke over its life), light (the PointLight). A layer names keys,
+-- never colours.
 --
 -- Layer fields (every size, speed, radius and z is in studs at scale 1; z is the ZOffset toward the camera, so a
 -- glow with z above the radius of a moving body is drawn over it, and one with z under it shows only round its
@@ -1881,19 +1882,35 @@ function FxRecipe.play(recipe, target, opts)
 		end
 	end
 
-	-- recoil lean of an R15 target (visual only, on this client)
+	-- recoil lean of an R15 target (visual only, on this client; Motor6D joints only: on an AnimationConstraint rig C0
+	-- is read only and nothing leans). A second hit inside the first one's clock leans from the same rest C0, and the
+	-- last clock to end puts it back: with a C0 read at each hit a flurry left the target leaning. hit_impact shares
+	-- FxClock.leans.
 	if model and (recipe.recoilDeg or 0) > 0 then
 		local lower = model:FindFirstChild("LowerTorso")
 		local joint = lower and lower:FindFirstChild("Root")
 		if joint and joint:IsA("Motor6D") then
-			local c0 = joint.C0
+			local rest
+			clock:at(0, function()
+				FxClock.leans = FxClock.leans or {}
+				rest = FxClock.leans[joint] or { c0 = joint.C0, count = 0 }
+				FxClock.leans[joint] = rest
+				rest.count += 1
+			end)
 			local axis = model.HumanoidRootPart.CFrame:VectorToObjectSpace(d:Cross(Vector3.yAxis)).Unit
 			clock:span(0, 0.4, function(_, t)
 				local k = if t < 0.05 then math.sin(t / 0.05 * math.pi / 2) else 1 - smooth(0.05, 0.4, t)
-				joint.C0 = c0 * CFrame.fromAxisAngle(axis, -math.rad(recipe.recoilDeg) * k)
+				joint.C0 = rest.c0 * CFrame.fromAxisAngle(axis, -math.rad(recipe.recoilDeg) * k)
 			end)
 			clock:onCleanup(function()
-				joint.C0 = c0
+				if not rest then
+					return -- stopped before it started
+				end
+				rest.count -= 1
+				if rest.count == 0 then
+					joint.C0 = rest.c0
+					FxClock.leans[joint] = nil
+				end
 			end)
 		end
 	end

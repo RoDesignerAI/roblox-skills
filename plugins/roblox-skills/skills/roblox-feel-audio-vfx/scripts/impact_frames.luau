@@ -23,9 +23,9 @@
 -- stage dummies).
 --
 -- Safety (flash_safety.luau): every state change asks Safety.request with its screen value L; a refused state
--- keeps the previous one on screen (so the count of flashes never passes 3 in any second of clock time). With
--- reduced motion (Safety.reduced()) a block, a dark beat or a white-out is replaced by one soft dim: Brightness
--- -0.25 in 0.08 s, back over 0.3 s.
+-- keeps the previous one on screen (so the count of flashes never passes 3 in any second of clock time). A block or
+-- a dark beat that does not fit at all, and with reduced motion (Safety.reduced()) every block, dark beat and
+-- white-out, becomes one soft dim: Brightness -0.25 in 0.08 s, back over 0.3 s.
 --
 -- Measured (Studio 0.747 Play, 2026-11-18): ColorCorrection under the Camera recolours every part, particle,
 -- Neon glow, beam and BillboardGui, but not ScreenGuis and not Highlight fills; Highlight with AlwaysOnTop draws
@@ -212,7 +212,7 @@ function ImpactFrames.block(states, opts)
 			tt += s.dur
 		end
 		c:at(total, function()
-			Safety.request(root, root.t, opts.endL or ImpactFrames.L.scene, "impact:end")
+			Safety.leave(root, root.t, opts.endL or ImpactFrames.L.scene, "impact:end")
 			clear()
 		end)
 		c:every(function(t)
@@ -263,7 +263,7 @@ function ImpactFrames.whiteout(opts)
 			cc.Brightness = b
 			if not logged and b < 0.45 then
 				logged = true
-				Safety.request(root, root.t, 0.5, "whiteout:decay")
+				Safety.leave(root, root.t, 0.5, "whiteout:decay")
 			end
 		end)
 	end
@@ -288,11 +288,17 @@ function ImpactFrames.dark(opts)
 	local keys = { "Brightness", "Ambient", "OutdoorAmbient", "FogColor", "ExposureCompensation" }
 	local hls = {}
 	local fadeIn = opts.fadeIn or 0.08
+	local refused = false
 	c:at(0, function()
+		local t0 = root.t
+		if not (Safety.fits(root, { { t = t0, L = 0.08 }, { t = t0 + dur, L = opts.endL or 0.5 } }) and Safety.request(root, t0, 0.08, "dark")) then
+			refused = true
+			softDim(c, 0)
+			return
+		end
 		for _, k in keys do
 			saved[k] = Lighting[k]
 		end
-		Safety.request(root, root.t, 0.08, "dark")
 		for _, m in opts.silhouette or {} do
 			local h = Instance.new("Highlight")
 			h.Adornee = m
@@ -319,7 +325,7 @@ function ImpactFrames.dark(opts)
 	end
 	c:span(0, dur, function(u)
 		-- r3: the span also runs at u = 1 after the end event, which left the world dark until cleanup
-		if u >= 1 then
+		if u >= 1 or refused then
 			return
 		end
 		local x = u * dur
@@ -327,9 +333,12 @@ function ImpactFrames.dark(opts)
 	end)
 	local restored = false
 	c:at(dur, function()
+		if refused then
+			return
+		end
 		setDark(0)
 		restored = true
-		Safety.request(root, root.t, opts.endL or 0.5, "dark:end")
+		Safety.leave(root, root.t, opts.endL or 0.5, "dark:end")
 	end)
 	c:onCleanup(function()
 		-- only when cut short: a later dark beat may own Lighting by now
