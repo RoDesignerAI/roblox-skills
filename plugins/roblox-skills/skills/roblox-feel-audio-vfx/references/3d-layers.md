@@ -8,7 +8,7 @@ Files: `scripts/fx_clock.luau` (the clock of section 3c), `scripts/fx_textures.l
 
 | Layer kind | Built with | What it adds |
 |---|---|---|
-| Motion | clock-posed part plus `IKControl`, or `Motor6D.C0` | the body sells the hit |
+| Motion | clock-posed part plus `IKControl`, or an offset on the joint's `Transform` in `RunService.PreSimulation` (`roblox-character-motion` section 1; `C0` is read only on the `AnimationConstraint` joints of new games, docs, read 2026-12-22) | the body sells the hit |
 | White core | one soft glow, `LightEmission` 1, life 0.05-0.1 s | the contact frame |
 | Body shape | ribbon of curved flat Beams (3c) or a camera-facing Beam | silhouette: crescent, ring, pillar |
 | Hot edge | a thin ribbon on the outer rim, `LightEmission` 1 | bright reads bright next to the body |
@@ -65,7 +65,7 @@ Files: `scripts/fx_clock.luau` (the clock of section 3c), `scripts/fx_textures.l
 | Smoke | emitter | smoke | 0.067 | 0.5-0.8 | 1.4 to 4 | 55,65,85 to 100,108,120 | 0 | 6 | 3-7 studs/s |
 | Star pops | emitter | star | 0.18 | 0.25-0.35 | 0 to 0.9 to 0 | white to cyan | 1 | 4 | |
 | Light | PointLight | - | 0 | 0.2 | range 10 | 160,220,255 | - | 1 | 4 to 0 |
-| Recoil | root `Motor6D.C0` | - | 0 | 0.4 | 9 degrees | - | - | - | peak at 0.05, springs back |
+| Recoil | root `Motor6D.C0` | - | 0 | 0.4 | 9 degrees | - | - | - | peak at 0.05, springs back; skipped on `AnimationConstraint` joints |
 
 **Recipe card: level-up aura** (`level_up_aura.luau`). Phases: burst 0-0.75 s (ring, flash, pillar, stars), sustain 0.25-2.85 (rates ramp in over 0.2 s and out over 0.3 s), fade 2.8-3.3, cleanup 4.2. Follows the character every frame.
 
@@ -110,4 +110,4 @@ Files: `scripts/fx_clock.luau` (the clock of section 3c), `scripts/fx_textures.l
 
 **Verify.** With every layer on the clock, `fx_capture.begin(tag, playFn, times, cameraCFrame)` freezes on the first beat; `screen_capture`, then `step()` to the next beat; `fx_strip.py` lays the frames in a grid. The strips used each script's `CAPTURE_TIMES` (12 beats), a fixed camera about 22 studs away at FOV 70 and two R15 dummies 7 studs apart. Start plays only from your own call and drop any frame with a play you did not start (a stray key press). Check on the strip: white core gone by about 0.07 s (3c); a dark layer under every bright one; the character readable at the contact frame; layer kinds at the peak against the 3c target (5 or more); nothing edge-on; smoke and stars outlast the bright layers. Peak live counts per cast: slash 3 emitters, 52 beams, 1 light; hit 8, 24, 1; aura 4, 66, 1.
 
-**Known limits.** No mesh layers (the mesh path of section 3 is untested here). Embers are nearly invisible on the strip; flames still float above the arc early and linger on the hero to about 0.5 s. The hit smoke reads as a dark blob on the target, the white glow at 0.017-0.033 s covers its upper body, and the recoil is not visible at this distance. The aura core flash still hides the hero at 0.1 s and the sustain stars are thin. After `fire_slash` on a rig with no animation playing, the arm keeps the swing pose (the IK leaves `Motor6D.Transform` set); a character with its Animate script is reset by its idle. Section 5 budgets still decide.
+**Known limits.** No mesh layers (the mesh path of section 3 is untested here). Embers are nearly invisible on the strip; flames still float above the arc early and linger on the hero to about 0.5 s. The hit smoke reads as a dark blob on the target, the white glow at 0.017-0.033 s covers its upper body, and the recoil is not visible at this distance. The aura core flash still hides the hero at 0.1 s and the sustain stars are thin. After `fire_slash` on a rig with no animation playing, the arm keeps the swing pose (the IK leaves `Motor6D.Transform` set); a character with its Animate script is reset by its idle. Section 5 budgets still decide. `fire_slash` takes the caster's place and direction once, at the cast (read in the code): at `WalkSpeed` 16 a running caster is 8 studs past the sword and the arc after 0.5 s, so hold the caster still for the swing.

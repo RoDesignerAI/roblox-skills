@@ -1,7 +1,7 @@
 ---
 name: roblox-dev-workflow
 description: "Use to run a Roblox game from idea to live ops with an AI agent: planning, prototype, building, art/asset creation, UI, testing, publishing and iteration. Routes each job to the right tool (Studio MCP, Assistant, Roblox Cube, Blender MCP, Creator Store, Rojo, Open Cloud). Also when deciding which tool makes an asset, how to structure a project, what to do next after a prototype, how to test a change, how to organise a multi-session build, or how to brief and run parallel agents (worktree lanes, an agent that stalls). Run roblox-project-intake first if docs/brief.md does not exist."
-last_reviewed: 2026-11-24
+last_reviewed: 2026-12-22
 sources:
   - https://create.roblox.com/docs/studio/mcp
   - https://create.roblox.com/docs/assistant/guide
@@ -16,7 +16,7 @@ sources:
   - https://github.com/Roblox/jest-roblox (CHANGELOG 3.20.1), rojo-rbx/rojo and UpliftGames/wally releases (gh api, 2026-11-03)
   - https://code.claude.com/docs/en/sub-agents and /docs/en/worktrees (the isolation worktree option, worktree.baseRef setting, background permission prompts; read via Context7, 2026-11-03)
   - original (field notes)
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-11-30)
+  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
 ---
 
 # Roblox development workflow (idea to live ops)
@@ -32,7 +32,7 @@ Doc map (official, no login; "never guess a URL", a wrong path returns an HTML 4
 | Need | URL |
 |---|---|
 | Start page for agents, every doc path | `https://create.roblox.com/docs/llms.txt` (section "For Code Agents") |
-| What changed since training (Roblox's own feed for agents) | `https://create.roblox.com/docs/latest-features.json`: a short list of key features (status, APIs, what each replaces, agent `guidance`); llms.txt says to read it before writing Luau, follow the guidance of each feature that applies, and never use a feature marked deprecated (11 entries on 2026-11-24) |
+| What changed since training (Roblox's own feed for agents) | `https://create.roblox.com/docs/best-practices.json` (the older `latest-features.json` answers 404), or the Studio MCP tool `get_best_practices` (narrow it with `query` or `area`): key features with status, `apis`, what each `replaces` and agent `guidance`; llms.txt says to fetch it before writing Luau or working in Studio and to follow the guidance of each feature that applies. A `beta` feature may not work in published games yet; never use the APIs of a `deprecated` one (17 entries, updated 2026-12-15, read 2026-12-22) |
 | Find the page for a question | `https://create.roblox.com/docs/api/search?q=<percent-encoded question>` (JSON; each `url` is fetchable Markdown) |
 | Engine API index / Open Cloud index | `/docs/reference/engine/llms.txt`, `/docs/cloud/llms.txt` |
 | Was this API removed or replaced? | `/docs/reference/engine/deprecated.md` (600 entries; never suggest a listed member) |
@@ -53,7 +53,7 @@ Doc map (official, no login; "never guess a URL", a wrong path returns an HTML 4
 
 These phases run inside the `roblox-game-pipeline` stages: phases 0-1 are its stages 0-6 (tool check to plan), phases 2-5 run inside stage 7 Build, phase 6 is stage 8 Verify, phase 7 is stage 9 Release and phase 8 follows it. Say "phase" for this table and "stage" for the pipeline's.
 
-Do phases in order. Skipping the greybox is the most common failure: art and UI built around a loop nobody has played.
+Do phases in order; where `docs/plan.md` orders tasks differently (`roblox-game-pipeline` section 6), the plan wins. Skipping the greybox is the most common failure: art and UI built around a loop nobody has played.
 
 **The agent never builds final art from parts** (owner rule, 2026-11-05, tightened 2026-11-09: agent-made art looked too low quality).
 
@@ -92,7 +92,7 @@ Two valid setups. Pick one and record it in the brief:
 
 | Setup | Use when | Notes |
 |---|---|---|
-| **Rojo project** (code in git) | Anything beyond a throwaway prototype | `rokit` installs Rojo, Lune, selene, StyLua; Wally for packages; `rojo build -o game.rbxl`; `rojo serve` for live sync (never bind it to the network). Pin Rojo 7.7.1 (2026-10-02) and Wally 0.3.2 (0.4.0 is alpha and changes the lockfile). Converting an existing place: `rojo syncback` (one-shot place to files, Rojo 7.7.0+), not live two-way sync. Studio holds only the place data |
+| **Rojo project** (code in git) | Anything beyond a throwaway prototype | `rokit` installs Rojo, Lune, selene, StyLua; Wally for packages; `rojo build -o game.rbxl`; `rojo serve` for live sync (never bind it to the network). Pin Rojo 7.8.1 (2026-12-19; Roblox's docs still pin 7.7.1; from 7.8.0 `rojo upload` needs other key scopes, `roblox-release-automation` section 2) and Wally 0.3.2 (0.4.0 is alpha and changes the lockfile). Converting an existing place: `rojo syncback` (one-shot place to files, Rojo 7.7.0+), not live two-way sync. It can delete or rewrite repo files: run it on a clean, disposable branch, preview with `rojo syncback <project> --input <file.rbxl> --dry-run --list`, map one area at a time, keep Terrain out of the mapping (its data can be lost), and fix duplicate sibling names first (they collapse a folder into one `.rbxm`) (docs `projects/rojo/syncback`, read 2026-12-22; not tested by us). Studio holds only the place data |
 | **Script Sync + Studio MCP** (official Roblox path, full release 2026-06-17) | Existing places, Team Create, a Studio-first project that still wants git | Script Sync keeps scripts as `.luau` files in git; Studio MCP handles everything Script Sync cannot (StarterGui, StarterPack, parts, properties). Details in `roblox-studio-ai-tools` section 6 |
 | **Studio-only** (Studio MCP edits) | A throwaway prototype | `multi_edit` and `script_read` edit scripts in the open place. Export the scripts into git regularly or turn on Script Sync |
 
@@ -157,7 +157,7 @@ When two agents or windows are involved, always pass the right `studio_id` and l
 
 Parallel work lanes (several agents building at once; whether to delegate at all: `roblox-game-pipeline` section 5):
 
-- Before spawning more than two agents, post the plan (one row per agent: task, files, model; open decisions with defaults; credit quotes) and wait for an explicit go. A user stopped 8 agents that were launched before the plan was shown (field observation).
+- Before spawning more than two agents, post the plan (one row per agent: task, files, model; open decisions with defaults; credit quotes) and wait for an explicit go (an approved `docs/plan.md` that shows these rows is the go). A user stopped 8 agents that were launched before the plan was shown (field observation).
 - Write a lane contract before spawning (for example `docs/prototype-contract.md`): instance tree names, remote names and payloads, module APIs, and which lane owns which files. Three lanes (server, client flow, effects) built against one contract merged cleanly overnight (field observation, 2026-11-04).
 - A lane that needs Studio opens its own dev place file, built from its worktree and named after the lane (`<Game>-dev-<lane>.rbxl`), and drives only the window with that name, never another lane's or another project's. Cap open windows by memory (`roblox-game-pipeline` section 0, rule 8). Generation calls share one limit across lanes: at most 2 `generate_mesh` jobs at a time on the machine (`roblox-pitfalls` section 5).
 - Claude Code's Agent tool option `isolation: "worktree"` covers only the session's own repo (branched from the remote default branch unless `worktree.baseRef` is `"head"`); lane agents could not use git in a target repo outside the session directory (field observation). Create the worktrees by hand, `git worktree add -b feat/<lane> ../<repo>-<lane> <base>`, start each agent without `isolation`, and give it the absolute path, the files it may edit and the files it must not touch.
@@ -166,7 +166,7 @@ Parallel work lanes (several agents building at once; whether to delegate at all
 
 ## 6. Test and publish (phases 6-7)
 
-- Test layers: pure logic in Lune; engine-level unit tests with Jest Roblox 3.20.1 (Wally `roblox/jest`, pin exact versions) run in CI through Open Cloud Luau Execution with `Roblox/rocale-cli` v0.1.3 (official) or `jest-roblox-cli` v0.4.11 (community); behaviour in Studio bot scenarios; devices and network in the Device Simulator and Network Simulator (status conflicting: a 2026-10-16 DevForum update reported full release, the docs page still says beta; look in the Test tab first, else enable File > Beta Features > New Device Simulator and restart. Studio's default playtest has zero latency); then a **private test place** published through Open Cloud with 2-3 things for the tester to check. Teleports, real DataStores and third-party asset loading only prove out there.
+- Test layers: pure logic in Lune; engine-level unit tests with Jest Roblox 3.21.0 (Wally `roblox/jest`, pin exact versions) run in CI through Open Cloud Luau Execution with `Roblox/rocale-cli` v0.1.3 (official) or `jest-roblox-cli` v0.5.0 (community; 2026-12-20, not tested by us); behaviour in Studio bot scenarios; devices and network in the Device Simulator and Network Simulator (status conflicting: a 2026-10-16 DevForum update reported full release, the docs page still says beta; look in the Test tab first, else enable File > Beta Features > New Device Simulator and restart. Studio's default playtest has zero latency); then a **private test place** published through Open Cloud with 2-3 things for the tester to check. Teleports, real DataStores and third-party asset loading only prove out there.
 - Feel: speeds, combat, difficulty, scares, audio and phone controls are judged by a person playing, not by screenshots; plan user play sessions with `roblox-game-pipeline` section 7a.
 - Performance: MicroProfiler and the Developer Console memory tab on a throttled device profile, then on a real low-end Android phone for 10-15 minutes (the emulator is inaccurate for memory); Assistant skills `rbx-perf-profiling` and `rbx-scene-analysis` help interpret traces and find leaks. Keep Studio-only caches out of the live path.
 - Publish: Open Cloud place publishing (`.rbxl` binary; with Studio open, through the Studio MCP `open_cloud_invoke` and MCP Permissions, no key, `roblox-release-automation` section 1), print the published version number, keep the previous version number for rollback. See `roblox-pitfalls` section 1 for the 409 busy error.
@@ -180,8 +180,8 @@ Parallel work lanes (several agents building at once; whether to delegate at all
 - Events go from the server with `AnalyticsService` (economy, funnel, journey, custom); the `Fire*` methods are deprecated. Log after the action succeeded. Events from Studio or the client never arrive, so test in a published test place. Calls, rules, limits and the minimum event set: `roblox-design-and-launch` section 3a. Studio skill `rbx-instrument-analytics` helps plan events.
 - Use experiments and configs (Open Cloud / Creator Hub) for feature flags and A/B tests rather than shipping blind balance changes. Read values on the server with `ConfigService:GetConfigForPlayerAsync(player)` (applies the player's experiments) or `GetConfigAsync()` (no player, experiments not applied); both return a `ConfigSnapshot`. A snapshot keeps its values: connect `UpdateAvailable` to `Refresh()` for live changes; `GetValue` returns nil for a missing key, so keep a code default; `ConfigService:SetTestingValue` sets a local test value (docs `production/configs`). Studio skill `rbx-configs-experimentation`.
 - Content updates and events on a fixed cadence; announce through thumbnails and experience events.
-- With RoDesigner connected (`roblox-game-pipeline` section 10), before each update: `project` step `game_update` with what changed returns the free list of visual work the update needs (the game's new item icons, a banner on the icon, an update thumbnail, a lint of the changed screens) and lines for the game's agent instruction file (`CLAUDE.md` or `AGENTS.md`). Offer the user those lines so the check runs before every update (live since 2026-12-18; relayed by the RoDesigner session, not tested by us).
-- Store art after launch, with RoDesigner connected: keep 2-5 thumbnails live from week 1 (`make_store_art` step `set` or `thumbnail`); every 2-3 days from day 7 send their Home numbers to step `results` (free), which names the leader and proposes the next two; in a season, a seasonal icon and thumbnails with `variant_of` and `theme` (credits, `dry_run` first).
+- With RoDesigner connected (`roblox-game-pipeline` section 10), before each update: `project` step `game_update` with what changed (`changes`, at most 400 characters) returns the free list of visual work the update needs (the game's new item icons, a banner on the icon, an update thumbnail, a lint of the changed screens) and lines for the game's agent instruction file (`CLAUDE.md` or `AGENTS.md`). Offer the user those lines so the check runs before every update (in the tool schema, read 2026-12-22; not tested by us).
+- Store art after launch, with RoDesigner connected: keep 2-5 thumbnails live from week 1 (`make_store_art` step `set` or `thumbnail`); every 2-3 days send their Home numbers to step `results` (free), which names a winner from day 7, once each has 3,000 impressions, and proposes the next two. The numbers: Studio MCP `open_cloud_invoke` on the analytics query API (metrics `ThumbnailImpressions`, `ThumbnailQualifiedPlays` and `ThumbnailAverageSessionLengthMinutes`, breakdown `ThumbnailAsset`, kept 30 days, scope `universe.analytics:read`), or the user's Thumbnail Performance table. In a season, a seasonal icon and thumbnails with `variant_of` and `theme` (credits, `dry_run` first).
 - Review `roblox-design-and-launch` section 5 before changing prices or adding offers.
 
 ## 8. Agent hygiene

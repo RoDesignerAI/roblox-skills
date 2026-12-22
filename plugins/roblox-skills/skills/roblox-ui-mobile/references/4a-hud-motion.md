@@ -9,7 +9,7 @@ How each HUD element moves, measured frame by frame on 60 fps captures of five l
 | judgment | no clip shows it; set from the measured rows around it |
 | not measured yet | no clip covered this case; a starting value. Capture your build at 60 fps and tune it |
 
-Panels and the HUD that leaves for them: section 4. A stud-style game may keep its house pop, button squash and count-up (`roblox-ui-genre-studs` section 5, judgment); the rows here are what live games were measured doing.
+Panels and the HUD that leaves for them: section 4. `Kit.count`, `Kit.fly`, `Kit.list` and `Kit.bob` keep their own numbers (the call table there: a 0.5 s count with a bump, at most 8 pieces at 0.4 s, rows 30-35 ms apart, a 2-3 px float); the rows here are for HUD code you write yourself. A stud-style game may keep its house pop, button squash and count-up (`roblox-ui-genre-studs` section 5, judgment); the rows here are what live games were measured doing.
 
 **Rules for every element**
 
@@ -22,7 +22,7 @@ Panels and the HUD that leaves for them: section 4. A stud-style game may keep i
 | Flash | On for 1 frame, then a 330-530 ms decay, Quad or Exponential Out; at most 3 a second (`roblox-feel-audio-vfx` section 3b) | measured |
 | Stagger | 50-83 ms between the items of a dense grid, 117-150 ms between cards; the whole group within 600 ms, at most 12 animated items | measured |
 | Idle motion is tiny | A glow breathes +7% brightness over a 2.1 s period; a featured item moves under 1 px. No large bob, no spin on HUD icons | measured |
-| Never tween | `TextSize`, `UIStroke.Thickness` or the `Size` of text: scale a `UIScale` instead (`roblox-ui-typography` section 4) | docs |
+| Never tween | `TextSize`, the `Thickness` of a `UIStroke` on text, or the `Size` of text: scale a `UIScale` instead (`roblox-ui-typography` section 4) | docs |
 | Reduced motion | With `GuiService.ReducedMotionEnabled`, scales and slides are instant or a Linear fade of 100 ms or less; no flashes, loops or shakes; counts take 300 ms or less | judgment (the setting: docs) |
 
 **Counters (currency, power, any stat readout)**

@@ -1,7 +1,7 @@
 ---
 name: roblox-audio
 description: "Use when adding sound effects, music or ambience to a Roblox game: an event sound map with stable ids and each cue described in words, mix and starting volumes, buses and ducking with the Audio API (AudioPlayer, AudioFader, AudioCompressor sidechain), loops and music changes, Sound vs the Audio API, phone budgets and loading, sourcing from the Creator Store (licensed catalog, privacy and grants, acquire rules, imports, AI audio) and measuring in Studio. Also when a game is silent or every action sounds the same, audio is too loud, clips, stacks or tires the ear, music restarts on respawn or loops with a gap, a Store sound plays in Studio but not in the live game or in a group-owned game, a Toolbox click inserted a Sound object, when picking ids for UI, reward, egg, boss or music cues, before importing or generating audio, and before calling the audio of a release done. Particles, lighting and the feel checklist stay in roblox-feel-audio-vfx; what a reward escalates to stays in roblox-fun-effects."
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-22
 sources:
   - https://create.roblox.com/docs/audio/assets (updated 2026-11-06; Creator Store audio, import rules, classification)
   - https://create.roblox.com/docs/cloud/guides/usage-assets (Open Cloud upload limits per asset type, read 2026-11-20)
@@ -83,7 +83,7 @@ Rules (judgment):
 
 ## 3. Buses and ducking (Audio API)
 
-Graph (docs, audio/objects): `AudioPlayer` -> `Wire` -> bus `AudioFader` -> `Wire` -> Master `AudioFader` -> `Wire` -> `AudioDeviceOutput`. A `Wire` joins its `SourceInstance` to its `TargetInstance`; `TargetName` picks the target pin. World sounds go `AudioPlayer` -> `AudioEmitter` on a part, and an `AudioListener` hears them. With SoundService **ListenerLocation** set to Character or Camera, the engine creates the listener and an `AudioDeviceOutput` under `SoundService` at runtime (docs).
+Graph (docs, audio/objects): `AudioPlayer` -> `Wire` -> bus `AudioFader` -> `Wire` -> Master `AudioFader` -> `Wire` -> `AudioDeviceOutput`. A `Wire` joins its `SourceInstance` to its `TargetInstance`; `TargetName` picks the target pin. World sounds go `AudioPlayer` -> `AudioEmitter` on a part, and an `AudioListener` hears them. Set `SoundService.DefaultListenerLocation` (ListenerLocation on the docs page) to Character or Camera: the engine then creates the listener and an `AudioDeviceOutput` under `SoundService` at runtime. Default does so only with voice chat, so without it 3D cues have no listener (docs, read 2026-12-22).
 
 Sketch of the 2D buses (untested; written from the docs on 2026-11-09, run it once in Studio before relying on it). It goes in a LocalScript under `StarterPlayerScripts`, which runs once per join, so music survives respawn:
 
@@ -114,6 +114,7 @@ local buses = { SFX = fader("SFX", 0.7, master), UI = fader("UI", 0.5, master), 
 
 local cues = {}
 local function addCue(event, assetId, bus, volume)
+	if not assetId then return end -- false in the map: silent on purpose
 	local p = Instance.new("AudioPlayer")
 	p.Name = event
 	p.Asset = "rbxassetid://" .. assetId
@@ -178,7 +179,7 @@ The Creator Store holds "more than 100,000 professionally-produced sound effects
 | Your own uploads | Yes when the uploader owns the game too. Upload under the user or group that owns the game, or grant the game. | docs, projects/assets/privacy |
 
 - **Partner music added on 2026-12-02** (DevForum staff post t/5012645, read 2026-12-03). Music from Symphonic Distribution and Epidemic Sound is in the Creator Store: "tens of thousands of tracks", delivered in batches "over the coming weeks", so a missing artist or genre may arrive later. Symphonic is independent artists: Latin, hip-hop, pop, rock, electronic, reggae and dancehall, Afrobeats. Epidemic Sound is production music "built to sit under gameplay and dialogue" (the post names menus, background loops and cutscenes).
-- **Its cost and rights** (same post, FAQ). Cost: "Like other music in the Creator Store, you can add Symphonic and Epidemic Sound tracks to your games at no cost." That line still carried an editing marker ("[PM to confirm]") when read, so it is the post's wording, not a settled term. Rights: "These tracks are licensed for use on Roblox. To use Epidemic Sound music off-platform, you'll need your own Epidemic Sound license." So a trailer or clip posted outside Roblox (YouTube, X, TikTok) must not carry an Epidemic Sound track unless the developer holds that licence; the post names no off-platform route for Symphonic tracks, so treat them as Roblox-only too (judgment). Videos with music from either partner can be posted to Roblox Moments as they are (same post).
+- **Its cost and rights** (same post, FAQ). Cost: "Like other music in the Creator Store, you can add Symphonic and Epidemic Sound tracks to your games at no cost." (read again 2026-12-22) Rights: "These tracks are licensed for use on Roblox. To use Epidemic Sound music off-platform, you'll need your own Epidemic Sound license." So a trailer or clip posted outside Roblox (YouTube, X, TikTok) must not carry an Epidemic Sound track unless the developer holds that licence; the post names no off-platform route for Symphonic tracks, so treat them as Roblox-only too (judgment). Videos with music from either partner can be posted to Roblox Moments as they are (same post).
 - **Finding it** (same post): Creator Store, Audio tab, or the Studio Toolbox; browse the Symphonic and Epidemic Sound sections, or search by song, artist or genre; filter Audio Type to music; listen to the 15-second preview; add the track to your inventory, then play it in the game (section 5). Not verified: Studio MCP `search_asset` still has no creator or partner filter (tool schema, read 2026-12-03), and on 2026-12-03 the undocumented Store search below returned no account named after either partner in the first 10 results for each partner's name, so the partner sections were not reached from an agent.
 - **Use** (judgment): for lobby, combat and boss music look in the licensed and partner catalog first, with the cue described in words before the search (section 1); generate or commission music only when nothing fits. Every id is still tested in the real game under its real owner (section 8).
 - Accounts seen carrying licensed audio in Store search (field note, 2026-11-09): Roblox (user 1), ProSoundEffects (user 7462895450) and APMOfficial (user 7462718749), all verified creators. DistrokidOfficial (user 7135127272) carries DistroKid music, which needs acquiring. The docs do not list which partner accounts count as the licensed catalog, so test every id in the real game (section 8).

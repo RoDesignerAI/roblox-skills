@@ -1,7 +1,7 @@
 ---
 name: roblox-match-flow
 description: "Use when planning or writing a Roblox game with rounds, matches, lobbies or teams: session shape, the round state machine, teams and spawns, lobby and match places, teleports, matchmaking, server shutdown, match results and tests. Also when a design says rounds, lobby, queue, 1v1, party, private match or teams; when a match needs more players than are present; when players wait in an empty lobby; when a teleport fails, loses data or cannot be tested; before a release that adds a match place. Pair with roblox-bots-npcs, roblox-data-saves, roblox-combat-tools and roblox-pitfalls."
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-22
 sources:
   - https://create.roblox.com/docs/projects/teleport (and teleport-private-servers)
   - https://create.roblox.com/docs/reference/engine/classes/TeleportService (and TeleportOptions)
@@ -84,7 +84,8 @@ while true do
 		roster[player] = true
 		pcall(player.LoadCharacterAsync, player) -- yields until spawned; may fail if they left
 	end
-	startCount = #roster
+	startCount = 0
+	for _ in roster do startCount += 1 end -- #roster is 0: the keys are Players
 	setState("Round", TIMES.Round)
 	local stop = workspace:GetServerTimeNow() + TIMES.Round
 	while workspace:GetServerTimeNow() < stop and not roundOver() do task.wait(0.25) end
@@ -136,7 +137,7 @@ Both places live in one universe. On the match place set Access Control for Plac
 - Deprecated, still working: the TeleportOptions fields `ShouldReserveServer` and `ReservedServerAccessCode`; the TeleportService methods `ReserveServerAsync`, `ReserveServer`, `TeleportToPrivateServer`, `TeleportPartyAsync`; the client `Teleport`. Reserving first does nothing; it only returns a random GUID. Old access codes stay valid.
 - Generate GUIDs on the server only. Store the GUID (DataStore) if players must return to the same private match. `DataModel.PrivateServerId` stays the same across restarts of that server; `DataModel.JobId` does not. `TeleportAsyncResult.PrivateServerId` returns it after a private teleport.
 - Party teleport: one `TeleportAsync` call, up to 50 players, one experience. `Player.PartyId` (hidden) with `SocialService:GetPlayersByPartyId` lists a party. The arrivals see `Members` in `Player:GetJoinData`. Test party code with Studio's Party Simulator.
-- VIP: access can be removed at any moment, so handle `TeleportService.TeleportInitFailed`. A plain teleport with no routing field can land a player on the VIP server they recently used. An opt-out field was announced but is not in the docs yet: verify before relying on either. Known issue (staff post 2026-10-28, edited 2026-11-03, fix in progress): for a VIP server joined through a link code, a `VipServerId` teleport to a place other than the root place fails when Secure Teleports is on for the experience; teleports to the root place are not affected. Retest before selling private servers that span places. Since 2026-12-03 `MarketplaceService:PromptVIPServerPurchase(player)` sells a new private server inside the game at the price in its private server settings (Creator Dashboard > Creations > game > Audience > Advanced Settings > Private Servers); it creates only new servers (DevForum t/5014427).
+- VIP: access can be removed at any moment, so handle `TeleportService.TeleportInitFailed`. A plain teleport with no routing field can land a player on the VIP server they recently used. Set `TeleportOptions.ForcePublicServer` to true to send that player to a public server; it applies to that one teleport and errors next to any routing field (reference, read 2026-12-22; not tested by us). Known issue (staff post 2026-10-28, edited 2026-11-03, fix in progress): for a VIP server joined through a link code, a `VipServerId` teleport to a place other than the root place fails when Secure Teleports is on for the experience; teleports to the root place are not affected. Retest before selling private servers that span places. Since 2026-12-03 `MarketplaceService:PromptVIPServerPurchase(player)` sells a new private server inside the game at the price in its private server settings (Creator Dashboard > Creations > game > Audience > Advanced Settings > Private Servers); it creates only new servers (DevForum t/5014427).
 
 ## 5. Teleport safety and failure
 
@@ -160,7 +161,7 @@ Both places live in one universe. On the match place set Access Control for Plac
 
 When each fits (judgment): casual drop-in = default; skill spread = custom config, then a matchmaking experiment; fixed N-player matches = queue + lobby + reserved server; parties = party teleport.
 
-Queue pattern (judgment): a lobby server adds each local player as a ticket (user id, rating, expiry). One reader forms a group, makes the GUID and writes it to a sorted map or publishes it with `MessagingService`. A server can only teleport its own `Player` instances, so each server teleports its players with the same `ReservedServerId`. Tickets expire; a missing player means bots, not a stuck match. Studio and live memory stores are separate.
+Queue pattern (judgment): a lobby server adds each local player as a ticket (user id, rating, expiry). One reader forms a group, makes the GUID and writes it to a sorted map or publishes it with `MessagingService`. A server can only teleport its own `Player` instances, so each server teleports its players with the same `ReservedServerId`. Tickets expire; a missing player means bots, not a stuck match. Studio and live memory stores are separate. To inspect or fix live state without joining a server, use the Open Cloud Memory Stores API: queues, sorted maps and, since 2026-12-09, hash maps (scopes `memory-store.hash-map:read` and `memory-store.hash-map:write`, on a user-owned key only; requests count toward the game's own quota; DevForum t/5025268, not tested by us).
 
 ## 7. Server lifecycle
 
@@ -174,7 +175,7 @@ Queue pattern (judgment): a lobby server adds each local player as a ticket (use
 | Need | Use |
 |---|---|
 | This server's ranking | A `leaderstats` folder (lowercase) on each `Player` with value objects; the server writes them. Shows in the "Here" view |
-| Friends and Global over time | An `OrderedDataStore` registered in Creator Hub. Documented as beta (devforum 4832224): one active persistent leaderboard per experience, one numeric score per player, user id in the key. Your game writes scores; the platform only reads them |
+| Friends and Global over time | An `OrderedDataStore` registered in Creator Hub. Fully released (DevForum t/4832224): several can be configured, one is active at a time, one numeric score per player, user id in the key. Your game writes scores; the platform only reads them |
 | What most players see of their standing | A rating, tier or band rather than a raw rank: "#10432" motivates only the top few (judgment). `OrderedDataStore` has no rank lookup for one player, only sorted pages (`OrderedDataStore:GetSortedAsync`, docs class page) |
 | Results and rating | The server computes at Results and writes once, with the match GUID as an idempotent record id, so a retry cannot award twice. Ratings go to a DataStore, never only to MemoryStore (`roblox-data-saves`). Write scores at match end, not on every point; limits in `roblox-data-saves` section 7 |
 

@@ -1,7 +1,7 @@
 ---
 name: roblox-bots-npcs
 description: "Use when a Roblox game needs NPCs, enemies, allies or bots: pathfinding, state machines, spawns, talking NPCs and ProximityPrompt interactions, bot fill so a solo player never plays an empty server, server cost and testing. Also when the planning advice says a mode must be solo-viable, when a match needs more players than are present, when NPCs get stuck, walk through walls, lag the server or ignore MoveTo, and before putting more than a handful of agents in a server."
-last_reviewed: 2026-11-03
+last_reviewed: 2026-12-22
 sources:
   - https://create.roblox.com/docs/characters/pathfinding (navigation mesh, agent parameters, modifiers, visualization)
   - https://create.roblox.com/docs/ui/proximity-prompts and /resources/npc-kit
@@ -34,7 +34,7 @@ Ask: how many agents per server at once, what must they do, can they be simpler 
 
 Keep states few: Idle, Patrol or Follow, Chase, Attack, Return, Dead. One update loop per agent group (not one `while true` per agent), a state-change function that cleans up the previous state, and a single place that releases poses. Anchored roots ignore `MoveTo` (`roblox-pitfalls`): release the pose in one helper that every move path calls.
 
-NPC animations play from the server (`roblox-feel-audio-vfx` section 3a). Code that reads or writes NPC joints as `Motor6D` breaks under the Avatar Joint Upgrade (`roblox-engine-2026` section 3).
+NPC animations play from the server (`roblox-feel-audio-vfx` section 3a). The Avatar Joint Upgrade leaves saved NPC models with their `Motor6D`s, but an R15 rig built from a `HumanoidDescription` can come with `AnimationConstraint` joints. So look for an `AnimationConstraint` first, then a `Motor6D` (DevForum t/5011479; `roblox-engine-2026` section 3).
 
 Chasers that hunt players (horror, tag, escape) need pacing and fair senses. Field notes from one chase game, tested in Studio and by its owner on a phone (2026-11-15 to 2026-11-17):
 - **Ramp the chaser with chase length.** A chaser that only matches the runner's sprint keeps a steady gap, and a player who never hides finishes; the playtester called it too easy twice. Raise its speed while one chase lasts (from the runner's 22 studs/s sprint to 27 between 5 s and 13 s there) and reset the ramp when contact is lost, so a hide or a real break is needed about every 15 s. A trap resets the ramp; a stumble must not, or players trip on purpose.

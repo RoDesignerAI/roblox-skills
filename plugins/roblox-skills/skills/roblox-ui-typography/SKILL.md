@@ -1,7 +1,7 @@
 ---
 name: roblox-ui-typography
 description: "Use when choosing or fixing fonts and text style in any Roblox game: which fonts exist (built-in and Creator Store, no uploads), a display and body pair per genre, Font API, readability on phones, stroke and shadow, text performance, numbers and damage numbers, and fonts for Korean, Japanese, Chinese, Arabic and Thai. Also when UI text looks generic, blurry, jagged, too small or unreadable over the 3D world; when text flickers on phones; when numbers jitter while counting; when Korean or other non-Latin text renders broken or in the wrong font; when a font name from an old tutorial (Gotham, Arial) no longer works; in roblox-game-pipeline stage 3 (style board) to pick the font pair. Simulator/tycoon stud-style text specifics stay in roblox-ui-genre-studs section 3."
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-22
 sources:
   - https://create.roblox.com/docs/en-us/reference/engine/datatypes/Font.md and enums/Font.md (families, removed fonts)
   - https://create.roblox.com/docs/en-us/projects/assets.md (fonts cannot be imported; updated 2026-11-02)
@@ -71,7 +71,7 @@ Fonts are part of the look: pick them in the style board (stage 3 of `roblox-gam
 
 ## 4. Stroke, shadow, rich text
 
-- `UIStroke.StrokeSizingMode = ScaledSize` makes stroke thickness follow the font size on text, so it scales with the screen without code. Several strokes on one label stack by `UIStroke.ZIndex`; a stroke can take a `UIGradient` child.
+- `UIStroke.StrokeSizingMode = ScaledSize` makes stroke thickness follow the font size on text, so it scales with the screen without code. `Thickness` is then a share of the font size (0.1 is 3 px on 30 px text), not px. A label takes one stroke on its text (`ApplyStrokeMode` Contextual); only Border strokes stack, by `UIStroke.ZIndex` (DevForum t/3958036, read 2026-12-22; not tested by us); a stroke can take a `UIGradient` child.
 - Never tween `UIStroke.Thickness` or `TextSize`: every in-between size renders new glyphs. Pulse color, transparency or a parent `UIScale` instead.
 - Keep visible strokes under about 300 for low-end devices (staff guidance, 2025-09-25).
 - `RichText = true` gives `<b>`, `<i>`, `<stroke>`, `<font color size face family weight>`, `<uc>`, `<sc>`, `<mark>`, `<br/>`. Localization strips the tags, so put them back in each translation.

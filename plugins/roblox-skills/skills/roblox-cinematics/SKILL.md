@@ -1,13 +1,13 @@
 ---
 name: roblox-cinematics
 description: "Use when deciding whether and how a Roblox game gets cinematics: intro, boss reveal, tutorial beats, level-up or unlock moments, ending. Covers the planning questions, a shot list, the three production methods, skip and safety rules, budgets and testing. Also in the planning interview (roblox-game-pipeline stage 4) before any camera code, when a user asks for a cutscene, intro or trailer-style moment, when a cutscene feels too long or blocks play, or when a cutscene breaks on phone, in a server with several players, or in an MCP screenshot. Pair with roblox-pitfalls and roblox-store-art-pack (loading budget)."
-last_reviewed: 2026-11-12
+last_reviewed: 2026-12-22
 sources:
   - roblox-pitfalls (execute_luau resets Scriptable camera; anchored NPC poses)
   - RoDesigner, relayed 2026-12-03 (Studio 0.749, a Play client, its own film module): the camera type after an `execute_luau` call returns, and the game camera's angle after a film; not tested by us
   - DevForum community threads on Scriptable camera cutscenes (opinion, not Roblox docs)
   - original (planning notes; the budgets below are design judgment, not measured)
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-11-30)
+  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
 ---
 
 # Cinematics for Roblox games
@@ -26,7 +26,7 @@ Roblox has no official cutscene guide in the creator docs we checked (2026-11-03
 | Style: letterbox bars + slow pans, handheld shake, or a fast-cut montage | Slow pan + bars |
 | Voice, music or text captions | Music + short text lines |
 
-If the developer cannot picture a style, show it: storyboard stills per style, or a 4-5 s clip per style when they want to see the motion (`roblox-game-pipeline` section 10a; clips cost more, quote first). With the RoDesigner MCP connected ([rodesigner.com](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=skill&utm_campaign=roblox-cinematics), the Roblox design MCP from the makers of these skills), `make_map` step `film_scene` draws one still per style from the shot, action, camera and lighting, and `character_image` keeps the boss or hero on model (credits, `dry_run` first); `make_motion` step `find` (kind `cutscene` or `camera_move`) gives real clips' timing for free.
+If the developer cannot picture a style, show it: storyboard stills per style, or a 4-5 s clip per style when they want to see the motion (`roblox-game-pipeline` section 10a; clips cost more, quote first). With the RoDesigner MCP connected ([rodesigner.com](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=skill&utm_campaign=roblox-cinematics), the Roblox design MCP from the makers of these skills), `make_map` step `film_scene` draws one still per style from the shot, action, camera and lighting, and `character_image` keeps the boss or hero on model (credits, `dry_run` first); `make_motion` step `find` (kind `cutscene` or `camera_move`; free) and step `get` on a clip (a few credits) give real clips' timing.
 
 If the genre is a simulator or tycoon and the developer is unsure, recommend a 5-8 s "unlock moment" instead of an intro: players there come to play, not watch (see `roblox-design-and-launch` section 1a on short sessions).
 
@@ -169,7 +169,7 @@ Framing rules from built boss reveals and world tours:
 2. **Restore:** save the camera's `CFrame`, type, subject and FOV before; restore after (the `CFrame` first, section 3a), also on skip, error and player death. Restore only what the cinematic changed, and remove only what it created (`roblox-feel-audio-vfx` section 3b, ownership rule). Hide the game's overlays too and give them back on every exit: touch controls, open panels, guide arrows, pending notices and world `BillboardGui`s. Hide world labels by setting `MaxDistance` to about 0.01 and restoring it, not by `Enabled`: other scripts toggle `Enabled` with their own state and switch a label back on mid-film. One game found a reward notice and NPC name tags over its intro only in captures (field note, 2026-11-17).
 3. **Input:** lock movement controls during the cutscene inside the cinematic module (section 3a), never in the caller; unlock on every exit, death included.
 4. **Safety:** make the player invulnerable or anchored while the camera is away from the character; unanchor after, on every exit, and save the old state once in one place like the camera (first save wins). Anchored roots ignore `Humanoid:MoveTo` (`roblox-pitfalls`).
-5. **Streaming:** with `StreamingEnabled`, call `Player:RequestStreamAroundAsync(position)` for the cutscene area before the first shot, or shots show unloaded geometry.
+5. **Streaming:** with `StreamingEnabled`, call `Player:RequestStreamAroundAsync(position, timeOut)` from the server for the cutscene area before the first shot, or shots show unloaded geometry. The call yields and has no real limit without `timeOut`: pass a few seconds and start the film either way. Its effect is temporary, so for a long film far from the character add `Player:AddReplicationFocus(part)` on the server and call `RemoveReplicationFocus(part)` on every exit (docs, read 2026-12-22; not tested by us).
 6. **Client authority:** the server sends one event ("play cinematic X to player P") and tracks "seen X" in the save; the client plays it. Do not let the client decide that a reward was earned. When a film covers a server-run activity (a boss entrance, a run), the server owns the wait: it sets and saves "seen" at the trigger (a skip, death or leave never replays it), names the one player who gets the film (everyone else gets the normal entrance) and holds the activity for max(normal wait, film length - lead-in + 0.3 s), so no attack lands during the film. Cap any hold that waits for the client's "ended" report: with a 10 s cap, a client that never reported was released at 10.03 s. Skip is one remote the server accepts once, only from that player, only while the activity is held, rate-limited, and it shortens the hold to the normal wait, never below it (field notes, 2026-11-15 and 2026-11-18). Mark "seen" only when the full version played: a short fallback must not use up a once-per-save film (judgment).
 7. **Overlap:** one cinematic owner at a time; a new one cancels the old one cleanly.
 8. **Mobile:** test on a phone in the Studio Device Simulator (`roblox-ui-layout` section 6); letterbox bars must not cover the Roblox top-left buttons or the Skip button.

@@ -6,7 +6,7 @@ Files: `scripts/fx_recipe.luau` with `scripts/fx_clock.luau` and `scripts/fx_tex
 
 Evidence: `hit_electric` is `scripts/hit_impact.luau` (owner-approved form, 3d) as data: built side by side in Studio 0.748 Play on 2026-11-20, all 8 emitters matched on 19 properties and the beam and light counts matched. The six element hits were judged good by the owner at real speed in Studio on a desktop (2026-11-20). `hit_water` and the nine recipes that are not hits ran with no errors in Studio Play and were looked at frozen at 0.08, 0.3 and 0.7 s (`level_up`, `aura`, `heal` and `spawn_in` once more at 0.6 s after their streaks and dots were made smaller); the last size changes to `wisps`, `debris` and `embers` were not captured again, and the owner then watched them at real speed and called them good (2026-11-20). The four skill recipes ran with no errors in Studio 0.748 Play, were looked at frozen at 0.3, 0.62, 1.0, 1.2 and 1.6 s and seen running at real speed from 34 studs. The owner rejected the first pillar at real speed (a held beam read as a still picture); its hold was rebuilt from moving pieces and looked at frozen at 0.56, 1.0 and 1.35 s; the owner then watched it at real speed and called it fairly satisfying (2026-11-20). Nova, zone and eruption have no owner verdict yet. Nothing was checked on a phone or in a published game.
 
-**Five layer kinds.** Sizes, speeds and radii are studs at scale 1; `opts.scale` multiplies them and leaves the times alone.
+**Nine layer kinds.** Sizes, speeds and radii are studs at scale 1; `opts.scale` multiplies them and leaves the times alone.
 
 | Kind | Fields | Use |
 |---|---|---|
@@ -102,7 +102,7 @@ Rules found while building them (2026-11-20, judgment from frozen frames):
 
 **Writing a new one.**
 1. Start from the nearest shipped recipe and its palette; copy the table.
-2. New element: write the seven palette keys first. Keep `white` within a few percent of white, `mid` fully saturated, `dark` below about 30% value.
+2. New element: write the eight palette keys first. Keep `white` within a few percent of white, `mid` fully saturated, `dark` below about 30% value.
 3. Change the character with accent layers, not with colour alone:
 
 | Character | Add | Drop or change |
@@ -129,8 +129,8 @@ Rules found while building them (2026-11-20, judgment from frozen frames):
 - Body effects keep the body visible: rings, streaks and dots around it, and at most one soft `pillar` for 0.3 s. Do not fill the silhouette with glow.
 - Keep `under` wherever the background is bright (a lit floor, the sky); drop it in dark scenes.
 - A second element must differ from its neighbours in hue (`mid` about 30 degrees of hue apart or more) and in at least one accent layer, or players cannot tell them apart in a fight (judgment).
-- Fill all seven palette keys even when a recipe uses no smoke: another recipe may be played in that palette.
-- A recipe's `palette` may be a name or a table of the seven keys; `opts.palette` takes the same two forms.
+- Fill all eight palette keys even when a recipe uses no smoke: another recipe may be played in that palette.
+- A recipe's `palette` may be a name or a table of the eight keys; `opts.palette` takes the same two forms.
 - `disc`, `tube`, `life`, `speed` and `rotSpeed` are positional pairs (`disc = { 8, 1 }` is radius 8, partial 1).
 - A recipe with anchor `"feet"` or `"up"` played at a CFrame uses the CFrame's position as given: pass a point on the floor for `"feet"`, the object's centre for `"up"`.
 - Smoke may live up to about 1 s; everything else stays at 0.35 s or less. Set `duration` to the last death plus at least 0.3 s.
@@ -146,7 +146,7 @@ Rules found while building them (2026-11-20, judgment from frozen frames):
 | `fire` | single flame tongues, upright (never a whole fire) | light |
 | a new name (`shard`, `leaf`, `coin`) | solid pieces in the game's colours | full colour; set the layer's `emission` to 0 and its colours to white |
 
-Light sheets must be white with the brightness in alpha and no crop edge inside a cell: under additive blending any faint box shows. Measured on generated sheets, 2026-11-20: the largest alpha step next to a clear pixel was 2-3 of 255, and three sheets (a 2x2 spark set, a 4x4 flame set, a 4x4 solid ice set) rendered one cell per particle on a `ParticleEmitter` in Studio 0.748; `skill_eruption` ran with the flame sheet in its `fire` slot and the spark sheet in `streak`. RoDesigner's `make_effect` step `particle_sheet` (4 or 16 variants of one particle on an exact 1024 px grid; look `glow` for light, `solid` for pieces; credits, `dry_run` first) saves the drawing; hand-made sheets follow the same rules. Not judged by the owner; UI particles (`ParticleEmitter2D`) take the same sheets and were not tried (beta off in this Studio).
+Light sheets must be white with the brightness in alpha and no crop edge inside a cell: under additive blending any faint box shows. Measured on generated sheets, 2026-11-20: the largest alpha step next to a clear pixel was 2-3 of 255, and three sheets (a 2x2 spark set, a 4x4 flame set, a 4x4 solid ice set) rendered one cell per particle on a `ParticleEmitter` in Studio 0.748; `skill_eruption` ran with the flame sheet in its `fire` slot and the spark sheet in `streak`. RoDesigner's `make_effect` step `particle_sheet` (4 or 16 variants of one particle on an exact 1024 px grid; look `glow` for light, `solid` for pieces; credits, `dry_run` first) saves the drawing; hand-made sheets follow the same rules. Not judged by the owner; UI particles (`ParticleEmitter2D`, released for live games 2026-12-09, `roblox-ui-mobile` section 4a) take the same sheets; not tried by us.
 
 Test through RoDesigner (2026-11-20): a smaller model in a fresh session with one tool, RoDesigner's `design_guide`, and no other source found this section from the topic's first page in 2 calls, read it and its three scripts in 6 more, and wrote a frost skill, a pink pickup and a lava hit as recipes; all three played with no errors on the first run in Studio 0.748 and read as intended at the contact frame, and the lava hit then turned into a dark smoke blob (10 opaque puffs: see the smoke rule above). The five bullets above this paragraph answer what it listed as guesses. It had to retype the three scripts from the quoted text, 68,661 bytes, which took most of its 5.5 minutes; the copies were byte-identical.
 
@@ -186,7 +186,7 @@ FxRecipe.travel(skyPoint, floorPoint, { time = 1, ease = "in", body = rockModel,
 | `tail` | 1 | multiplies the trail's tail length (its `len` layers; the `trail`'s tail is 20 studs at scale 1) |
 | `tell` | none | a recipe played at `to` for the whole flight |
 | `impact` | none | a recipe (a name or your own recipe table) or a list of them played on arrival with LookVector along the flight; one whose anchor is not `"feet"` is set back `impactLift` studs (default 1, times its scale) so the surface it hit does not cut it |
-| `palette`, `scale`, `tellScale`, `impactScale` | the recipes' own, 1 | |
+| `palette`, `scale`, `tellScale`, `impactScale` | the recipes' own; 1; the last two follow `scale` | |
 | `onArrive(position, direction)` | none | damage, a sound or a camera kick on the beat |
 
 A `to` that moves is chased, and the tell follows it. The flight is drawn on this client; the server decides the hit (`roblox-combat-tools`). A bolt of energy needs no body (its core is the body); a rock, an arrow or a missile is a mesh (house rule, section 3).

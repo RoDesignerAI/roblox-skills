@@ -1,7 +1,7 @@
 ---
 name: roblox-combat-tools
 description: "Use when planning, writing or reviewing combat in a Roblox game: melee, guns, projectiles, abilities, Tools and combat input, hit detection, lag tolerance, damage and kill credit, knockback, anti-exploit checks, Server Authority and combat testing. Also when a design adds weapons, enemies that fight back, PvP or PvE damage; when hits feel laggy or miss on phones; when exploiters one-shot players or spam a fire remote; when choosing between Tools, custom input, the Weapons Kit and Server Authority. Pair with roblox-engine-2026, roblox-bots-npcs, roblox-feel-audio-vfx, roblox-match-flow."
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-22
 sources:
   - https://create.roblox.com/docs/projects/server-authority
   - https://devforum.roblox.com/t/4727993 (Server Authority full release, 2026-07-09, incl. known issues and FAQ)
@@ -66,7 +66,7 @@ other clients  <--  replicated Humanoid + VFX event
 
 With StreamingEnabled a client cast can miss unstreamed parts; the server sees everything, so the server cast decides.
 
-Single Collider avatars (the Consistent Gameplay preset; fixes rolling out from 2026-12-07, DevForum t/5022403): Hit & Touch Detection (`TouchAndQueryDetectionMode`) has a third option, Use hitbox, which adds an invisible `HitboxPart` of the same size on every avatar for Touched events and spatial queries; it is destroyed before Died handlers run, so nothing on the body can be touched or raycast after death (corpse looting, kill-feed raycasts). Limbs and torso are forced non-colliding, so scripted ragdolls fall through floors unless `Humanoid.EvaluateStateMachine` is false while ragdolling; destroying the CollisionPart weld or every joint kills the character; read a death position from `UpperTorso`.
+Single Collider avatars (the Consistent Gameplay preset; fixes rolling out from 2026-12-07, DevForum t/5022403): Hit & Touch Detection (`TouchAndQueryDetectionMode`) has a third option, Use hitbox, which adds an invisible `HitboxPart` of the same size on every avatar for Touched events and spatial queries; it is destroyed before Died handlers run, so nothing on the body can be touched or raycast after death (corpse looting, kill-feed raycasts). With it every hit reports `HitboxPart`, never `Head` or a limb, so headshots and per-limb damage do not work; it will be the default for new games on that preset, so pick another option there if the game needs them (same post). Limbs and torso are forced non-colliding, so scripted ragdolls fall through floors unless `Humanoid.EvaluateStateMachine` is false while ragdolling; destroying the CollisionPart weld or every joint kills the character; read a death position from `UpperTorso`. A ragdoll script that swaps `Motor6D`s finds none on an R15 avatar with the Avatar Joint Upgrade (every R15 game from 2027-02-18): each joint already has a `BallSocketConstraint`, so disable or weaken its `AnimationConstraint` instead, and set `StarterPlayer.CharacterBreakJointsOnDeath` to false for a ragdoll on death (DevForum t/5011479, t/4298561; not tested by us).
 
 Lag tolerance rules (numbers are judgment):
 
@@ -74,7 +74,7 @@ Lag tolerance rules (numbers are judgment):
 2. Range check: weapon range + 4 to 8 studs + target speed x ping. Read ping with `Player:GetNetworkPing()` (round trip, seconds) and cap the credited ping at 0.3 s so a laggy or spoofed ping does not widen the window forever.
 3. Line of sight: the server casts shooter to target and rejects if a `CanQuery` part is in between.
 4. Fire rate: server clock, cooldown minus 15 percent slack.
-5. Rewind (ranked PvP only, otherwise skip): record each character's root CFrame every Heartbeat for 0.5 s. On a shot, test the target at `now - ping/2 - ~0.1 s` (measure the interpolation delay), cap the rewind at 0.25 s, accept within 3 to 4 studs. Rewind positions only, never health or cooldowns. Server Authority does this natively, so prefer it for ranked.
+5. Rewind (ranked PvP only, otherwise skip): record each character's root CFrame every Heartbeat for 0.5 s. On a shot, test the target at `now - ping/2 - ~0.1 s` (measure the interpolation delay), cap the rewind at 0.25 s, accept within 3 to 4 studs. Rewind positions only, never health or cooldowns. Server Authority does not do this for you: it corrects the client's own prediction, other characters still render slightly in the past (docs, read 2026-12-22), and a built-in rewind for hits was only planned (staff, DevForum t/4624565 and t/4727993, 2026-07-09). A ranked gun under Server Authority needs this rewind too.
    The same holds for a dodge against a server-timed attack (jumping a travelling ring wall): the server sees the jump late. In one Studio test, testing the wall half a ping back still hit jumps made 0.10-0.15 s early; rewinding it by half the ping plus 0.22 s (the character replication delay measured in Studio) cleared jumps 0.15-0.40 s early and still hit those 0.10 s and 0.50 s early. Recheck the 0.22 s on a live server (field note, 2026-11-14).
 
 ### 4b. Telegraphs for server-timed hits
@@ -167,13 +167,13 @@ Full release 2026-07-09, opt-in. Docs list FPS, racing, sports and combat as its
 
 What changes (all from the docs page unless marked):
 
-- Set `Workspace.AuthorityMode` to `Enum.AuthorityMode.Server`; this also sets NextGenerationReplication, PlayerScriptsUseInputActionSystem, SignalBehavior (Deferred), UseFixedSimulation and StreamingEnabled.
-- Core logic goes in functions bound with `RunService:BindToSimulation()` inside a ModuleScript that both server and client initialize.
+- Set `Workspace.AuthorityMode` to `Enum.AuthorityMode.Server`; this also sets NextGenerationReplication, PlayerScriptsUseInputActionSystem, SignalBehavior (Deferred), UseFixedSimulation and StreamingEnabled. Physics then replicates at 60 Hz instead of 15, up to 4x the bandwidth in some games; `Workspace.ReplicationFrequency` and `Workspace.ReplicationThroughput` lower it and are read once at server start (staff reply, DevForum t/5035614; the release notes still mark both as pending, 2026-12-18; not tested by us).
+- Core logic goes in functions bound with `RunService:BindToSimulation()` inside a ModuleScript that both server and client initialize. Pass the frequency (`Enum.StepFrequency.Hz60`) and scale by `deltaTime`: the default is moving from 30 to 60 Hz (`roblox-engine-2026` section 1).
 - Gameplay input uses `InputAction` (the `InputContext` must sit under the `Player`), not `UserInputService.InputBegan`. Use `time()` for time logic; `tick()`, `os.time()` and `os.clock()` are not synchronized and do not roll back.
-- Synced custom state (health, ammo) goes in attributes on predicted instances; write them only inside bound functions.
+- Synced custom state (health, ammo) goes in attributes on predicted instances; write them only inside bound functions. Only the first 64 attributes of an instance replicate, with a name and a string value of at most 50 characters each (docs, read 2026-12-22). `Humanoid.Health` and `Humanoid:TakeDamage()` have no simulation access and error there: keep health in an attribute, or call the section 7 `Damage` module from server code outside the bound function (reference, read 2026-12-22; not tested by us).
 - Create instances in the simulation; do not `Destroy()` there (mark intent with an attribute, destroy in `RunService.PostSimulation`). Sounds and VFX run in a render connection that reads simulation results and can undo mispredicted effects.
 - Camera aim: the camera InputAction no longer replicates; `Player:GetCameraState()` returns CFrame, FieldOfView and ViewportSize synced from client to server (release post).
-- Debugging: since 2026-12-16 the Server Authority Visualizer also opens in the client, and the Studio Assistant skill `rbx-server-authority` builds, audits and debugs server-authoritative games (DevForum t/5035614).
+- Debugging: since 2026-12-16 the Server Authority Visualizer also opens in the client (Ctrl+Shift+F6; input is delayed when Resim Steps reaches Max Resim Steps), and the Studio Assistant skill `rbx-server-authority` builds, audits and debugs server-authoritative games (DevForum t/5035614).
 
 Caveats (each confirmed on the docs page or the release post):
 

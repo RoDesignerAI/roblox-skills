@@ -1,7 +1,7 @@
 ---
 name: roblox-blender-export
 description: "Use when making Roblox meshes in Blender (weapons, props, kit pieces, voxel animals, icons) and getting them into Studio: scale, pivot, axis, FBX export call, color-as-texture, triangle budgets, collision, upload. Also when an imported mesh is the wrong size, faces the wrong way, renders white/untextured, is inside-out, too heavy, or collides badly; before scripting a Blender asset pipeline or Open Cloud upload; when driving a live Blender through MCP or sharing it between sessions; when tiers or variants in a batch look alike. Also before building a prop from a concept image (model sheet, side-by-side compare loop), when pieces flicker or show through in Studio (coplanar or inside-out checks), and when baking ambient occlusion and edge light into a colour map."
-last_reviewed: 2026-12-14
+last_reviewed: 2026-12-22
 sources:
   - https://github.com/brain-xiang/grok-studio (skills/blender-assets, reference/roblox_export.py; MIT)
   - https://github.com/Crazyshermy/-Roblox (.claude/skills/roblox-blender-modelling; no license, facts re-authored)
@@ -10,8 +10,8 @@ sources:
   - https://create.roblox.com/docs/art/modeling/specifications
   - https://create.roblox.com/docs/art/modeling/export-requirements
   - https://create.roblox.com/docs/art/modeling/texture-specifications
-  - https://create.roblox.com/docs/art/characters/specifications
-  - https://create.roblox.com/docs/art/validation-errors
+  - https://create.roblox.com/docs/avatar/character-bodies/specifications
+  - https://create.roblox.com/docs/marketplace/validation-system
   - https://create.roblox.com/docs/art/modeling/roblox-blender-plugin
   - https://create.roblox.com/docs/art/modeling/gltf-export
   - https://create.roblox.com/docs/art/blender
@@ -31,10 +31,10 @@ One top-tier robot made both ways (field note, 2026-11-11; Blender judged on EEV
 
 - Geometry: at most **20,000 triangles per mesh**; watertight (no holes or backfaces); quads where possible, no n-gons; no zero-thickness meshes. Avatar items have their own, stricter budgets.
 - Rigs: bones/joints frozen (scale 1,1,1, rotation 0,0,0), root at 0,0,0, **max 4 bone influences per vertex**, no influence on the root, keep symmetry. The Animation Clip Editor importer reads FBX and glTF with several clips per file (full release 2026-03-31); older guides say one animation track per FBX. Character animation choices: `roblox-character-motion`.
-- Textures: PNG, JPG, TGA or BMP, up to 4096x4096 (the engine streams low resolution first). One material per mesh. Suggested size by object width: 5 studs 256, 10 studs 512, 20 studs 1024. PBR via `SurfaceAppearance` (colour, normal in OpenGL tangent space, metalness, roughness and emissive-mask maps; an emissive mask on an avatar item adds a 500 Robux upload fee; `SurfaceAppearance` properties cannot be changed by script at runtime) overrides `TextureID`.
+- Textures: PNG, JPG, TGA or BMP, up to 4096x4096 (the engine streams low resolution first). One material per mesh. Suggested size by object width: 5 studs 256, 10 studs 512, 20 studs 1024. PBR via `SurfaceAppearance` (colour, normal in OpenGL tangent space, metalness, roughness and emissive-mask maps; an emissive mask on an avatar item makes the upload fee 500 Robux instead of 80; scripts cannot change the maps at runtime, but can set `Color`, `EmissiveStrength` and `EmissiveTint`) overrides `TextureID`.
 - Cages: `<Name>_InnerCage` and `<Name>_OuterCage` meshes for layered clothing; never delete cage vertices or alter their UVs. Characters need an outer cage.
 - Blender setup: Scene > Units > Unit System **None**, rotation Degrees. Blender is Z-up, Studio is Y-up.
-- Formats: FBX is the recommended path (keeps rig and skin weights). The Studio Importer also accepts `.gltf` and `.obj`. glTF export from Studio is in beta (meshes, textures, rigs, vertex colours, cages; no animation).
+- Formats: FBX is the recommended path (keeps rig and skin weights). The Studio Importer also accepts `.gltf` and `.obj`. glTF export from Studio is in beta (meshes, textures, rigs, vertex colours, cages; no animation); OBJ export was rebuilt for large scenes and shares its dialog (opt-out Studio Beta, DevForum t/5033771, 2026-12-15).
 - **Roblox Blender plugin** (open source, built on Open Cloud) sends objects straight from Blender to a Studio session after linking your account; try it before hand-rolling export and upload scripts. Fall back to the scripted FBX path below for headless or batch work.
 
 The Blender guide says to export with Forward Z, Up Y for FBX and import with World Forward Front, World Up Top, Scale Unit Studs; our call below uses `-Z`/`Y` as a hypothesis, so run the orientation test below once and trust the result. 1 stud is 28 cm.
@@ -131,7 +131,7 @@ bpy.ops.export_scene.fbx(filepath=OUT, use_selection=True, object_types={'MESH'}
      The depth works on the longest side, so a long tail or wings lower the blocks tall.
   3. Color each block from the source part it sits in. Low-res: one flat color per part, and grow small parts (eyes, spikes) by half a block or they vanish. High-res: add plus or minus 10-15 percent brightness per block for the hand-shaded look.
   4. Use the same density for every model in the game (creatures, trees, rocks).
-- Optional: with the RoDesigner MCP connected ([rodesigner.com](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=skill&utm_campaign=roblox-blender-export), the Roblox design MCP from the makers of these skills), its asset packs are ready voxel FBX sets for your own upload, each with a Luau module that sets the pieces up after the import: 76 jointed block animals in six colour grades, and a 27-piece winter set (`get_kit_pack` without `pack` lists them, read 2026-12-04). They are paid by card, not with credits: `get_kit_pack` with `buy` true and `dry_run` true returns the price, and the agent asks the user before buying (prices at rodesigner.com/packs).
+- Optional: with the RoDesigner MCP connected ([rodesigner.com](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=skill&utm_campaign=roblox-blender-export), the Roblox design MCP from the makers of these skills), its asset packs are ready voxel FBX sets for your own upload, each with a Luau module that sets the pieces up after the import: 106 jointed block animals in six colour grades, 18 moving premium eggs with a hatch reveal, a 27-piece winter set, a Christmas village (on sale until 2026-12-25) and 12 plain block eggs (`get_kit_pack` without `pack` lists them, read 2026-12-22). The 12 plain eggs come with every account; the others are paid by card, not with credits: `get_kit_pack` with `buy` true and `dry_run` true returns the price, and the agent asks the user before buying (prices at rodesigner.com/packs).
 - Detail under about 4 px at play distance averages away: at 15 studs and 70 FOV, 1 stud is about 36 px. Make features bigger than feels natural.
 
 ## 5. Studio import settings
@@ -149,7 +149,7 @@ bpy.ops.export_scene.fbx(filepath=OUT, use_selection=True, object_types={'MESH'}
   - Load at runtime with `InsertService:LoadAsset(id)` (the asset must belong to the place owner or the group), or insert in Edit with Studio MCP `insert_asset`.
   - Read the MeshIds of an uploaded FBX with `InsertService:LoadAsset(id)` in an Edit-mode `execute_luau`. Every upload makes new ids, so keep one `ids.json` per asset set and regenerate the game's data module from it.
 - Upload under the group that owns the game. Assets owned by another account can render as nothing.
-- Images: upload as Decal and use the returned `imageId`, never the `decalId`. Open Cloud also takes a PNG or JPEG as `assetType` Image directly (docs `cloud/guides/usage-assets`), and that id worked as a `TextureID` (field note, 2026-11-09).
+- Images: upload with `assetType` Image and use the returned `assetId` (docs `cloud/guides/usage-assets`); that id worked as a `TextureID` (field note, 2026-11-09). A Decal upload makes a second asset, the image: use that image's id, never the decal id (how to read it: `roblox-pitfalls` section 4).
 
 ## 6. Renders for previews and icons
 
@@ -189,7 +189,7 @@ MCP for Blender (`uvx mcp-for-blender`, addon "MCP for Blender") drives the user
 Setup (the user does steps 2-3 in Blender; every MCP tool fails until the add-on is on and connected):
 1. `uvx mcp-for-blender install-addon` installs the add-on files.
 2. In Blender: **Edit > Preferences > Add-ons**, search "MCP for Blender", tick its checkbox to turn it on, then Save Preferences so it stays on after a restart.
-3. In the 3D viewport press `N`, open the **MCP for Blender** tab and press **Connect to MCP server**. Repeat this step every time Blender starts.
+3. In the 3D viewport press `N`, open the **MCP for Blender** tab and look at the state. Current add-ons start the server when Blender opens (add-on 2.11, read 2026-12-22; not tested by us); if it says Not connected, press **Connect to MCP server**. Older add-ons need this press every time Blender starts.
 4. `claude mcp add blender uvx mcp-for-blender`, then restart Claude Code.
 
 - Start with `get_addon_status`. "Could not connect" means Blender is closed, the add-on is off, or Connect was not pressed: walk the user through setup steps 2-3 (name the exact menu path) and call again.
@@ -213,7 +213,7 @@ Check the installed version's tool list first (`claude mcp list`, then ask the s
 - Install: setup steps 1-4 in section 8 (the add-on must be turned on under Edit > Preferences > Add-ons). Needs Blender 3.0+ and `uv`.
 - Tools: `execute_blender_code` (arbitrary Python), `get_scene_info`, `look` (viewport/camera/render capture), `search_assets` + `import_asset` (Poly Haven CC0, Sketchfab, Poly Pizza), `generate_3d` (Tripo, Hunyuan3D, Hyper3D Rodin, Meshy), `get_addon_status`, `disable_telemetry`.
 - There is also an official Blender Lab MCP server (needs Blender 5.1+ and its own add-on). Both default to port 9876: install one, or change a port.
-- Ask the user before enabling any paid 3D generation key; keys go into add-on preferences, never into chat.
+- Ask the user before enabling any paid 3D generation key; also ask before each call that can cost money, with or without a key: `generate_3d`, `rig_model` through Tripo or Meshy, `generate_image`, `generate_video`, `generate_gaussian_world` and `render_cloud` spend the user's key, Premium credits or RenderBoy credit (server 2.7.0, read 2026-12-22; not tested by us); keys go into add-on preferences, never into chat.
 - Safety: `execute_blender_code` runs arbitrary code and the socket has no auth. Save the .blend first, keep the port on localhost, set `BLENDER_MCP_SAFE_MODE=1` if available, `DISABLE_TELEMETRY=true` for privacy, pin versions, and review the project before upgrading.
 - Large requests and Poly Haven downloads can block Blender's main thread: split work, use 1k-2k textures.
 
@@ -243,7 +243,7 @@ Use Studio **Avatar Setup** (auto setup) before hand-rigging a character. It rig
 | Emote / animation | emotes under 10 s from a CurveAnimation; animation editor runs at 30 fps with priorities Core < Idle < Movement < Action < Action2 < Action3 < Action4 |
 | Classic clothing | 512x512 T-shirt; shirt and pants templates; 80 Robux upload fee |
 
-Marketplace publishing needs ID verification or a linked parental account plus Roblox Plus or Premium; upload fee 80 Robux per submission (updates too), plus a refundable publishing advance by type (for example hats 1,500, hair 1,000, clothing 600, body 2,500). In-game NPC and starter characters can use the loose Development preset.
+Marketplace publishing needs ID verification or a linked parental account, 2-step verification, and Roblox Plus or Premium 1000/2200 (docs, read 2026-12-22; a smaller Premium plan is not listed, so check the plan before paying any upload fee); upload fee 80 Robux per submission (updates too), plus a refundable publishing advance of 10-2,500 Robux by type (current amounts: https://create.roblox.com/dashboard/creations/pricing). In-game NPC and starter characters can use the loose Development preset.
 
 ## 12. Cube body into Blender and R15 parts
 
@@ -269,11 +269,11 @@ A piece the player sees up close (a stall, furniture, a vehicle, a hero prop) ge
 - One sheet per piece; two related pieces at most (a table and its chair): more get too few pixels to model from.
 - Make the piece's concept first, with the game's one approved scene image as the style reference so the pieces share one look, then draw the sheet from that concept: the sheet copies the concept's object. Never from another game's frames.
 - Description: the parts, how they join, and the colours limited by name ("only lilac, white, cream and golden brown; no pink"). A colour the reference carries and the description does not name tends to come back.
-- With the RoDesigner MCP connected (section 4): `make_3d_model` step `concept` of the piece first (dry run first, `style_image_url` = the approved scene image; skip it when the user brings a picture of the piece), then step `build` with `concept_url` = that approved concept or the user's picture. The answer is the request to build from, with the sheets to save in the working folder, and its prompt carries the sheet rules. Without it: any image tool, with those rules written into the prompt.
+- With the RoDesigner MCP connected (section 4): `make_3d_model` step `concept` of the piece first (dry run first, `style_image_url` = the approved scene image; skip it when the user brings a picture of the piece). Then decide who builds it. Step `build` with `concept_url` = that concept or the user's picture now returns the finished textured GLB from RoDesigner's server, no Blender needed; only its style `voxel` returns a model sheet and a prompt for Blender (tool guide, 2026-12-22; not tested by us). For a piece you build in Blender (exact kit sizes, a look the server styles miss), draw the sheet with step `image`: the approved concept as `image_url`, `aspect_ratio` 16:9 and the rules above in the description. Without it: any image tool, with those rules written into the prompt.
 - Read proportions inside one view, not across views: a generated sheet is not drawn to scale. On one sheet the three views stood on different ground lines and their heights differed by 9 percent (measured, 2026-12-13).
 - Keep the sizes the game needs, match the sheet everywhere else, and say which sizes you kept: a market stall's counter stayed at 3.75 studs for a 5-5.5 stud avatar, so the stall stood taller against its counter than on its sheet (2026-12-13).
 
-Field note (eat-chips furniture kits, 2026-12): Roblox Cube props were rejected for tone, and a first Blender kit on flat palette colours read as toy blocks. The third try was accepted: a sheet per piece drawn from one approved room image, every piece built in one kit script, compared side by side (section 14) and baked (section 16). Sheets cost 10 RoDesigner credits each.
+Field note (eat-chips furniture kits, 2026-12): Roblox Cube props were rejected for tone, and a first Blender kit on flat palette colours read as toy blocks. The third try was accepted: a sheet per piece drawn from one approved room image, every piece built in one kit script, compared side by side (section 14) and baked (section 16).
 
 ## 14. Compare loop
 
