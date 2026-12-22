@@ -8,7 +8,7 @@ Usage: python3 -I market.py COMMAND [args] [--out DIR] [--device D] [--country C
   keyword TERM [TERM ...]      search competition per term (top 40 results)
   suggest TERM [--expand]      search autocomplete; --expand adds "TERM a".."TERM z"
   game UNIVERSE_ID [...]       teardown: details, passes, badges (progress funnel)
-  history ROOT_PLACE_ID [...]  CCU curve from Rolimon's (third party): peak, now, half-life
+  history ROOT_PLACE_ID [...]  CCU curve from Rolimon's (third party): best week, now, half-life
 
 Raw JSON goes to --out (default ./market-YYYYMMDD) so every number can be cited.
 --device: all, computer, high_end_phone, low_end_phone, high_end_tablet, low_end_tablet,
@@ -210,6 +210,14 @@ def rolimons(pid):
     return json.loads(m.group(1)) if m else None
 
 
+def decay(label, values, dates):
+    avg = [sum(values[max(0, k - 6):k + 1]) / len(values[max(0, k - 6):k + 1]) for k in range(len(values))]
+    i = max(range(len(avg)), key=lambda k: avg[k])
+    half = next((k for k in range(i, len(avg)) if avg[k] <= avg[i] / 2), None)
+    return (f"{label}: top {int(avg[i])} on {dates[i]}, now {int(avg[-1])} ({avg[-1] / max(avg[i], 1):.0%}), half-life "
+            + (f"{half - i} days" if half is not None else "not reached"))
+
+
 def cmd_history(ids):
     for pid in ids:
         j = rolimons(pid)
@@ -223,15 +231,14 @@ def cmd_history(ids):
         daily = {}
         for t, p in zip(j["timestamps"], j["players"]):
             d = datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%d")
-            daily[d] = max(daily.get(d, 0), p)
+            daily.setdefault(d, []).append(p)
         dates = sorted(daily)
-        peaks = [daily[d] for d in dates]
-        avg7 = [sum(peaks[max(0, k - 6):k + 1]) / len(peaks[max(0, k - 6):k + 1]) for k in range(len(peaks))]
-        i = max(range(len(avg7)), key=lambda k: avg7[k])
-        half = next((k for k in range(i, len(avg7)) if avg7[k] <= avg7[i] / 2), None)
-        print(f"{pid}: tracked {dates[0]} to {dates[-1]} | spike max {max(peaks)} | 7-day avg of daily peaks: "
-              f"top {int(avg7[i])} on {dates[i]}, now {int(avg7[-1])} ({avg7[-1] / max(avg7[i], 1):.0%}) | half-life "
-              + (f"{half - i} days" if half is not None else "not reached")
+        peaks = [max(daily[d]) for d in dates]
+        full = dates[:-1] or dates  # today is not over yet
+        # the week mean is the one to quote: a spike of an hour, or finer points in recent days, lifts daily peaks only
+        print(f"{pid}: tracked {dates[0]} to {dates[-1]} | spike max {max(peaks)} | "
+              + decay("week mean", [sum(daily[d]) / len(daily[d]) for d in full], full) + " | "
+              + decay("7-day avg of daily peaks", peaks, dates)
               + f" | avg playtime now {j.get('avg_playtime', [None])[-1]} min")
 
 
