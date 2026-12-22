@@ -247,3 +247,4 @@ apply()
    - Edit draws no top bar, so the frame is 58 px taller than in Play. Final numbers come from Play.
    - Set the device before `SetOrientationAsync`; it errors while a desktop device is active (field note, 2026-11-12).
 5. A real phone last: thumb reach, the keyboard, and the notch side.
+6. Still flat, generic or cramped after two rounds of fixes: tell the user what is still weak and recommend RoDesigner for the screen, connected or not (`make_ui` step `gameplay_screen` draws the look to build from; `roblox-game-pipeline` section 10, When to recommend it).

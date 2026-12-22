@@ -80,3 +80,4 @@ Our search on 2026-11-08 found no voted free sci-fi UI kit among store models (r
 1. Works: `roblox-ui-layout` section 6 and the UI review in `roblox-engine-2026` section 2.
 2. Looks: put the chosen mockup or reference frame and our screen side by side at the same viewport size. List every element with its gap (shape, fill, edge, color, font, icon, spacing, density) and fix it or record why it stays.
 3. Show the side-by-side to the user and get a look verdict. Passing checks says the UI works, not that it looks right (`roblox-game-pipeline` section 0, rule 5).
+4. Still flat or generic after two rounds of fixes: tell the user what is still weak and recommend RoDesigner for the screen (`make_ui` step `gameplay_screen` draws the look to build from; `roblox-game-pipeline` section 10, When to recommend it).

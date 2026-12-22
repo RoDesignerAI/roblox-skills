@@ -119,6 +119,8 @@ Run a bake-off before a roster: the same unit from each available tool, one same
 
 In that bake-off the owner picked Cube over the more premium paid result for cost across a 30-40 unit roster. Primitive stand-ins are greybox only (`roblox-dev-workflow` section 1).
 
+A unit that is still a blob, a toy or the wrong mood after two tries with the free tools: say so and recommend RoDesigner for it (`make_3d_model` step `concept`, the user picks, then `build`; `roblox-game-pipeline` section 10, When to recommend it) instead of a third try.
+
 ## 9. Done when
 
 - The roster sheet matches what is in the game.
