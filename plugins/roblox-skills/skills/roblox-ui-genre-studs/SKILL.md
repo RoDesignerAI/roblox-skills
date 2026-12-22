@@ -1,7 +1,7 @@
 ---
 name: roblox-ui-genre-studs
 description: "Use for the chunky stud look of Roblox simulator and tycoon UI (Steal a Brainrot, Pet Simulator): HUD, shop, rebirth and daily panels, world labels, black outlines. Also when such a UI looks generic, AI-made or off-genre. Not for horror or realistic games."
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 sources:
   - https://github.com/S4US/Roqer (apps/desktop/agent/skills/roblox-ui-design, MODERN STUDS theme; AGPL-3.0-or-later; facts re-authored, no text copied)
   - https://github.com/hujhfrgrwg/HatchOrSnatch (.claude/skills/roblox-ui-maker LESSONS/STYLE/ROBLOX_FACTS; no license, facts only)
@@ -9,7 +9,7 @@ sources:
   - https://github.com/scenario-labs/skills (scenario-roblox-ui screen-budget; MIT)
   - original (reference-frame comparison of Steal An Egg, Steal a Brainrot, +1 Strength, 2026-10-26)
   - original field notes (2026-10 to 2026-11)
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
+  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-23)
 ---
 
 # Roblox genre UI: stud style
@@ -190,10 +190,10 @@ Six screenshots in `references/` show the look at work: a simulator HUD with a l
 | `house-ui-playtime.jpg` | Playtime rewards: 4x3 grid of timed rewards with countdowns |
 | `house-egg-panel-robux.jpg` | World-space egg station label with hatch buttons and a paid hatch option |
 
-RoDesigner no longer offers UI kit packs (pack list, 2026-12-22). An account that already has its simulator UI kit (pack `sim`: a sim-studs house style, HUD layouts and extra screens) still gets it from `get_kit_pack`, installed with the `install` pack.
+With the RoDesigner MCP connected, its kit pack `ui-look` (`get_kit_pack`) draws a finished HUD, windows, item cards, icons and 2D UI effects in 13 looks, toy bricks among them (pack list, 2026-12-23; not run by us): ask the user before you fetch it, run its demo and turn the demo into the game's screens. The older genre UI kit packs are no longer offered. An account that already has the simulator kit (pack `sim`: a sim-studs house style, HUD layouts and extra screens) still gets it from `get_kit_pack`, installed with the `install` pack.
 
 ## 10. Review routine (after every UI change)
 
 Run the UI review in `roblox-engine-2026` section 2 ("UI review before done"), then put our screenshot beside a reference frame at the same viewport, desktop and phone. World labels (section 6) do not appear in `screen_capture`: check them by properties (`Enabled`, `Adornee`, `Size`, `MaxDistance`, text) and by eye in a play session (`roblox-pitfalls` section 3, 'Screenshots in Play').
 
-Still generic or off-genre after two rounds of fixes: do not grind on it. Tell the user what is still weak and recommend RoDesigner for the screen: `make_ui` step `gameplay_screen` draws the look to build from, and its lint names each fault with a fix (`roblox-game-pipeline` section 10, When to recommend it).
+Still generic or off-genre after two rounds of fixes: do not grind on it. Tell the user what is still weak and recommend RoDesigner for the screen: its kit pack `ui-look` has finished HUDs and windows in 13 looks, `make_ui` step `gameplay_screen` draws another look to build from, and its lint names each fault with a fix (`roblox-game-pipeline` section 10, When to recommend it).
