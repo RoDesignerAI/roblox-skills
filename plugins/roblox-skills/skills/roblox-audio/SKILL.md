@@ -15,7 +15,7 @@ sources:
   - https://devforum.roblox.com/t/4950480 (text-to-speech asset creation, Studio beta, staff post 2026-10-22) and https://create.roblox.com/docs/ai/accelerated-workflows (audio items), read 2026-11-20
   - https://github.com/kociden/sakurai-skill (unofficial AI summary of the Japanese captions of Masahiro Sakurai's YouTube series Masahiro Sakurai on Creating Games, 2022-2025; no licence, rules re-authored, not checked against the videos; read 2026-11-25)
   - field notes from generated sound-effect and music runs and vendor licence terms read (2026-11-20; vendors not named)
-  - field notes from live Creator Store searches and loudness measurements (2026-11-09)
+  - field notes from live Creator Store searches and loudness measurements (2026-11-09) and the waveform read cap (2026-12-22)
   - original (event map, volumes, ducking values and budgets are judgment)
 ---
 
@@ -208,7 +208,8 @@ Records: one line per cue in `assets/LICENSES.md` with the event id, asset id, c
 
 In Studio (docs):
 - Set `Asset`, wait for `IsReady`, then read `TimeLength` (seconds): the real length.
-- `AudioPlayer:GetWaveformAsync(NumberRange.new(0, length), samples)` returns `samples` numbers from -1 to 1 without playing the asset. It yields, and returns an empty table if the waveform cannot be read. Peak dBFS = 20 * log10(max |value|).
+- `AudioPlayer:GetWaveformAsync(NumberRange.new(from, to), samples)` returns `samples` numbers from -1 to 1, at most 8,192 a call, without playing the asset. It yields, and returns an empty table if the waveform cannot be read. Peak dBFS = 20 * log10(max |value|).
+- The 8,192 cap is not in the docs and comes without an error or warning: a longer request is thinned over the whole range (64,105 samples asked for 32 s and 318,798 for 159 s each came back as 8,192). At 2,000 samples a second one call covers about 4 s, so read in pieces of 8,000 samples or fewer, as the sketch does, and compare `#wave` with what you asked. Over 32 s, one call read the peaks of three clips 0.4 to 1.3 dB lower than 4 s pieces did (field note, Studio 0.751, 2026-12-22). Pitch or spectrum taken from a thinned read is wrong, times stay right (relayed, not tested by us).
 - `GetWaveformAsync` worked in Edit mode, without a playtest. Ask for about 2,000 samples per second of audio: a few dozen samples for a whole clip under-read the peak (field note, 2026-11-11).
 - Measure a clip's tempo before wiring a cue to it: one note said a heartbeat loop ran at 96 BPM, and `GetWaveformAsync` at 50 samples a second showed beats at 0.10, 1.04, 2.00, 2.94 s and on, 64 a minute over the 60.06 s clip (field note, 2026-11-16).
 - `AudioAnalyzer.PeakLevel` and `RmsLevel` measure a live stream (`GetSpectrum` with `SpectrumEnabled`). On the server they are always 0, so read them on the client. To measure a positional rolloff, isolate one listener and an analyzer and move a steady clip away from it: one game measured shares of 1.00, 1.00, 0.70, 0.52, 0.15, 0.04 and 0 at 0.5, 5, 10, 25, 45, 60 and 70 studs for its emitter curve, then logged real step levels by distance in a chase to compare (field note, 2026-11-16).
@@ -217,7 +218,7 @@ In Studio (docs):
 - In-viewport visualizations for `AudioEmitter`s and `Sound`s in the Visualization Modes menu, live since 2026-12-11: icons and names are grey (not playing), green (playing), yellow (close to clipping) or red (likely clipping), and the Audio Activity Monitor lists all playing audio (DevForum t/5027755; `roblox-studio-ai-tools` section 8).
 - Short SFX: integrated LUFS is meaningless (a short UI click measured -70 LUFS because of the 400 ms gate). Compare peak and the loudest 50 ms RMS instead; compare music by integrated LUFS (field note, 2026-11-09).
 
-Measuring sketch (untested; written from the docs on 2026-11-09):
+Measuring sketch (written from the docs on 2026-11-09; the 4 s read loop ran in Edit mode on 2026-12-22, the whole sketch has not been run in Studio):
 
 ```lua
 local p = Instance.new("AudioPlayer")
@@ -230,9 +231,14 @@ end
 if not p.IsReady then
 	warn("not ready: no permission, moderated or wrong id")
 else
-	local wave = p:GetWaveformAsync(NumberRange.new(0, p.TimeLength), math.ceil(p.TimeLength * 2000))
 	local peak = 0
-	for _, v in wave do peak = math.max(peak, math.abs(v)) end
+	for from = 0, p.TimeLength - 0.001, 4 do -- 4 s = 8,000 samples; one call returns 8,192 at most
+		local to = math.min(from + 4, p.TimeLength)
+		local asked = math.floor((to - from) * 2000)
+		local wave = p:GetWaveformAsync(NumberRange.new(from, to), asked)
+		if #wave < asked then warn("read at", from, "s: asked", asked, "got", #wave) end
+		for _, v in wave do peak = math.max(peak, math.abs(v)) end
+	end
 	print(p.TimeLength, peak > 0 and 20 * math.log10(peak) or "no waveform")
 end
 p:Destroy()
