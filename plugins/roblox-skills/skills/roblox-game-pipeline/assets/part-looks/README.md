@@ -38,4 +38,4 @@ Plastic (with studs), SmoothPlastic, Neon, Glass (Transparency 0.4), Wood, WoodP
 
 ## How to use
 
-Send `stud-surfaces.jpg` (and `materials.jpg` when the lane is not chunky cartoon), say in one line per option what it would look like in this game ("A: the whole gym in toy bricks; C: smooth candy-color machines"), and record `Part look: <A-D>, materials <list>` in the brief. For the look of the user's own scene, build one sample prop each way in Studio and screenshot them side by side (section 6a bake-off) rather than generating an image: parts cost nothing to try.
+Send `stud-surfaces.jpg` (and `materials.jpg` when the lane is not chunky cartoon), say in one line per option what it would look like in this game ("A: the whole gym in toy bricks; C: smooth candy-color machines"), and record `Part look: <A-D>, materials <list>` in the brief. For the look of the user's own scene, build one sample prop each way in Studio and screenshot them side by side (section 6a bake-off) rather than generating an image: parts are quick to try.
