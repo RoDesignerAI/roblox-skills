@@ -11,7 +11,9 @@
 -- change goes through Safety.request(root, t, L, label) with the mean screen value it will show (L 0..1,
 -- estimated per state: white 1, black 0.03, the grey stage 0.5). A change of at least THRESH (0.2) from the last
 -- accepted value counts as a transition; a flash is a pair of opposing transitions (up then down or down then
--- up), counted at the second one. A state that would make a 4th flash inside any 1.0 s of clock time is refused:
+-- up), counted at the second one. The way up from one flash to the next counts too, so the count is stricter than
+-- WCAG's separate pairs: of a quick row of overlay flashes two show in a second. A state that would make a 4th
+-- flash inside any 1.0 s of clock time is refused:
 -- the caller keeps the previous state instead; a block or white-out first tests its whole sequence
 -- (Safety.fits, return to the scene included) and drops states from its end until it fits. Time is the root
 -- clock's time, so a slowed capture counts the same as a 1x play. Every accepted transition prints
@@ -62,7 +64,7 @@ end
 function Safety.request(root, t: number, L: number, label: string?, st0): boolean
 	local st = st0 or state(root)
 	local d = L - st.anchor
-	if math.abs(d) < Safety.THRESH then
+	if math.abs(d) < Safety.THRESH - 1e-6 then -- 0.7 - 0.5 is a hair under 0.2 in floating point
 		return true
 	end
 	local dir = if d > 0 then 1 else -1
@@ -84,6 +86,16 @@ function Safety.request(root, t: number, L: number, label: string?, st0): boolea
 		print(string.format("FLASH|%.3f|%.2f|%d|%d|%s", t, L, dir, countIn(st, t), label or "?"))
 	end
 	return true
+end
+
+-- A state that ends or fades out: it leaves the screen whatever the count says, so the level follows even when the
+-- request is refused. With the level left at the state's own value the next flashes passed uncounted.
+function Safety.leave(root, t: number, L: number, label: string?)
+	if not Safety.request(root, t, L, label) then
+		local st = state(root)
+		st.dir = if L > st.anchor then 1 else -1
+		st.anchor = L
+	end
 end
 
 -- Would the whole sequence (items = { { t, L } } in time order) pass without a refusal? Tests on a copy.

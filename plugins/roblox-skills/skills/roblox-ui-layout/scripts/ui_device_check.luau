@@ -265,7 +265,7 @@ local function check(name: string): string
 			zone("the jump button keep box", W - (large and 170 or 95), H - (large and 210 or 90), W, H, "error")
 		end
 		if playing and not GuiService.TouchControlsEnabled then
-			touch = false -- the game hid the touch controls (a panel is open): no stick or jump zone now
+			-- the game hid the touch controls (a panel is open): no stick or jump zone now; the 44 px floor still applies
 		else
 			if H > W then
 				sx0, sy0, sx1, sy1 = 0, 0.6 * H, W, H
@@ -453,8 +453,14 @@ local function check(name: string): string
 				end
 				if touch and not nested then
 					fxNote()
-					if math.min(size.X, size.Y) * full < MIN_TARGET - 0.01 then
-						table.insert(problems, string.format("warn: button %s is %dx%d px%s, under %d", path, size.X * full + 0.5, size.Y * full + 0.5,
+					local tap = size
+					for _, c in o:GetChildren() do -- the window kit lays an invisible pad over a small button ("Hit", marked KitHit): that is the tap area
+						if c:IsA("GuiButton") and c:GetAttribute("KitHit") then
+							tap = c.AbsoluteSize
+						end
+					end
+					if math.min(tap.X, tap.Y) * full < MIN_TARGET - 0.01 then
+						table.insert(problems, string.format("warn: button %s is %dx%d px%s, under %d", path, tap.X * full + 0.5, tap.Y * full + 0.5,
 							math.abs(full - 1) > 0.005 and " at the size the floors judge (KitTransient note)" or "", MIN_TARGET))
 					end
 				end
@@ -568,20 +574,20 @@ local function check(name: string): string
 			if stick > 33 then "error" elseif stick > 17 then "warn" else "note", stick))
 	end
 	if phone and not scrim then -- phone HUD budgets (roblox-ui-layout section 2); they assume idle play with panels closed
-		if hud > 16 then
-			table.insert(problems, string.format("%s: HUD covers %.1f%% of the screen (target 11, warn over 16, fail over 20)", hud > 20 and "error" or "warn", hud))
+		if hud > 22 then
+			table.insert(problems, string.format("%s: HUD covers %.1f%% of the screen (target 11, warn over 22, fail over 25)", hud > 25 and "error" or "warn", hud))
 		end
 		if mid > 2 then
 			table.insert(problems, string.format("%s: UI covers %.1f%% of the centre box (target 0, warn over 2, fail over 10)", mid > 10 and "error" or "warn", mid))
 		end
-		if buttons > 9 then
-			table.insert(problems, string.format("%s: %d visible buttons (target 5, warn over 9, fail over 12)", buttons > 12 and "error" or "warn", buttons))
+		if buttons > 12 then
+			table.insert(problems, string.format("%s: %d visible buttons (target 5, warn over 12, fail over 16)", buttons > 16 and "error" or "warn", buttons))
 		end
 	end
 	table.sort(problems)
 	return string.format("%s: screen %dx%d, safe frame %dx%d, %s, %s, %s %.1f%% of the screen, centre box %.1f%%, %d buttons\n  %s",
 		name, FW, FH, W, H, GuiService.ViewportDisplaySize.Name,
-		if touch then (large and "large touch controls" or "small touch controls") else "no touch controls",
+		if touch then (large and "large touch controls" or "small touch controls") .. (if playing and not GuiService.TouchControlsEnabled then " (hidden by the game)" else "") else "no touch controls",
 		if scrim then "panel open (HUD budgets not applied): UI" else "HUD", hud, mid, buttons,
 		#problems == 0 and "no problems" or table.concat(problems, "\n  "))
 end

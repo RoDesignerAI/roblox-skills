@@ -111,7 +111,7 @@
         "phone": {"v": 110, "p": "opinion", "src": "above the thumbstick keep box"},
         "large_touch": {"v": 200, "p": "opinion", "src": "above the thumbstick keep box"}
       },
-      "action_button_size_of_jump": {"v": [0.8, 1.0], "p": "documented", "src": "docs sample places buttons relative to the jump button"},
+      "action_button_size_of_jump": {"v": [0.72, 0.87], "p": "opinion", "src": "our rule: main action button 0.14-0.17 of the screen height against the 70 px jump button on a 360 px phone (roblox-ui-layout section 4); the docs sample places buttons relative to the jump button", "date": "2026-12-22"},
       "top_centre_max_lines": {"v": 1, "p": "opinion"},
       "close_button_min_px": {"v": 44, "p": "documented"},
       "close_button_visible_height_share": {"v": 0.077, "p": "measured", "src": "median of 44 close boxes on phone panels from 17 games (29 px at 375); top-right corner, inside 20 or straddling 22", "date": "2026-11-12"},
@@ -121,7 +121,7 @@
       "centre_box_share": {"v": [0.5, 0.5], "p": "opinion", "src": "stays empty at idle"},
       "centre_box_idle_cover_rejected_share": {"v": 0.4, "p": "field", "date": "2026-11", "src": "owner rejected the HUD"},
       "bottom_centre_bar_x_share": {"v": [0.35, 0.7], "p": "measured", "src": "median of 13 phone HUD frames from top games", "date": "2026-11-09"},
-      "default_orientation": {"v": "LandscapeSensor", "p": "documented"}
+      "default_orientation": {"v": "LandscapeSensor", "p": "documented", "src": "the docs disagree: the StarterGui.ScreenOrientation reference says Sensor; read it in the place and set it", "date": "2026-12-22"}
     },
     "insets": {
       "interactive_screen_insets": {"v": "CoreUISafeInsets", "p": "documented"},
@@ -162,7 +162,7 @@
       "hit_area_min_px": {"v": 44, "p": "documented", "src": "Roblox top bar targets, WCAG 2.1 AAA; a transparent button around a smaller visible icon"},
       "hit_pitch_min_px": {"v": 40, "p": "opinion", "src": "packed columns; top games pack 33 px buttons with 8 px gaps", "date": "2026-11-09"},
       "touch_action_button_share": {"v": 0.17, "p": "measured", "src": "top-game median 0.168; Roblox jump button measured 0.172; the top of the main button's range (touch_action_button_main_range_share)", "date": "2026-11-09"},
-      "touch_action_button_main_range_share": {"v": [0.14, 0.17], "p": "opinion", "src": "the largest button of an action cluster; our blind picks of 2026-12-13: the HUD with the smaller action buttons won 3 of 3; KitLint PH-2 (0.1.105) warns when it is under 0.14", "date": "2026-12-13"},
+      "touch_action_button_main_range_share": {"v": [0.14, 0.17], "p": "opinion", "src": "the largest button of an action cluster; our blind picks of 2026-12-13: the HUD with the smaller action buttons won 3 of 3; KitLint PH-2 warns when it is under 0.135 (0.14 before 0.1.110)", "date": "2026-12-22"},
       "touch_action_button_range_share": {"v": [0.12, 0.17], "p": "opinion", "src": "every touch action button: the main one 0.14-0.17, the others smaller, down to 0.12; hit area never under 44 px (a smaller face sits in an invisible 44 px pad; a stroke is not hit area)", "date": "2026-12-13"},
       "hud_text_cap_share": {"v": 0.022, "p": "measured", "src": "median, p25-p75 0.017-0.028", "date": "2026-11-09"},
       "hud_text_min_px": {"v": 12, "p": "opinion", "src": "bold and stroked HUD labels and numbers; TextSize from cap height assumes cap = 0.7 x TextSize (not measured)", "date": "2026-11-09"},
@@ -203,8 +203,8 @@
       "phone_hud_cover_fail_share": {"v": 0.25, "p": "opinion", "src": "KitLint PH-6 since 0.1.101; was 0.20 (top-game max 0.203)", "date": "2026-12-12"},
       "phone_centre_box_cover_max_share": {"v": 0.02, "p": "opinion", "src": "top-game median 0, p75 0.014", "date": "2026-11-09"},
       "phone_menu_buttons_target": {"v": 5, "p": "opinion", "src": "8 in simulators; top-game median 5, p75 8.5; counts every tappable HUD button, offer tiles and boost chips included, hotbar slots and touch action buttons excluded", "date": "2026-11-09"},
-      "phone_menu_buttons_max": {"v": 9, "p": "opinion", "src": "warn above this; the rest in one more drawer; top-game median 5, p75 8.5, simulators 8", "date": "2026-11-09"},
-      "phone_menu_buttons_fail": {"v": 12, "p": "opinion", "src": "fail above this", "date": "2026-11-09"},
+      "phone_menu_buttons_max": {"v": 12, "p": "opinion", "src": "warn above this; menu buttons beyond 8 go in one more drawer; KitLint PH-9 since 0.1.101, was 9; top-game median 5, p75 8.5, simulators 8", "date": "2026-12-12"},
+      "phone_menu_buttons_fail": {"v": 16, "p": "opinion", "src": "fail above this; KitLint PH-9 since 0.1.101, was 12", "date": "2026-12-12"},
       "visible_strokes_max": {"v": 300, "p": "documented", "src": "staff guidance, under about 300", "date": "2025-09-25"},
       "ui_shadows_max": {"v": 100, "p": "opinion", "src": "about"}
     }

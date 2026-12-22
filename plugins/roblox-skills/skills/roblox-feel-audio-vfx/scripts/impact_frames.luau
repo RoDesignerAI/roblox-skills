@@ -23,9 +23,9 @@
 -- stage dummies).
 --
 -- Safety (flash_safety.luau): every state change asks Safety.request with its screen value L; a refused state
--- keeps the previous one on screen (so the count of flashes never passes 3 in any second of clock time). With
--- reduced motion (Safety.reduced()) a block, a dark beat or a white-out is replaced by one soft dim: Brightness
--- -0.25 in 0.08 s, back over 0.3 s.
+-- keeps the previous one on screen (so the count of flashes never passes 3 in any second of clock time). A block, a
+-- dark beat or a white-out that does not fit at all is left out. With reduced motion (Safety.reduced()) every block,
+-- dark beat and white-out becomes one soft dim, counted like the rest: Brightness -0.25 in 0.08 s, back over 0.3 s.
 --
 -- Measured (Studio 0.747 Play, 2026-11-18): ColorCorrection under the Camera recolours every part, particle,
 -- Neon glow, beam and BillboardGui, but not ScreenGuis and not Highlight fills; Highlight with AlwaysOnTop draws
@@ -67,11 +67,21 @@ local function makeCC(c)
 	return cc
 end
 
-local function softDim(c, t0)
-	local cc = makeCC(c)
-	c:span(t0, t0 + 0.4, function(u)
-		local x = u * 0.4
-		cc.Brightness = if x < 0.08 then -0.25 * x / 0.08 else -0.25 * (1 - FxClock.smooth(0.08, 0.4, x))
+-- Reduced motion's stand-in. It darkens the whole screen too, so it asks like any other state.
+local function softDim(c, root)
+	c:at(0, function()
+		local t0 = root.t or 0
+		if not (Safety.fits(root, { { t = t0, L = 0.25 }, { t = t0 + 0.4, L = 0.5 } }) and Safety.request(root, t0, 0.25, "soft dim")) then
+			return
+		end
+		local cc = makeCC(c)
+		c:span(0, 0.4, function(u)
+			local x = u * 0.4
+			cc.Brightness = if x < 0.08 then -0.25 * x / 0.08 else -0.25 * (1 - FxClock.smooth(0.08, 0.4, x))
+		end)
+		c:at(0.4, function()
+			Safety.leave(root, root.t, 0.5, "soft dim end")
+		end)
 	end)
 end
 
@@ -159,7 +169,7 @@ function ImpactFrames.block(states, opts)
 	-- Everything is decided when the block starts (lazy), so the flash count sees what ran before it.
 	c:at(0, function()
 		if Safety.reduced() then
-			softDim(c, 0)
+			softDim(c, root)
 			return
 		end
 		-- fit: drop states from the end until the sequence (with the return to the scene) passes the flash cap;
@@ -179,8 +189,7 @@ function ImpactFrames.block(states, opts)
 			table.remove(fitted)
 		end
 		if #fitted == 0 then
-			print(string.format("FLASHFIT|%.3f|block replaced by a soft dim", t0))
-			softDim(c, 0)
+			print(string.format("FLASHFIT|%.3f|block left out", t0))
 			return
 		end
 		if #fitted < #states then
@@ -212,7 +221,7 @@ function ImpactFrames.block(states, opts)
 			tt += s.dur
 		end
 		c:at(total, function()
-			Safety.request(root, root.t, opts.endL or ImpactFrames.L.scene, "impact:end")
+			Safety.leave(root, root.t, opts.endL or ImpactFrames.L.scene, "impact:end")
 			clear()
 		end)
 		c:every(function(t)
@@ -233,7 +242,7 @@ function ImpactFrames.whiteout(opts)
 	local decay = opts.decay or 0.17
 	local c, root, own = FxClock.attach("WhiteOut", hold + decay + 0.42, opts)
 	if Safety.reduced() then
-		softDim(c, 0)
+		softDim(c, root)
 	else
 		local cc = makeCC(c)
 		local allowed = false
@@ -241,14 +250,6 @@ function ImpactFrames.whiteout(opts)
 			local t0 = root.t
 			allowed = Safety.fits(root, { { t = t0, L = 1 }, { t = t0 + hold + decay * 0.3, L = 0.5 } })
 				and Safety.request(root, t0, 1, "whiteout")
-			if not allowed then
-				-- refused: a soft bright pulse below the flash threshold instead
-				cc.Brightness = 0.15
-				c:span(0, 0.25, function(u)
-					cc.Brightness = 0.15 * (1 - u)
-				end)
-				return
-			end
 			if allowed then
 				cc.Brightness = 1
 			end
@@ -263,7 +264,7 @@ function ImpactFrames.whiteout(opts)
 			cc.Brightness = b
 			if not logged and b < 0.45 then
 				logged = true
-				Safety.request(root, root.t, 0.5, "whiteout:decay")
+				Safety.leave(root, root.t, 0.5, "whiteout:decay")
 			end
 		end)
 	end
@@ -273,12 +274,16 @@ function ImpactFrames.whiteout(opts)
 	return root
 end
 
+-- One dark beat at a time: a second one started during the first saved the dark Lighting as its own and left the
+-- world dark for good. It is left out, the screen is dark already.
+local darkOn = false
+
 function ImpactFrames.dark(opts)
 	opts = opts or {}
 	local dur = opts.dur or 0.5
 	local c, root, own = FxClock.attach("DarkBeat", dur + 0.45, opts)
 	if Safety.reduced() then
-		softDim(c, 0)
+		softDim(c, root)
 		if own then
 			root:play()
 		end
@@ -288,11 +293,17 @@ function ImpactFrames.dark(opts)
 	local keys = { "Brightness", "Ambient", "OutdoorAmbient", "FogColor", "ExposureCompensation" }
 	local hls = {}
 	local fadeIn = opts.fadeIn or 0.08
+	local refused = false
 	c:at(0, function()
+		local t0 = root.t
+		if darkOn or not (Safety.fits(root, { { t = t0, L = 0.08 }, { t = t0 + dur, L = opts.endL or 0.5 } }) and Safety.request(root, t0, 0.08, "dark")) then
+			refused = true -- nothing is drawn
+			return
+		end
+		darkOn = true
 		for _, k in keys do
 			saved[k] = Lighting[k]
 		end
-		Safety.request(root, root.t, 0.08, "dark")
 		for _, m in opts.silhouette or {} do
 			local h = Instance.new("Highlight")
 			h.Adornee = m
@@ -319,7 +330,7 @@ function ImpactFrames.dark(opts)
 	end
 	c:span(0, dur, function(u)
 		-- r3: the span also runs at u = 1 after the end event, which left the world dark until cleanup
-		if u >= 1 then
+		if u >= 1 or refused then
 			return
 		end
 		local x = u * dur
@@ -327,14 +338,19 @@ function ImpactFrames.dark(opts)
 	end)
 	local restored = false
 	c:at(dur, function()
+		if refused then
+			return
+		end
 		setDark(0)
 		restored = true
-		Safety.request(root, root.t, opts.endL or 0.5, "dark:end")
+		darkOn = false
+		Safety.leave(root, root.t, opts.endL or 0.5, "dark:end")
 	end)
 	c:onCleanup(function()
 		-- only when cut short: a later dark beat may own Lighting by now
 		if saved.Brightness and not restored then
 			setDark(0)
+			darkOn = false
 		end
 	end)
 	if own then

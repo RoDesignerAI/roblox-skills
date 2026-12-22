@@ -49,7 +49,8 @@
 --   judged blown out (face and outfit washed out); the values here are the second try, not captured in a cutscene.
 -- - Higher is not better: at 3,000 studs the deck is still overhead with empty haze below, and at 9,000 the deck is
 --   gone (a bare sun and thin wisps). The engine gives no cloud sea to look down on, so sky:sea() builds one from
---   particles (2026-11-21, after two judges asked for "a cloud sea below the character" in two sittings): one wide
+--   particles (2026-11-21, after two judges asked for "a cloud sea below the character" in two sittings). Its first
+--   form (since rebuilt: the comment over self:sea has the floor, the towers and the counts of today): one wide
 --   pale floor 140 studs under the stage and about 30 banks of smoke-texture puffs 38-85 studs under it, each
 --   with a brighter crown, about 660 particles of 36-150 studs that last 20 s and are refilled. Read on captures
 --   from behind, above and beside the character under `sunset`. One dark even layer alone read as coloured smoke;
@@ -402,7 +403,7 @@ function Sky.enter(preset: string, opts)
 	-- (the cloud deck is the far layer). Thin bright streaks, a few on screen at a time: soft cloud puffs here
 	-- read as blobs on a capture, and many of them as fog.
 	-- opts: dir (unit vector the streaks move along: against the flight), speed (studs/s, default 150), rate
-	-- (per second, default 14), color, reach (how far from the stage they pass, default 22 studs)
+	-- (per second, default 40), color, reach (how far from the stage they pass, default 22 studs)
 	local windParts = {}
 	function self:wind(o)
 		o = o or {}
@@ -916,7 +917,7 @@ function Sky.enter(preset: string, opts)
 		c:onCleanup(function()
 			tunnels[c] = nil
 			if burstAsked then
-				Safety.request(root, root.t or 0, Safety.SCENE_L, "tunnel end")
+				Safety.leave(root, root.t or 0, Safety.SCENE_L, "tunnel end")
 			end
 			restore()
 		end)

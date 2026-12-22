@@ -1,7 +1,7 @@
 ---
 name: roblox-data-saves
 description: "Use when planning, writing or reviewing Roblox player saves: what to store, DataStore layout, session locking, ProfileStore, retries, periodic and shutdown saves, schema versions, migrations, trading, leaderboards, badges, test cases, storage limits and deletion rules. Also when a design adds currency, inventory, progression, trading, a leaderboard, badges or settings; when data is lost, rolled back or duplicated; before a release that changes the save shape, reorders items, zones or tiers that saves refer to, or recomputes a stored value; when choosing between DataStore, MemoryStore and a module such as ProfileStore."
-last_reviewed: 2026-11-24
+last_reviewed: 2026-12-22
 sources:
   - https://create.roblox.com/docs/cloud-services/data-stores/best-practices
   - https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing (session locking)
@@ -71,7 +71,7 @@ Wally `lm-loleris/profilestore` 1.0.3 (no GitHub releases; last commit 2025-07-3
 - Inserting a step into a numbered sequence is a migration too. Example: a new tutorial step 5 means `if data.tutorialStep >= 5 then data.tutorialStep += 1 end` in the new version's step, so a player past the old step 5 keeps their place and a finished tutorial stays finished (field note, 2026-11-09). Better still, store a step id or a done flag, not a position.
 - Missing fields get defaults on load (`reconcile`), never on save. A purely additive field with a constant default needs no version bump and no step: add it to the template.
 - Table keys inside a saved record are stable ids, never array positions. A table key that is a list index or tier number breaks when entries are reordered or inserted: append only, or key by stable string id and migrate old records once. Content tables use the same ids (`roblox-engine-2026` section 1).
-- Test a migration against a saved sample of the old shape before release; keep the old data in versions (do not create a new key per revision; only the latest version counts toward storage).
+- Test a migration against a saved sample of the old shape before release; keep the old data in versions (do not create a new key per revision; only the latest version counts toward storage). Versions alone are not a full backup: only the first write to a key in each UTC hour keeps the previous value, and a backup expires 30 days after it is overwritten. So take a data store snapshot right before you publish a save change: `POST /cloud/v2/universes/{id}/data-stores:snapshot`, API key scope `universe-datastores.control:snapshot` (not grantable over MCP). It works once per UTC day; a second call that day does nothing and returns `newSnapshotTaken: false` (docs, read 2026-12-22; not tested by us).
 - Never rename a DataStore key pattern in the same release as a migration.
 
 ## 5. Purchases and saves
@@ -91,7 +91,7 @@ Wally `lm-loleris/profilestore` 1.0.3 (no GitHub releases; last commit 2025-07-3
 | Need | Use | Notes |
 |---|---|---|
 | In-server ranking | `leaderstats` Folder (exact lowercase name) with `IntValue`/`NumberValue` children under the Player | Session only; values come from the save |
-| Persistent ranking (Friends, Global tabs of the PlayerList) | `DataStoreService:GetOrderedDataStore(name)`, one numeric score per player keyed by user id, registered in Creator Hub | "Fully released" per a staff update of 2026-09-16 (DevForum t/4832224; open beta from 2026-08-26), while the docs page (read 2026-11-20) still says beta with one active persistent leaderboard per experience. Your server writes the scores; Roblox only reads them. Validate scores server-side |
+| Persistent ranking (Friends, Global tabs of the PlayerList) | `DataStoreService:GetOrderedDataStore(name)`, one numeric score per player keyed by user id, registered in Creator Hub | Fully released (staff update of 2026-09-16, DevForum t/4832224). You can configure several, but only one is active and displayed at a time (docs, read 2026-12-22). Your server writes the scores; Roblox only reads them. Validate scores server-side |
 | Custom top-N board | `OrderedDataStore:GetSortedAsync(false, pageSize)` | Cache the result and refresh every few minutes; never per player join |
 | Badges | `BadgeService:AwardBadgeAsync(userId, badgeId)` in `pcall`, server only; check `UserHasBadgeAsync` or `GetUserBadgesAsync` first (up to 100 badge ids per call, with the award time; it replaces `CheckUserBadgesAsync`, DevForum t/5026424) and `GetBadgeInfoAsync().IsEnabled` | Rate limit 50 + 35 x players per minute. 5 free badges per game per 24 h, then 100 Robux each. A badge is a progress funnel signal (`roblox-market-research` reads others' award counts) |
 

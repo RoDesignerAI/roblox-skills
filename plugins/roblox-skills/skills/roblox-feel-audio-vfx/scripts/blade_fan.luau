@@ -271,6 +271,9 @@ function BladeFan:_step(dt: number)
 	if not (guard:IsDescendantOf(workspace) and tip:IsDescendantOf(workspace)) then
 		table.clear(self.hist)
 		self:_hide()
+		if not guard.Parent then
+			self:destroy() -- the blade was destroyed (a respawn): its beams go with it
+		end
 		return
 	end
 	-- record the blade: guard, tip, direction, length, and the turn since the last frame (w radians about n)

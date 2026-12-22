@@ -313,8 +313,7 @@ function EnergySphere.play(anchor, opts)
 			FxTextures.apply(e, "smoke")
 			for _ = 1, 16 do
 				local d = Vector3.new(rng:NextNumber(-1, 1), rng:NextNumber(-0.9, 0.4), rng:NextNumber(-1, 1))
-				att.WorldPosition = p + d * R * 0.6
-				e:Emit(1)
+				c:emitAt(e, CFrame.new(p + d * R * 0.6), 1) -- moving one emitter put every puff at the last place
 			end
 		end)
 	end

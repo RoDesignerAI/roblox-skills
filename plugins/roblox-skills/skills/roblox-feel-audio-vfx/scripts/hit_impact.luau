@@ -174,7 +174,8 @@ function HitImpact.play(target, opts)
 	-- 5 shock ring: in a plane that faces between the attacker and the camera, so it never goes edge-on
 	local cam = workspace.CurrentCamera
 	local toCam = if cam then (cam.CFrame.Position - p).Unit else spray
-	local ringN = (spray + toCam).Unit
+	-- camera behind the target: flip the spray, or the two cancel out and the ring stands edge-on
+	local ringN = (toCam + (if spray:Dot(toCam) < 0 then -spray else spray)).Unit
 	local b1 = (math.abs(ringN.Y) < 0.9 and ringN:Cross(Vector3.yAxis) or ringN:Cross(Vector3.xAxis)).Unit
 	local b2 = ringN:Cross(b1).Unit
 	local segs = P.ringSegments
@@ -252,20 +253,35 @@ function HitImpact.play(target, opts)
 		light.Brightness = P.light.peak * (1 - u) ^ 2
 	end)
 
-	-- recoil lean (client-side, visual only)
+	-- recoil lean (client-side, visual only; Motor6D joints only: on an AnimationConstraint rig C0 is read only and
+	-- nothing leans). A second hit inside the first one's clock leans from the same rest C0, and the last clock to end
+	-- puts it back: with a C0 read at each hit a flurry left the target leaning. fx_recipe shares FxClock.leans.
 	if model and P.recoilDeg > 0 then
 		local lower = model:FindFirstChild("LowerTorso")
 		local joint = lower and lower:FindFirstChild("Root")
 		if joint and joint:IsA("Motor6D") then
-			local c0 = joint.C0
+			local rest
+			clock:at(0, function()
+				FxClock.leans = FxClock.leans or {}
+				rest = FxClock.leans[joint] or { c0 = joint.C0, count = 0 }
+				FxClock.leans[joint] = rest
+				rest.count += 1
+			end)
 			local rootCF = model.HumanoidRootPart.CFrame
 			local axis = rootCF:VectorToObjectSpace(d:Cross(Vector3.yAxis)).Unit
 			clock:span(0, 0.4, function(_, t)
 				local k = if t < 0.05 then math.sin(t / 0.05 * math.pi / 2) else 1 - smooth(0.05, 0.4, t)
-				joint.C0 = c0 * CFrame.fromAxisAngle(axis, -math.rad(P.recoilDeg) * k)
+				joint.C0 = rest.c0 * CFrame.fromAxisAngle(axis, -math.rad(P.recoilDeg) * k)
 			end)
 			clock:onCleanup(function()
-				joint.C0 = c0
+				if not rest then
+					return -- stopped before it started
+				end
+				rest.count -= 1
+				if rest.count == 0 then
+					joint.C0 = rest.c0
+					FxClock.leans[joint] = nil
+				end
 			end)
 		end
 	end

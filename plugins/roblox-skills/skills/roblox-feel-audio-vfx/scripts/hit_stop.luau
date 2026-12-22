@@ -88,7 +88,8 @@ local function airborne(victim)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { victim }
-	local reach = hrp.Size.Y / 2 + hum.HipHeight + 1
+	local leg = victim:FindFirstChild("Left Leg") -- R6 only: its HipHeight leaves the legs out (docs)
+	local reach = hrp.Size.Y / 2 + hum.HipHeight + (if leg then leg.Size.Y else 0) + 1
 	return workspace:Raycast(hrp.Position, Vector3.new(0, -reach, 0), params) == nil
 end
 
@@ -103,7 +104,9 @@ local function shake(victim, seconds)
 	if not joint then
 		return
 	end
-	local axis = if airborne(victim) then Vector3.yAxis else Vector3.xAxis
+	-- up in the joint's own space: an R6 RootJoint is turned, so its Y axis points along the body's front
+	local up = if joint:IsA("Motor6D") then joint.C0:VectorToObjectSpace(Vector3.yAxis) else Vector3.yAxis
+	local axis = if airborne(victim) then up else Vector3.xAxis
 	-- Base pose: with the tracks frozen the Animator keeps writing this same pose; with no track playing
 	-- nothing resets Transform, so every write is made from the base and the base goes back at the end.
 	s = { joint = joint, base = joint.Transform, untilT = untilT, frame = 0 }

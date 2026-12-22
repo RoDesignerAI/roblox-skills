@@ -513,7 +513,7 @@ function GroundSlam.play(cf: CFrame, opts)
 
 	------------------------------------------------------------------------------------------------------
 	-- Impact frame: two frames of hard black and white (a ColorCorrectionEffect), then back over 0.06 s. A
-	-- full-screen flash: at most two a second (section 3b), and off with reducedMotion.
+	-- full-screen flash: at most 3 in any second (section 3b), and off with reducedMotion.
 	if layers.frame then
 		local cc = Instance.new("ColorCorrectionEffect")
 		cc.Name = "SlamImpactFrame"

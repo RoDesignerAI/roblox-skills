@@ -56,7 +56,8 @@ local function resolve(target)
 	end
 	local root = target:FindFirstChild("HumanoidRootPart")
 	local hum = target:FindFirstChildOfClass("Humanoid")
-	local hip = if hum then hum.HipHeight else 2
+	local leg = target:FindFirstChild("Left Leg") -- R6 only: its HipHeight leaves the legs out (docs)
+	local hip = if hum then hum.HipHeight + (if leg then leg.Size.Y else 0) else 2
 	return function()
 		return root.Position - Vector3.new(0, root.Size.Y / 2 + hip, 0)
 	end, root.Size.Y / 2 + hip + 2.2

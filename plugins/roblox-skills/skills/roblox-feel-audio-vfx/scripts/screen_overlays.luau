@@ -17,7 +17,8 @@
 -- ScreenOverlays.title(text, opts) -> clock a name card that lands and holds; the fade keeps it on until the black is full
 -- ScreenOverlays.fade(opts) -> clock        the way out: cover the screen (0.5 s), restore under it, fade the game in
 -- ScreenOverlays.flash(opts) -> clock       the peak's flash: never a blank frame (an exposure jump under a thin cover), 2 frames up,
---                                           gone in 0.14 s, and refused by flash_safety when it would be the fourth in a second
+--                                           gone in 0.14 s, and refused by flash_safety when a second already holds its share: from the third flash in a row
+--                                           on one opts.clock (without a clock it is counted alone)
 -- All take opts.clock / opts.at. With reduced motion the speed lines are drawn once and not re-shaped.
 --
 -- Build of a speed line: a thin Frame rotated about its centre to point at the focus, laid from the clear radius
@@ -607,7 +608,8 @@ end
 -- another judge before). The same frame with the exposure read as a burst of light (Studio Play stills,
 -- 2026-11-22). Up in 2 frames, a 1 frame hold, gone in 0.14 s on an ease-out curve (under a third of the peak
 -- 0.05 s after the hold; a straight fade stayed over half of it for 0.07 s).
--- flash_safety counts it and refuses a fourth flash inside a second (then nothing is drawn).
+-- flash_safety counts it, the way up from the last flash included, so in a row two show in a second and the third is
+-- refused (then nothing is drawn): under the cap of three, because mixed with dark beats a looser count passed it.
 -- opts: color (default a warm white), peak (0..0.8, default 0.7), cover (share of the peak on the cover, 0..1,
 -- default 0.3), up (0.033), hold (0.017), down (0.14), clock / at
 function ScreenOverlays.flash(opts)
@@ -654,7 +656,7 @@ function ScreenOverlays.flash(opts)
 	end)
 	c:at(up + hold + down, function()
 		if cover then
-			Safety.request(root, root.t or 0, 0, "overlay flash end")
+			Safety.leave(root, root.t or 0, Safety.SCENE_L, "overlay flash end")
 		end
 	end)
 	if own then

@@ -52,7 +52,7 @@ Read it large. Draw single frames at 3 times the clip's size or more and zoom ag
 | A colour cast behind a pale body | the smoke sheet in the colour, behind (`ZOffset` -1), transparency 0.7 | 0.9-1.5 studs, 6 a second | a soft dot of any size from 0.13 to 0.5 studs: a ball or a balloon |
 | A coloured fringe round a white body | points in the colour in a wider box, `LightEmission` about 0.35 | 0.24 studs, 110 a second per box | fully additive: white-lilac on a pale backdrop |
 | Something that leaves the tip | the smoke sheet, a few a second, in the world, a longer life | life 0.5-0.8 s, speed 0.8-1.6 | |
-| Flames, flow lines, sparks that fall | the fire's pieces: "Pieces that worked" below | | |
+| Flames, flow lines, sparks that fall | the fire's pieces: "Pieces that worked" above | | |
 
 A cloud along an item is boxes of equal length, wider toward the tip and pushed to one side: an emitter's rate is per box, so an extra short box where the cloud should be widest made a ball there. On an item thinner than about a twelfth of its length, size the boxes from the cloud's width, not from the steel's.
 
@@ -79,4 +79,4 @@ Working in Studio: a script's `Source` cannot be fetched from a Play client, so 
 
 **Check it** against the target at the target's own scale first: rotate and scale a capture so the item has the same length and angle as in the target frame, crop both alike and set them side by side, with a copy of yours shrunk to the clip's pixel size and blown up again (what a compressed clip keeps). Close captures were 4-6 times larger than the target and hid a density of about a quarter of it. Then **check it** on the stage above: at rest, in a close view of the upper blade and one of the guard, against the daylight sky, and through the sway and the swings; read sheets of consecutive frames next to the target's, and then watch it at real speed. A still can look wrong where the motion looks right, and the other way round.
 
-**Cost** (one item, computed as rate x mean life, not profiled): the fire is 15 emitters and about 75 pieces alive; the glitter build 16 emitters and about 270; the vapor theme 27 emitters and about 264, of which about 170 are points. Other players' items run at a share of the rates (0.4 intended, not checked on a second client) and without the light.
+**Cost** (one item, computed as rate x mean life, not profiled): the fire is 15 emitters and about 75 pieces alive; the glitter build 16 emitters and about 270; the vapor theme 27 emitters and about 264, of which about 170 are points. Other players' items run at a share of the rates (0.4 intended, not checked on a second client) and without the light. That is still over the cap for auras other players see (2 emitters and a trail per player, `roblox-fun-effects` section 5): on other players' items keep only the layers that fit it.

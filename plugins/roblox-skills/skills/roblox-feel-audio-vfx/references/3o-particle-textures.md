@@ -10,8 +10,8 @@ Three beta property groups on `ParticleEmitter` draw what a plain particle canno
 
 **Limits, state them to the user first.**
 
-- Studio beta only: beta feature id `ParticleTextureEffects`, off by default; restart Studio after switching it on. With the beta off the properties can be set and nothing changes on screen.
-- Published games currently draw the particle without the effects (DevForum t/5016333); no client release date was known on 2026-12-09. So today this is for Studio previews, clips and getting a look ready, not for a live game. An effect that must ship now needs a fallback look that reads without the texture effects (from 3g, 3i or 3n).
+- Studio beta only: File > Beta Features > "ParticleEmitter Detail & Warp Effects" (DevForum t/5016333; feature id `ParticleTextureEffects`), off by default; restart Studio after switching it on. With the beta off the properties can be set and nothing changes on screen.
+- Published games currently draw the particle without the effects (DevForum t/5016333); no client release date was known on 2026-12-22 (the release note of version 749 lists the feature, and the docs' pending page still marks it Pending). So today this is for Studio previews, clips and getting a look ready, not for a live game. An effect that must ship now needs a fallback look that reads without the texture effects (from 3g, 3i or 3n).
 - Not measured or checked yet: what these looks show in a live client; their cost on a phone (one piece is about 25 stacked quads of 16-20 studs); whether uploaded image ids draw in a game owned by another account. Keep the PNG files and the upload step with the effect, not only the ids.
 - The engine API reference listed none of these properties on 2026-12-10: every name below is spelled as it ran in Studio 0.750.
 
@@ -195,7 +195,7 @@ Five looks of the second batch with their events (upper bounds read from the bui
 | Check | Capture | Wrong looks like |
 |---|---|---|
 | The beta is on | one look emitted in Edit mode | the properties are set and nothing changes: the beta is off, or Studio was not restarted |
-| Each stage of the sweep | Edit mode: the look on a row of 0.05-stud parts with its curve held at fixed values (each layer keeps its offset), `Lifetime` 30, emitted once | a soft smoky edge (counts too low), one potato (spectrum too steep), straight bars and mess (high bands, a full-range warp) |
+| Each stage of the sweep | Edit mode: the look on a row of 0.05-stud parts with its curve held at fixed values (each layer keeps its offset), `Lifetime` 20 (the most a particle gets), emitted once | a soft smoky edge (counts too low), one potato (spectrum too steep), straight bars and mess (high bands, a full-range warp) |
 | One shape per look | a frozen frame | the rim or the glow not following the body's outline |
 | The window | a real-speed recording | the inside rises with the piece, or overlapping pieces show different pictures |
 | The inside | a frozen frame | plain black |

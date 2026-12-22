@@ -122,7 +122,7 @@
       "fov_offset_clamp_deg": {"v": 10, "p": "opinion", "src": "test place tuned by eye in Studio, owner accepted the direction", "date": "2026-11-12"},
       "hit_stop_budget_s_per_s": {"v": 0.25, "p": "opinion", "src": "test place tuned by eye in Studio, owner accepted the direction", "date": "2026-11-12"},
       "flash": {
-        "starts_per_second_max": {"v": 2, "p": "opinion", "src": "kept under the WCAG 2.3.1 limit of three flashes in any one-second period", "date": "2026-11-12"},
+        "starts_per_second_max": {"v": 3, "p": "opinion", "src": "owner's decision: at most 3 in any second everywhere, the WCAG 2.3.1 limit; the test place runs 2", "date": "2026-12-18"},
         "wcag_flashes_per_second_max": {"v": 3, "p": "documented", "src": "WCAG 2.3.1 Three Flashes or Below Threshold", "date": "2026-11-12"},
         "alpha_max": {"v": 0.5, "p": "opinion", "src": "test place tuned by eye in Studio, owner accepted the direction", "date": "2026-11-12"}
       },

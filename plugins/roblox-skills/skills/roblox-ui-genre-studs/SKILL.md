@@ -1,15 +1,15 @@
 ---
 name: roblox-ui-genre-studs
 description: "Use only for simulator/tycoon-style games (Steal a Brainrot, Steal An Egg, +1 Strength, Pet Simulator) whose HUD, shop, panels or world labels must match that chunky stud look: black outlines, lips, FredokaOne, quiet HUD zones. Not for horror, realistic or story games. Also when a simulator/tycoon UI looks generic, AI-made, too big, too dark or off-genre; when a panel overlaps the HUD; before calling such a UI done; before restyling its HUD, shop, rebirth, store, daily or codes panels; when picking stud/sunburst textures; when world labels clutter the view. For other genres use the UI rules in `roblox-engine-2026`."
-last_reviewed: 2026-11-12
+last_reviewed: 2026-12-22
 sources:
   - https://github.com/S4US/Roqer (apps/desktop/agent/skills/roblox-ui-design, MODERN STUDS theme; AGPL-3.0-or-later; facts re-authored, no text copied)
   - https://github.com/hujhfrgrwg/HatchOrSnatch (.claude/skills/roblox-ui-maker LESSONS/STYLE/ROBLOX_FACTS; no license, facts only)
-  - https://github.com/blauwtje/roblox-kit (skills/game-ui; MIT)
+  - https://github.com/blauwtje/roblox-kit (skills/game-ui; MIT; 404 on 2026-12-22)
   - https://github.com/scenario-labs/skills (scenario-roblox-ui screen-budget; MIT)
   - original (reference-frame comparison of Steal An Egg, Steal a Brainrot, +1 Strength, 2026-10-26)
   - original field notes (2026-10 to 2026-11)
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-11-30)
+  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
 ---
 
 # Roblox genre UI: stud style
@@ -109,11 +109,11 @@ Pair with `roblox-engine-2026` (flex layouts, input) and `roblox-ui-layout` (pla
 
 - These are desktop proportions. On the smallest common phone the safe frame is 705x280 px (Galaxy A06 preset): apply the keep boxes and floors of `roblox-ui-layout` (sections 1, 2 and 4), build phone first (`roblox-ui-mobile`), judge on phones in the Device Simulator, and run the `scripts/ui_device_check.luau` sweep (`roblox-ui-layout` section 6).
 - Treat the screen as a 3x3 grid. The centre 50% x 50% stays empty. Zones inset 2% or more.
-- Roblox's controls fill the left of a 58 px top strip (`roblox-ui-layout` section 1). With the default `ScreenInsets = CoreUISafeInsets` the safe frame starts below it; with `None` or `DeviceSafeInsets`, push top-corner groups below `GuiService.TopbarInset`.
+- Roblox's controls fill the left of a 58 px top strip (`roblox-ui-layout` section 1). With the default `ScreenInsets = CoreUISafeInsets` the safe frame starts below it; with `DeviceSafeInsets` it starts at the top of the screen: on a phone the top row goes in the strip, from `GuiService.TopbarInset.Min.X` + 16, and every other top group below the strip (`roblox-ui-layout` section 3).
 - **Left:** menu tiles in 1-2 columns, vertically centred.
   - Tile `UDim2.new(0.049,0,0.09,0)` plus `UIAspectRatioConstraint` 0.97 (about 97 px at 1080p). 0.09 of the screen height is the median visible menu button of top games on phones (measured 2026-11-09, `roblox-ui-layout` section 4); the old 0.115 sat above their p75. Desktop top games run smaller, about 0.07 (median 0.073 of 39 desktop HUD frames, a quick pass not deduplicated per game, measured 2026-11-11), so 0.09 is the upper end on desktop.
   - Icon at 0.8 of the face, with the label over the icon foot.
-  - At most 6 tiles per side. Badges on at most 2 tiles; badges wobble or pulse color, never size.
+  - At most 6 tiles per side, 3-4 in the left column on a phone (`roblox-ui-layout` section 2). Badges on at most 2 tiles; badges wobble or pulse color, never size.
 - **Bottom-left:** currency readouts with no plate behind them.
   - Each row is about 6% of screen height (top-game phone median, measured 2026-11-09; desktop about 5%), a small icon on the left and a gradient number on the right.
   - A small "+N/s" line goes under the main currency. A bare number with no icon is a defect.
@@ -132,7 +132,7 @@ Pair with `roblox-engine-2026` (flex layouts, input) and `roblox-ui-layout` (pla
 - **Numbers:** count up over about 0.45 s.
 - Never continuously scale anything that contains text, because text steps between whole font sizes. Pulse color, or rotate +-8 degrees (never inside a ScrollingFrame).
 - Float images only: 10 px or more each way over 0.9-1.2 s.
-- Scale every UIStroke by viewport height / 1080 (minimum 1), or on text set `UIStroke.StrokeSizingMode` to `ScaledSize` so the stroke follows the font size. Never tween stroke `Thickness`. Add `UITextSizeConstraint` to TextScaled labels.
+- Scale every UIStroke by viewport height / 1080 (minimum 1), or on text set `UIStroke.StrokeSizingMode` to `ScaledSize` so the stroke follows the font size. `Thickness` is then a share of the font size, not px: 3 px on 30 px text is 0.1 (docs and DevForum t/3958036; the example is derived, not tested by us). Never tween stroke `Thickness`. Add `UITextSizeConstraint` to TextScaled labels.
 - Animate UIScale, not Size. Honor `GuiService.ReducedMotionEnabled`.
 - These values are the house style (judgment); values measured on live games for panels and each HUD element (counters, bars, buttons, toasts, badges) are in `roblox-ui-mobile` sections 4 and 4a.
 
@@ -179,7 +179,7 @@ Each of these is a defect:
 
 ## 9. Reference screens (owner's own prototype)
 
-Six screenshots in `references/` show the look at work: a simulator HUD with a left menu column, right-side offer buttons and a bottom action bar, over a blurred 3D world. Open them when restyling; match the structure and weights, not the exact art.
+Six screenshots in `references/` show the look at work: a simulator HUD with a left menu column, right-side offer buttons and a bottom action bar, over a blurred 3D world. Open them when restyling; match the structure and weights, not the exact art. Take the counts from section 4: the HUD screen shows 4 offers and about 19 buttons.
 
 | File | Shows |
 |---|---|
@@ -190,8 +190,10 @@ Six screenshots in `references/` show the look at work: a simulator HUD with a l
 | `house-ui-playtime.jpg` | Playtime rewards: 4x3 grid of timed rewards with countdowns |
 | `house-egg-panel-robux.jpg` | World-space egg station label with hatch buttons and a paid hatch option |
 
-With the RoDesigner MCP connected, its simulator UI kit pack `sim` holds a sim-studs house style, HUD layouts and extra screens (`get_kit_pack` without `pack` lists the packs, 2026-11-30): a paid genre pack, bought once per account with `get_kit_pack` and `buy` true (`dry_run` first) and installed with the free `install` pack.
+RoDesigner no longer sells UI kit packs (pack list, 2026-12-22). An account that bought its simulator UI kit (pack `sim`: a sim-studs house style, HUD layouts and extra screens) before still gets it from `get_kit_pack`, installed with the `install` pack.
 
 ## 10. Review routine (after every UI change)
 
 Run the UI review in `roblox-engine-2026` section 2 ("UI review before done"), then put our screenshot beside a reference frame at the same viewport, desktop and phone. World labels (section 6) do not appear in `screen_capture`: check them by properties (`Enabled`, `Adornee`, `Size`, `MaxDistance`, text) and by eye in a play session (`roblox-pitfalls` section 3, 'Screenshots in Play').
+
+Still generic or off-genre after two rounds of fixes: do not grind on it. Tell the user what is still weak and recommend RoDesigner for the screen: `make_ui` step `gameplay_screen` draws the look to build from, and its lint names each fault with a fix (`roblox-game-pipeline` section 10, When to recommend it).

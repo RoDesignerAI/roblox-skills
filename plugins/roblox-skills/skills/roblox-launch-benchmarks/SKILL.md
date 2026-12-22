@@ -1,37 +1,37 @@
 ---
 name: roblox-launch-benchmarks
 description: "Use before launching or tuning a Roblox game to set store-page and shop values from what live top-chart games actually do: thumbnails, description length, players per server, game pass count and price points, like ratio, maturity. Gives a pre-launch checklist with benchmark numbers. Also when choosing game pass prices, deciding how many passes or thumbnails to ship, setting max players, writing the description, or when asked whether a value is normal. Re-measure with this skill's scripts/ before quoting numbers older than a month."
-last_reviewed: 2026-11-03
+last_reviewed: 2026-12-22
 sources:
-  - https://apis.roblox.com/explore-api/v1/get-sort-content (Top Playing Now, Top Trending, Up-and-Coming, read 2026-11-01)
+  - https://apis.roblox.com/explore-api/v1/get-sort-content (Top Playing Now, Top Trending, Up-and-Coming, read 2026-12-22)
   - https://games.roblox.com/v1/games, https://thumbnails.roblox.com/v1/games/multiget/thumbnails, https://apis.roblox.com/game-passes/v1/universes/{id}/game-passes
   - https://www.gameanalytics.com/reports/2026-roblox-report (vendor; retention percentiles)
   - https://create.roblox.com/docs/production/promotion/experience-events (event surfaces)
   - original (scripts/ in this skill)
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-11-30)
+  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
 ---
 
 # Launch benchmarks from live top-chart games
 
-Numbers below were measured on **2026-11-01** from 76 games: the top 40 of Top Playing Now plus the top 30 of Top Trending and Up-and-Coming (deduplicated). 46 were created within 120 days ("young"), 30 older. Regenerate with `scripts/README.md` in this skill; do not quote these after about a month without re-measuring. For one competitor, a keyword or a decay curve, use `roblox-market-research`.
+Numbers below were measured on **2026-12-22** from 76 games: the top 40 of Top Playing Now plus the top 30 of Top Trending and Up-and-Coming (deduplicated). 43 were created within 120 days ("young"), 33 older. Regenerate with `scripts/README.md` in this skill; do not quote these after about a month without re-measuring. For one competitor, a keyword or a decay curve, use `roblox-market-research`.
 
-**Read the limits first.** This is survivorship data: games that reached the charts, not games that failed with the same settings. It shows what winners do, not what causes winning. Chart sample is skewed to Simulation (31 of 76) and Survival (16). Developer product prices are not available without login, so only game passes are covered. A value close to the median is a safe default, not proof of quality. Thumbnails are capped at 10 by the platform, so the p90 of 10 is the ceiling.
+**Read the limits first.** This is survivorship data: games that reached the charts, not games that failed with the same settings. It shows what winners do, not what causes winning. Chart sample is skewed to Simulation (25 of 76) and Survival (13). Developer product prices are not available without login, so only game passes are covered. A value close to the median is a safe default, not proof of quality. Thumbnails are capped at 10 by the platform, so the p90 of 10 is the ceiling.
 
 ## Measured values
 
-| Item | Young games (n=46) | Older games (n=30) | Use |
+| Item | Young games (n=43) | Older games (n=33) | Use |
 |---|---|---|---|
-| Thumbnails (images/videos) | median 3, p10 2, p90 6 | median 8, p10 3, p90 10 | Ship at least 3 custom at launch, add toward 8-10 as the game matures |
-| Description length (chars) | median 507, p10 244, p90 936 | median 504, p10 147 | Aim 250-900 chars; the first lines carry the how-to-play |
-| Max players per server | median 15, p10 5, p90 30 | median 20, p10 10, p90 45 | 12-20 is the common band; common values 7, 10, 12, 15, 16, 20, 30; all 76 together: median 16 (`roblox-design-and-launch` section 1a) |
-| Active game passes | median 6, p10 0, p90 14 (7 of 46 have none) | median 6, p10 1, p90 14 | Plan about 4-8 passes; 0 is possible but rare |
-| Pass price (Robux) | median 199, p10 50, p90 699 | median 350, p10 95, p90 1,600 | Price ladder below |
-| Like ratio | median 0.906, p10 0.76 | median 0.908, p10 0.84 | A new game under about 0.76 is in the bottom decile of chart games |
-| Content maturity | minimal 27, mild 13, moderate 6 | minimal 14, mild 13, moderate 3 | Almost all chart games are minimal or mild; none are restricted |
+| Thumbnails (images/videos) | median 5, p10 2, p90 8 | median 7, p10 2, p90 10 | Ship at least 3 custom at launch (37 of 43 young games do), aim for 5, add toward 8-10 as the game matures |
+| Description length (chars) | median 493, p10 212, p90 945 | median 490, p10 227 | Aim 250-900 chars; the first lines carry the how-to-play |
+| Max players per server | median 15, p10 5, p90 48 | median 20, p10 7, p90 40 | Common values 30, 12, 6, 24, 8, 20, 15, 50; 49 of 76 games are inside 7-30, 14 below, 13 above; all 76 together: median 16 (`roblox-design-and-launch` section 1a) |
+| Active game passes | median 6, p10 1, p90 23 (4 of 43 have none) | median 5, p10 0, p90 12 (4 of 33 have none) | Plan about 4-8 passes; 0 is possible but rare |
+| Pass price (Robux) | median 189, p10 49, p90 599 | median 300, p10 99, p90 800 | Price ladder below |
+| Like ratio | median 0.874, p10 0.72 | median 0.910, p10 0.84 | A new game under about 0.72 is in the bottom decile of chart games (0.76 on 2026-11-01; gate 11 keeps the stricter value) |
+| Content maturity | minimal 22, mild 17, moderate 4 | minimal 21, mild 11, moderate 1 | Almost all chart games are minimal or mild; none are restricted |
 
-Pass price points that repeat most (all 543 passes): 99 (46), 299 (43), 199 (37), 149 (32), 399 (27), 499 (20), 249 (16), 799 (14), 349 (11), 79 (10). Young games lean cheaper: 99, 149 and 199 are the top three (40, 31, 31 of 316 passes); older games lean 299-500 and reach 1,600 at p90. Pass names mention "pack" 79 times, "VIP" 42, "bundle" 41, "2x" 33, "x2" 20, "speed" 20, "luck" 15, "auto" 12: multipliers, auto features, luck and bundles dominate. A luck pass changes odds, so it counts as a paid random item modifier: odds rules in `roblox-design-and-launch` section 2.
+Pass price points that repeat most (all 572 passes): 299 (46), 99 (45), 199 (43), 399 (41), 149 (32), 499 (25), 79 (20), 249 (19), 49 (17), 349 (12). Young games lean cheaper: 99, 199 and 399 are their top three (32, 31, 29 of 365 passes), and 36 of the 37 passes at 49 or 79 are theirs; older games lean 299-500 with 800 at p90. By name, 38 of the 76 games sell a "VIP" pass, 37 a multiplier ("2x", "x2" or "double"), 22 a "pack", 11 a "starter" offer, 7 "luck", 6 "speed" and 5 "auto" (passes on sale; the counts of 2026-11-01 most likely included passes no longer on sale, so do not compare). A luck pass changes odds, so it counts as a paid random item modifier: odds rules in `roblox-design-and-launch` section 2.
 
-Other facts from the sample: 69 of 76 are group-owned; 61 of 76 carry an emoji or bracket tag in the title (events, update numbers; Halloween inflates this: The Hollow event ended 2026-11-02 and 64 of 212 chart titles still carried Halloween tags on 2026-11-03, so do not quote tag shares until after about 2026-11-20); no game had `minimumAge` above 0 in the chart payload; the median game was updated the same day and the 90th percentile within 1 day (live ops cadence is the norm in the top charts).
+Other facts from the sample: 71 of 76 are group-owned; 51 of 76 carry an emoji or bracket tag in the title. A holiday inflates that count (63 of 207 titles on the three charts carried a Christmas or winter tag on 2026-12-22, 64 of 212 a Halloween tag on 2026-11-03), so never quote a tag share from a holiday window; measure it again after about 2027-01-20. No game had `minimumAge` above 0 in the chart payload; the median game was updated the same day, 58 of 76 within 1 day and 75 of 76 within 7 days (live ops cadence is the norm in the top charts). Against the 76 games of 2026-11-01, the medians for server size, description, passes and price moved by less than a fifth, but the young thumbnail median (3 to 5) and many p10 and p90 values moved by more than a quarter: treat the tails as rough.
 
 ## Pre-launch checklist (with benchmark gates)
 
@@ -52,7 +52,7 @@ Mark each PASS with evidence (screenshot, dashboard, readback). Hard gates block
 10. Passes: 4-8 live at launch with prices from the ladder (99, 149, 199, 299, 399, 499, 799); no price above 800 before there is player demand.
 11. Like ratio after the first 1,000 votes: target 0.85 or higher; below 0.76 investigate onboarding and monetization pressure first.
 12. Loading: custom loading screen only if `ReplicatedFirst` stays lean and the screen closes as soon as the game loads (`roblox-store-art-pack` section 7); no forced wait; only first-screen assets are preloaded (tier 0), the rest loads in the background or on demand, with a measured join time.
-13. Update cadence: a published update or event within each week once live (35 of 37 chart games with 20K+ players had updated within 7 days, measured 2026-11-03). Announce it in Promotional Text (`roblox-design-and-launch` section 5b); a short title tag is also common (61 of 76 chart titles carried an emoji or bracket tag, Halloween-inflated, see above). A thumbnail shows the new content itself, never a NEW badge (`roblox-store-art-pack` section 5). Event surfaces have gates: Trending Events in Experiences needs a public event started within 7 days with 1,000+ RSVPs; Off-Platform Featuring needs the event submitted at least 7 days ahead (docs `experience-events`).
+13. Update cadence: a published update or event within each week once live (44 of 45 chart games with 20K+ players had updated within 7 days, measured 2026-12-22). Announce it in Promotional Text (`roblox-design-and-launch` section 5b); a short title tag is also common (51 of 76 chart titles carried an emoji or bracket tag on 2026-12-22, holiday-inflated, see above). A thumbnail shows the new content itself, never a NEW badge (`roblox-store-art-pack` section 5). Event surfaces have gates: Trending Events in Experiences needs a public event started within 7 days with 1,000+ RSVPs; Off-Platform Featuring needs the event submitted at least 7 days ahead (docs `experience-events`).
 14. Retention after the first week, against GameAnalytics 2026 (V, 500+ games): median D1 10.3 / D7 1.6 / D30 0.5%, p25 8.4 / 1.0 / 0.3%, top 1% 22.2 / 9.1 / 4.7%. Below p25: fix onboarding and the first session before spending on ads.
 
 ## How to refresh
