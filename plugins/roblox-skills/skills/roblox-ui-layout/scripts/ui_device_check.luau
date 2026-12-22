@@ -453,8 +453,14 @@ local function check(name: string): string
 				end
 				if touch and not nested then
 					fxNote()
-					if math.min(size.X, size.Y) * full < MIN_TARGET - 0.01 then
-						table.insert(problems, string.format("warn: button %s is %dx%d px%s, under %d", path, size.X * full + 0.5, size.Y * full + 0.5,
+					local tap = size
+					for _, c in o:GetChildren() do -- the window kit lays an invisible pad over a small button ("Hit", marked KitHit): that is the tap area
+						if c:IsA("GuiButton") and c:GetAttribute("KitHit") then
+							tap = c.AbsoluteSize
+						end
+					end
+					if math.min(tap.X, tap.Y) * full < MIN_TARGET - 0.01 then
+						table.insert(problems, string.format("warn: button %s is %dx%d px%s, under %d", path, tap.X * full + 0.5, tap.Y * full + 0.5,
 							math.abs(full - 1) > 0.005 and " at the size the floors judge (KitTransient note)" or "", MIN_TARGET))
 					end
 				end

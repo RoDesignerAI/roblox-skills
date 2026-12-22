@@ -913,15 +913,15 @@ function Kit.recolor(card: Instance, fill: Color3, stroke: Color3?)
 	end)
 	local label = card:FindFirstChild("Label", true) :: TextLabel?
 	local labelStroke = label and label:FindFirstChildOfClass("UIStroke")
+	local color, outline = ink(fill)
 	if label and label:GetAttribute("KitInk") then
-		local color, outline = ink(fill)
 		label.TextColor3 = color
 		if labelStroke then
 			labelStroke.Enabled = outline ~= nil and Kit.LOOK.textOutline > 0
 			labelStroke.Color = outline or color
 		end
 	elseif labelStroke then
-		labelStroke.Color = shade(fill, -0.6)
+		labelStroke.Color = outline or color -- as Kit.button made it; a lighter one left white text on a green button at 4:1
 	end
 end
 
