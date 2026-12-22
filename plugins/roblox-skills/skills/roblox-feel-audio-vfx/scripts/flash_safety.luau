@@ -1,6 +1,6 @@
 --!nonstrict
 -- flash_safety: reduced motion and the screen-flash cap shared by every screen-wide layer of the cutscene
--- elements (roblox-feel-audio-vfx section 3e). Client only. Ran in Studio 0.747 and 0.748 Play, 2026-11-18.
+-- elements (roblox-feel-audio-vfx section 3e). Client only. Ran in Studio 0.751 Play, 2026-12-23.
 --
 -- Reduced motion: Safety.reduced() is GuiService.ReducedMotionEnabled (the player's Reduce Motion setting,
 -- read-only) unless Safety.override is set (true or false; a test switch). With it on: no camera shake, the
@@ -10,7 +10,7 @@
 -- Flash cap (WCAG 2.1 SC 2.3.1, "no more than three flashes in any one-second period"): every screen-wide state
 -- change goes through Safety.request(root, t, L, label) with the mean screen value it will show (L 0..1,
 -- estimated per state: white 1, black 0.03, the grey stage 0.5). A change of at least THRESH (0.2) from the last
--- accepted value counts as a transition; a flash is a pair of opposing transitions (up then down or down then
+-- high or low counts as a transition; a flash is a pair of opposing transitions (up then down or down then
 -- up), counted at the second one. The way up from one flash to the next counts too, so the count is stricter than
 -- WCAG's separate pairs: of a quick row of overlay flashes two show in a second. A state that would make a 4th
 -- flash inside any 1.0 s of clock time is refused:
@@ -22,7 +22,8 @@
 -- Local flashes (a glow on one part, lettering, ink shapes under about 35 % of the frame) are not counted. Hard
 -- cuts between a dark and a bright shot are not counted either: keep the shots of one stretch at one level.
 -- Limits: the L values are estimates per state, not measured screen luminance; the 0.2 step is coarser than the
--- WCAG 10 % change, so a dim pulse below it is not counted.
+-- WCAG 10 % change, so a dim pulse below it is not counted. Every end counts as a return to the scene (0.5), so
+-- effects that overlap (a block on top of a dark beat) can pass the cap: leave a gap between them.
 
 local GuiService = game:GetService("GuiService")
 
@@ -65,6 +66,11 @@ function Safety.request(root, t: number, L: number, label: string?, st0): boolea
 	local st = st0 or state(root)
 	local d = L - st.anchor
 	if math.abs(d) < Safety.THRESH - 1e-6 then -- 0.7 - 0.5 is a hair under 0.2 in floating point
+		-- A small step on in the same direction still moves the level. Without this the way back from a block's
+		-- field (0.6) to the scene (0.5) was lost, and every overlay flash after the block passed uncounted.
+		if d * st.dir > 0 then
+			st.anchor = L
+		end
 		return true
 	end
 	local dir = if d > 0 then 1 else -1
