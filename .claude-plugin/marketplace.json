@@ -12,7 +12,6 @@
       "name": "roblox-skills",
       "source": "./plugins/roblox-skills",
       "description": "Roblox game dev with an AI agent from idea to live ops: tool check and project intake, live market and keyword research, staged pipeline, engine rules, combat, rounds and teleports, saves, NPCs, feel, audio, fun effects and reveals, character motion, Studio MCP/Assistant, design and launch policy, release automation, Blender export, store art, typography, mobile-first UI, stud UI and field-tested pitfalls.",
-      "version": "1.11.0",
       "author": {
         "name": "RoDesigner"
       },
