@@ -1,6 +1,6 @@
 ---
 name: roblox-ui-typography
-description: "Use when choosing or fixing fonts and text style in any Roblox game: which fonts exist (built-in and Creator Store, no uploads), a display and body pair per genre, Font API, readability on phones, stroke and shadow, text performance, numbers and damage numbers, and fonts for Korean, Japanese, Chinese, Arabic and Thai. Also when UI text looks generic, blurry, jagged, too small or unreadable over the 3D world; when text flickers on phones; when numbers jitter while counting; when Korean or other non-Latin text renders broken or in the wrong font; when a font name from an old tutorial (Gotham, Arial) no longer works; in roblox-game-pipeline stage 3 (style board) to pick the font pair. Simulator/tycoon stud-style text specifics stay in roblox-ui-genre-studs section 3."
+description: "Use for fonts and text in a Roblox game: font pairs per genre, outlines, readability on phones, numbers, Korean, Japanese, Chinese, Arabic and Thai. Also when text looks blurry, too small, broken or in the wrong font, or numbers jitter."
 last_reviewed: 2026-12-22
 sources:
   - https://create.roblox.com/docs/en-us/reference/engine/datatypes/Font.md and enums/Font.md (families, removed fonts)

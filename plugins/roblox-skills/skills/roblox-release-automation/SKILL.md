@@ -1,6 +1,6 @@
 ---
 name: roblox-release-automation
-description: "Use when shipping a Roblox game or update: splits the release into what an agent can automate through Open Cloud (place publish, server restart, passes, products, place name and description, icon and thumbnails, platform toggles) and what the user must do by hand (create the game, maturity questionnaire, age check, public release), lists the API key scopes each step needs, and what to ask the user when a permission is missing. Also before writing a publish script or CI job, when a publish or API call returns 401/403/404/409/429, when asked to 'just release it', when setting up an API key or MCP Permissions, or when deciding what to hand back to the user. Pair with roblox-launch-benchmarks and roblox-pitfalls."
+description: "Use when releasing or updating a Roblox game: what an agent can publish through Open Cloud (place, passes, products, icon, thumbnails), what the user must do by hand, API key scopes. Also for 'just release it', CI publishing, or a 401, 403 or 429."
 last_reviewed: 2026-12-22
 sources:
   - https://create.roblox.com/docs/cloud/guides/experience-icons-and-thumbnails (creator-docs 2026-11-07, read 2026-11-11)

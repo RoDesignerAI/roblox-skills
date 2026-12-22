@@ -6,7 +6,7 @@ Agent skills for building Roblox games with an AI agent, from [RoDesigner](https
 
 ## Install
 
-Skills only load their full text when a task needs them, so keeping every skill installed costs little. Claude Code caps the list of skill descriptions at 1% of the context window and drops the descriptions of the least-used skills first. If a skill does not start on its own, call it by name (`/roblox-project-intake`) or raise `skillListingBudgetFraction` in your settings (for example `0.02`); `/doctor` shows what the list uses (Claude Code docs, read 2026-12-22).
+Skills only load their full text when a task needs them, so keeping every skill installed costs little. Claude Code caps the list of skill descriptions at 1% of the context window and drops the descriptions of the least-used skills first. The descriptions here stay under 8,000 characters together, which is about that cap at a 200K context window (our estimate). If a skill does not start on its own, call it by name (`/roblox-project-intake`) or raise `skillListingBudgetFraction` in your settings (for example `0.02`); `/doctor` shows what the list uses (Claude Code docs, read 2026-12-22).
 
 In Claude Code:
 

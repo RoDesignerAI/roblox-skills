@@ -1,6 +1,6 @@
 ---
 name: roblox-character-motion
-description: "Use when a Roblox character must perform a custom motion: exercise loops, sitting, climbing, carrying, using a machine or prop, emotes, attack and skill motions, or any animation built by script. Covers the authoring path, the motion sheet (key poses plus a beat table), keeping hands and feet on contact points, baking, uploading for live servers, and verifying. Also when a motion looks wrong (body floats or sinks, hands miss the bar, arms flail, feet slide), when code uses KeyframeSequenceProvider or builds Keyframes and Poses by script, when an animation plays in Studio but not live, when choosing between Animation Editor, Blender, Animation Capture, IKControl and procedural joints, on 'Unable to assign property C0', when a display rig's limbs fall off an anchored root, when a carried item is held only sometimes, when an attack looks stiff, starts late or hits on the wrong frame, when a hit reaction does not read in hit stop, or before the character-motion feel checkpoint (roblox-game-pipeline 7a)."
+description: "Use when a Roblox character needs a custom animation: attacks, emotes, exercise, sitting, climbing, carrying, using a prop. Also when a motion looks stiff, floats, slides, misses its contact points or hits on the wrong frame, limbs fall off a rig, or an animation plays in Studio but not live."
 last_reviewed: 2026-12-22
 sources:
   - https://create.roblox.com/docs/reference/engine/classes/KeyframeSequenceProvider.md (temporary ids are Studio only)

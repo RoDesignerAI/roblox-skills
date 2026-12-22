@@ -5,7 +5,7 @@ Goal: keep `plugins/roblox-skills/skills/` right about what the live docs and St
 ## Weekly (about 30 minutes)
 
 1. Sync: `git checkout main && git pull`; branch `docs/weekly-YYYY-MM-DD`.
-2. Drift check: `python3 -I scripts/check_apis.py`. Also run `uv run --no-project --with pyyaml python -I scripts/check_frontmatter.py`, which parses every SKILL.md front matter: a plain-scalar line with ": " in `sources` breaks the whole header and the skill loses its description and triggers. Fix names that vanished or were deprecated; add intentional mentions to `scripts/check_apis.ignore` with a reason.
+2. Drift check: `python3 -I scripts/check_apis.py`. Also run `uv run --no-project --with pyyaml python -I scripts/check_frontmatter.py`, which parses every SKILL.md front matter: a plain-scalar line with ": " in `sources` breaks the whole header and the skill loses its description and triggers. It also fails when all descriptions with their names pass 8,000 characters, because Claude Code then drops some from its skill list: to add a trigger, cut another. Fix names that vanished or were deprecated; add intentional mentions to `scripts/check_apis.ignore` with a reason.
 3. Research only what the reference lacks (primary sources first):
    - DevForum weekly recaps (search "Weekly Recap", last 7 days) and Studio release notes (`devforum.roblox.com/c/updates/release-notes/62`): betas and their flags, rollout dates, deprecations, policy and discovery changes, known bugs.
    - Roblox policy, creator-program or payout changes (see `roblox-design-and-launch` section 8 pages).
