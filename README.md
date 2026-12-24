@@ -1,21 +1,44 @@
-# roblox-skills
+# Roblox skills for Claude Code, Codex and Cursor
+
+[![skills.sh](https://skills.sh/b/RoDesignerAI/roblox-skills)](https://skills.sh/RoDesignerAI/roblox-skills)
 
 ![roblox-skills: Roblox skills for AI agents, with effects, game UI and 3D models made with RoDesigner](docs/banner.png)
 
-Agent skills for building Roblox games with an AI agent, from [RoDesigner](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=readme&utm_campaign=github): made and tested in Claude Code, and loadable in Codex. They cover the whole path from planning interview to release, with what we learned shipping test games.
+Agent skills for building Roblox games with an AI agent, from [RoDesigner](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=readme&utm_campaign=github): made and tested in Claude Code, and loadable in Codex, Cursor and other agents that read `SKILL.md` files. They cover the whole path from planning interview to release, with what we learned shipping test games.
+
+```bash
+npx skills add RoDesignerAI/roblox-skills
+```
+
+27 skills, MIT licensed. The command asks which skills and which agents; the other ways to install are [below](#install).
+
+## What agents build with RoDesigner
+
+| Skill effects | Game UI | 3D models |
+|---|---|---|
+| [![A Roblox skill effect: a crimson awakening](https://rodesigner.com/rodesigner/mail/next-awakening.gif)](https://rodesigner.com/make/roblox-vfx?utm_source=roblox-skills&utm_medium=readme&utm_campaign=github&utm_content=clip_effect) | [![A Roblox shop screen in a winter look](https://rodesigner.com/rodesigner/mail/next-hud.gif)](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=readme&utm_campaign=github&utm_content=clip_ui) | [![A Roblox 3D model: a minotaur breaking through a wall](https://rodesigner.com/rodesigner/mail/next-model.gif)](https://rodesigner.com/models?utm_source=roblox-skills&utm_medium=readme&utm_campaign=github&utm_content=clip_model) |
+
+The skills work on their own. For looks like these, connect the [RoDesigner MCP](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=readme&utm_campaign=github&utm_content=clip_line) too: setup is under [Works best with](#works-best-with).
 
 ## Install
 
+For any agent (Claude Code, Codex, Cursor and others), with the [skills CLI](https://github.com/vercel-labs/skills):
+
+```bash
+npx skills add RoDesignerAI/roblox-skills      # asks which skills and which agents
+npx skills update                              # later, to get the newest version
+```
+
 Skills only load their full text when a task needs them, so keeping every skill installed costs little. Claude Code caps the list of skill descriptions at 1% of the context window and drops the descriptions of the least-used skills first. The descriptions here stay under 8,000 characters together, which is about that cap at a 200K context window (our estimate). If a skill does not start on its own, call it by name (`/roblox-project-intake`) or raise `skillListingBudgetFraction` in your settings (for example `0.02`); `/doctor` shows what the list uses (Claude Code docs, read 2026-12-22).
 
-In Claude Code:
+In Claude Code, as a plugin:
 
 ```
 /plugin marketplace add RoDesignerAI/roblox-skills
 /plugin install roblox-skills@roblox-skills
 ```
 
-Without the plugin system, copy `plugins/roblox-skills/skills/*` into `~/.claude/skills/`. Use one way, not both: a manual copy plus the plugin gives every skill twice (`roblox-pitfalls` and `roblox-skills:roblox-pitfalls`).
+Without either, copy `plugins/roblox-skills/skills/*` into `~/.claude/skills/`. Use one way only: a copy (by hand or by `npx skills`) plus the plugin gives every skill twice (`roblox-pitfalls` and `roblox-skills:roblox-pitfalls`).
 
 Check the install with files, then restart Claude Code so new skills show up:
 
