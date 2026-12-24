@@ -2,14 +2,14 @@
 """Grab UI frames from recent YouTube videos of named Roblox games and tile them into one sheet.
 
 The frames are other people's game art: look at them, show them to the user, never commit them.
-Needs uvx (runs the latest yt-dlp; older yt-dlp builds get HTTP 403) and ffmpeg.
+Needs yt-dlp (a recent one: older builds get HTTP 403) and ffmpeg, both installed by the user.
 
 usage: python3 -I ui_refs.py OUTDIR "Game A" "Game B" ... [--frames 8] [--days 90] [--query guide]
 """
 import argparse, datetime, pathlib, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont
 
-YT = ["uvx", "--from", "yt-dlp", "yt-dlp", "--no-warnings"]
+YT = ["yt-dlp", "--no-warnings"]
 
 ap = argparse.ArgumentParser()
 ap.add_argument("out")

@@ -184,13 +184,13 @@ Produce and export assets headless (subagents especially). Use the live window t
 
 Quality does not depend on the route: one bench brief built headless and through MCP came out near identical (3.8 min each, 9.4k and 10.0k tris), and `look` is a viewport capture, not a render (field note, 2026-11-09). Earlier props of the same game looked cheap because of the recipe: about 1.5k tris on a bench seen up close (the medium-prop band in section 1; budget props the player inspects like a landmark), primitives, no bevels and flat swatches (sections 1, 3 and 4). In the same test, free CC0 and CC-BY gym models were rare and crude, and Poly Haven had none.
 
-MCP for Blender (`uvx mcp-for-blender`, addon "MCP for Blender") drives the user's open Blender. Every Claude session with the server in its config talks to the same Blender on `localhost:9876`. The addon accepts several clients, but runs their commands one at a time in one shared scene.
+MCP for Blender (github.com/ahujasid/blender-mcp, addon "MCP for Blender") drives the user's open Blender. Every Claude session with the server in its config talks to the same Blender on `localhost:9876`. The addon accepts several clients, but runs their commands one at a time in one shared scene.
 
-Setup (the user does steps 2-3 in Blender; every MCP tool fails until the add-on is on and connected):
-1. `uvx mcp-for-blender install-addon` installs the add-on files.
+Setup (the user does step 1 from the page and steps 2-3 in Blender; every MCP tool fails until the add-on is on and connected):
+1. Install the add-on files as github.com/ahujasid/blender-mcp says.
 2. In Blender: **Edit > Preferences > Add-ons**, search "MCP for Blender", tick its checkbox to turn it on, then Save Preferences so it stays on after a restart.
 3. In the 3D viewport press `N`, open the **MCP for Blender** tab and look at the state. Current add-ons start the server when Blender opens (add-on 2.11, read 2026-12-22; not tested by us); if it says Not connected, press **Connect to MCP server**. Older add-ons need this press every time Blender starts.
-4. `claude mcp add blender uvx mcp-for-blender`, then restart Claude Code.
+4. Connect the server to the agent with the command on the same page, then restart the agent.
 
 - Start with `get_addon_status`. "Could not connect" means Blender is closed, the add-on is off, or Connect was not pressed: walk the user through setup steps 2-3 (name the exact menu path) and call again.
 - Library toggles (Poly Haven, Sketchfab, Poly Pizza) are scene properties: `bpy.context.scene.blendermcp_use_polyhaven = True`. Poly Haven needs no key. Sketchfab and Poly Pizza need a key that the user types into the addon preferences, never into chat.
@@ -198,11 +198,7 @@ Setup (the user does steps 2-3 in Blender; every MCP tool fails until the add-on
 - Before starting, list the scene's collections. If another project's collection is there and changing, another session is using this Blender: tell the user and ask before you go on.
 - For real parallel work, run one Blender per session:
   1. The user opens a second Blender (`open -n -a Blender` on macOS), sets the port in its MCP tab (for example 9877) and presses Connect.
-  2. Point that project's session at it with a project-scoped `.mcp.json`, which overrides the user-scoped server of the same name:
-
-     ```json
-     { "mcpServers": { "blender": { "command": "uvx", "args": ["mcp-for-blender"], "env": { "BLENDER_PORT": "9877" } } } }
-     ```
+  2. Point that project's session at it with a project-scoped `.mcp.json`, which overrides the user-scoped server of the same name: copy the server's own entry (command and args) and add `"env": { "BLENDER_PORT": "9877" }`.
 
   3. Restart that Claude session (MCP servers start with the session) and approve the project server once.
 

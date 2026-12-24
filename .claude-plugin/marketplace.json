@@ -4,8 +4,7 @@
     "name": "RoDesigner"
   },
   "metadata": {
-    "description": "Roblox game-dev skills for Claude Code from RoDesigner: idea to release, with live market research, Studio MCP workflow, engine and policy rules, and field-tested pitfalls.",
-    "version": "1.11.0"
+    "description": "Roblox game-dev skills for Claude Code from RoDesigner: idea to release, with live market research, Studio MCP workflow, engine and policy rules, and field-tested pitfalls."
   },
   "plugins": [
     {
