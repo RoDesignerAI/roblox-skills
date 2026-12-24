@@ -6,10 +6,16 @@ Needs yt-dlp (a recent one: older builds get HTTP 403) and ffmpeg, both installe
 
 usage: python3 -I ui_refs.py OUTDIR "Game A" "Game B" ... [--frames 8] [--days 90] [--query guide]
 """
-import argparse, datetime, pathlib, subprocess, tempfile
+import argparse, datetime, pathlib, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 YT = ["yt-dlp", "--no-warnings"]
+
+
+def why(r):
+    """The last line yt-dlp wrote about a failed call"""
+    return (r.stderr.strip().splitlines() or [f"exit code {r.returncode}"])[-1]
+
 
 ap = argparse.ArgumentParser()
 ap.add_argument("out")
@@ -18,6 +24,9 @@ ap.add_argument("--frames", type=int, default=8)
 ap.add_argument("--days", type=int, default=90, help="only videos uploaded in the last N days")
 ap.add_argument("--query", default="guide", help="words added to the search; 'shop inventory' finds more panels")
 a = ap.parse_args()
+missing = [t for t in ("yt-dlp", "ffmpeg") if not shutil.which(t)]
+if missing:
+    sys.exit(f"needs {' and '.join(missing)}: ask the user to install it")
 out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
 since = (datetime.date.today() - datetime.timedelta(days=a.days)).strftime("%Y%m%d")
 
@@ -29,7 +38,7 @@ for g in a.games:
                              f"ytsearch12:{g} roblox {a.query}"], capture_output=True, text=True, timeout=300)
     rows = [l.split("\t") for l in r.stdout.splitlines() if l.count("\t") == 3]
     if not rows:
-        print(f"{g}: no video since {since}", flush=True)
+        print(f"{g}: search failed: {why(r)}" if r.returncode else f"{g}: no video since {since}", flush=True)
         continue
     date, dur, url, title = rows[0]
     dur = int(float(dur))
@@ -39,9 +48,12 @@ for g in a.games:
     for i in range(a.frames):
         t = int(dur * (i + 1) / (a.frames + 1))
         secs += ["--download-sections", f"*{t}-{t + 1}"]
-    subprocess.run(YT + ["-q", "-f", "bv*[height<=720]/b", *secs, "-o", str(tmp / "c_%(section_start)s.%(ext)s"), url],
-                   capture_output=True, timeout=900)
+    r = subprocess.run(YT + ["-q", "-f", "bv*[height<=720]/b", *secs, "-o", str(tmp / "c_%(section_start)s.%(ext)s"), url],
+                       capture_output=True, text=True, timeout=900)
     clips = sorted(tmp.iterdir(), key=lambda p: float(p.stem.split("_")[1]))
+    if not clips:
+        print(f"{g}: no frames: {why(r)}", flush=True)
+        continue
     for i, c in enumerate(clips):
         subprocess.run(["ffmpeg", "-loglevel", "quiet", "-y", "-i", str(c), "-frames:v", "1",
                         str(out / f"{slug}_{i:02d}.jpg")], timeout=60)
@@ -64,3 +76,5 @@ if frames:
         d.text((x + 4, y + 1), p.stem, font=font, fill="yellow")
     sheet.save(out / "sheet.jpg", quality=82)
     print(f"{len(frames)} frames, sheet at {out / 'sheet.jpg'}")
+else:
+    sys.exit("no frames from any game")
