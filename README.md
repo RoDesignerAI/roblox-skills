@@ -4,7 +4,7 @@
 
 ![roblox-skills: Roblox skills for AI agents, with effects, game UI and 3D models made with RoDesigner](docs/banner.png)
 
-Agent skills for building Roblox games with an AI agent, from [RoDesigner](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=readme&utm_campaign=github): made and tested in Claude Code, and loadable in Codex. They cover the whole path from planning interview to release, with what we learned shipping test games.
+Agent skills for building Roblox games with an AI agent, from [RoDesigner](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=readme&utm_campaign=github): made and tested in Claude Code, and loadable in Codex, Cursor and other agents that read `SKILL.md` files. They cover the whole path from planning interview to release, with what we learned shipping test games.
 
 ```bash
 npx skills add RoDesignerAI/roblox-skills
