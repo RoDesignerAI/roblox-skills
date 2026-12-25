@@ -26,7 +26,7 @@ Roblox has no official cutscene guide in the creator docs we checked (2026-11-03
 | Style: letterbox bars + slow pans, handheld shake, or a fast-cut montage | Slow pan + bars |
 | Voice, music or text captions | Music + short text lines |
 
-If the developer cannot picture a style, show it: storyboard stills per style, or a 4-5 s clip per style when they want to see the motion (`roblox-game-pipeline` section 10a). With the RoDesigner MCP connected ([rodesigner.com](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=skill&utm_campaign=roblox-cinematics), the Roblox design MCP from the makers of these skills), `make_map` step `film_scene` draws one still per style from the shot, action, camera and lighting, and `character_image` keeps the boss or hero on model; `make_motion` step `find` (kind `cutscene` or `camera_move`) and step `get` on a clip give real clips' timing.
+If the developer cannot picture a style, show it: storyboard stills per style, or a 4-5 s clip per style when they want to see the motion (`roblox-game-pipeline` section 10a). With the RoDesigner MCP connected ([rodesigner.com](https://rodesigner.com), the Roblox design MCP from the makers of these skills), `make_map` step `film_scene` draws one still per style from the shot, action, camera and lighting, and `character_image` keeps the boss or hero on model; `make_motion` step `find` (kind `cutscene` or `camera_move`) and step `get` on a clip give real clips' timing.
 
 If the genre is a simulator or tycoon and the developer is unsure, recommend a 5-8 s "unlock moment" instead of an intro: players there come to play, not watch (see `roblox-design-and-launch` section 1a on short sessions).
 
