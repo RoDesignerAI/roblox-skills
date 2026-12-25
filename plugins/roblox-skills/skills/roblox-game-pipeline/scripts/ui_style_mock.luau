@@ -1,7 +1,7 @@
 --!nocheck
 -- UI style mockup built as a real ScreenGui in the game's own place, so fonts, strokes,
 -- corners, icons and the world behind it are what the game will show.
--- Use: start `python3 -I serve_icons.py <png dir>` (local icons, nothing is uploaded), edit CONFIG,
+-- Use: start `python3 -I serve_icons.py [<png dir>]` (local icons, nothing is uploaded), edit CONFIG,
 -- run in Edit mode (Studio MCP execute_luau), screen_capture, show the user.
 -- Local icons load over http://localhost into EditableImages (Studio refuses http://127.0.0.1);
 -- HttpService.HttpEnabled is switched on only while loading and restored. Remove after: StarterGui.UiStyleMock, Lighting.UiStyleMockBlur.

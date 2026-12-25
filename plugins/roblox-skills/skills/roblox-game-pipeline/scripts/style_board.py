@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build a labeled contact sheet of the style lane cards, or of any folder of option images.
 
-Usage: python3 -I <skill dir>/scripts/style_board.py OUT.png [--only name ...] [--dir DIR]
-Needs Pillow. Default dir: ../assets/lanes next to this script (the lane cards).
+Usage: python3 -I <skill dir>/scripts/style_board.py OUT.png [--ui | --dir DIR] [--only name ...]
+Needs Pillow. Shows the lane cards; --ui shows the UI style cards, --dir any other folder.
 """
 import sys, pathlib
 from PIL import Image, ImageDraw, ImageFont
@@ -11,12 +11,15 @@ args = sys.argv[1:]
 if not args:
     sys.exit(__doc__)
 out = args.pop(0)
-only, d = [], pathlib.Path(__file__).resolve().parent.parent / "assets" / "lanes"
+assets = pathlib.Path(__file__).resolve().parent.parent / "assets"
+only, d = [], assets / "lanes"
 while args:
     a = args.pop(0)
     if a == "--only":
         while args and not args[0].startswith("--"):
             only.append(args.pop(0))
+    elif a == "--ui":
+        d = assets / "ui-styles"
     elif a == "--dir":
         d = pathlib.Path(args.pop(0))
 files = sorted(f for f in d.iterdir() if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
