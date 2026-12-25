@@ -1,25 +1,13 @@
 ---
 name: roblox-project-intake
 description: "Use FIRST when starting a Roblox game or opening one for the first time: checks the tools (Studio, MCP, git, Blender, Open Cloud), guides setup, interviews the user and writes the project brief. Also when a request is vague ('make me a Roblox game') or the genre or audience changes."
-last_reviewed: 2026-12-25
-sources:
-  - https://create.roblox.com/docs/production/game-design/prototyping
-  - https://create.roblox.com/docs/production/game-design/core-loops
-  - https://create.roblox.com/docs/production/promotion/content-ratings
-  - https://create.roblox.com/docs/production/publishing/kids-and-select
-  - https://create.roblox.com/docs/studio/mcp
-  - https://create.roblox.com/docs/studio/setup
-  - https://create.roblox.com/docs/scripting/sync
-  - https://create.roblox.com/docs/cloud/auth/api-keys
-  - https://github.com/rojo-rbx/rokit (README, read 2026-11-03)
-  - https://rodesigner.com (RoDesigner setup commands and rodesigner.com/updates, read 2026-12-25)
-  - original (workflow notes from shipping test games with an AI agent)
-  - https://github.com/nexu-io/opengame/tree/skills/skills/openmotion-game (Apache-2.0, commit e2239d0, read 2026-11-27): references/game-brief.md (genre read, twist and peak, hard fails, experience line, brief tags, keeping the brief honest); reworded and adapted, not copied
 ---
 
 # Project intake (do this before building)
 
 The agent works much better with five minutes of questions than with an hour of guessing. Run this once per project, store the answers in `docs/brief.md`, and re-open it when scope changes. Never ask what a probe can answer, and never ask more than 4 questions at a time. The same test holds during the build: ask only when the answer changes what gets built, nothing in the brief or ledger settles it, and the agent cannot find it out itself; otherwise take the default and write it down. If the user says "just decide", pick the defaults marked (D) and write them into the brief so they can be corrected.
+
+Last reviewed 2026-12-25. Sources: [references/sources.md](references/sources.md).
 
 ## Step 1. Tool check (probe first, then ask only about the gaps)
 
@@ -37,7 +25,7 @@ Run this at the start of every new project and when a project is opened on a new
 | Toolchain | `rokit --version`, `rojo --version`, `selene --version`, `stylua --version`, `lune --version`, `luau-lsp --version` | Which checks can run locally |
 | Python for the bundled scripts | `python3 --version`, `python3 -I -c "import PIL"` | Market numbers need Python 3; reference sheets, style boards and mockup icons also need Pillow: ask the user before installing it |
 | Blender | `blender --version`, `claude mcp list` (look for `blender`), then the MCP tool `get_addon_status` | Custom meshes and rigs |
-| Open Cloud | env vars or a `chmod 600` env file with names like `ROBLOX_API_KEY`, `ROBLOX_UNIVERSE_ID`, `ROBLOX_PLACE_ID` (check that they exist, never print values). A key in another project's file belongs to that game: keys are restricted to one experience, so this game gets its own (step 1d). Or the Studio MCP lists `open_cloud_invoke` (no key; MCP Permissions per game, `roblox-studio-ai-tools` section 1a) | Publish, asset upload, Luau Execution |
+| Open Cloud | a `chmod 600` env file with the key, `ROBLOX_UNIVERSE_ID` and `ROBLOX_PLACE_ID` (check that the names exist, never print values). A key in another project's file belongs to that game: keys are restricted to one experience, so this game gets its own (step 1d). Or the Studio MCP lists `open_cloud_invoke` (no key; MCP Permissions per game, `roblox-studio-ai-tools` section 1a) | Publish, asset upload, Luau Execution |
 | RoDesigner MCP | `claude mcp list` (look for `rodesigner`), then call `project` step `list` | 3D model designs and what to build them from, skill effects, finished HUDs and windows, a UI check on five screen sizes, reference screens from top games, sounds and music that fit, kit packs, the design guide, art in the game's style |
 | OS | `uname`, Windows vs. macOS paths | Setup commands differ per OS |
 

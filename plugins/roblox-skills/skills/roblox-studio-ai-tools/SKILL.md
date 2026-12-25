@@ -1,34 +1,13 @@
 ---
 name: roblox-studio-ai-tools
 description: "Use when connecting Claude Code to Roblox Studio or choosing its tools: Studio MCP, plugin, Assistant, mesh and material generation, headless Luau through Open Cloud, CI. Also when MCP is not connected, a tool name is gone, input misses, or several Studio windows are open."
-last_reviewed: 2026-12-25
-sources:
-  - Studio MCP built-in skills rbx-permissions and rbx-open-cloud-usage, and the open_cloud_invoke tool description (Studio build of 2026-11-05)
-  - https://devforum.roblox.com/t/4975849 (Studio MCP Server Updates: Open Cloud access and asset import, posted 2026-11-04, read 2026-11-05)
-  - https://devforum.roblox.com/t/team-test-output-and-remote-logs/4989734 (staff post 2026-11-13, read 2026-11-15)
-  - https://github.com/Roblox/roblox-studio-agent-plugin (README, read 2026-11-03)
-  - Studio MCP list_roblox_skills and get_best_practices output, and the tool schemas of the plugin, place, video and subagent tools (read 2026-12-22)
-  - https://devforum.roblox.com/t/5038555 (headless Studio Early Access, staff post 2026-12-18) and https://devforum.roblox.com/t/5035671 (Studio updates and new MCP capabilities, 2026-12-16, edited 2026-12-17), read 2026-12-22
-  - Studio MCP tool list and tool schemas for list_roblox_skills, get_roblox_skill, video_capture, save_place, submit_feedback and generate_animation (read 2026-11-20)
-  - https://devforum.roblox.com/t/4977709 (Prompt to Animation beta, staff post 2026-11-05) and https://devforum.roblox.com/t/4960927 (plugin window screenshots, staff post 2026-10-27), read 2026-11-20
-  - https://create.roblox.com/docs/release-notes/release-notes-740 (Pending entry, read 2026-11-20); release-notes-746 and release-notes-748 (Pending entries, read 2026-11-20); engine reference LogService.GetLogHistoryAsync (read 2026-11-20)
-  - Studio MCP tool schemas for user_keyboard_input, user_mouse_input, screen_capture and start_stop_play (read 2026-11-03)
-  - https://create.roblox.com/docs/studio/mcp (page of 2026-12-18, read 2026-12-22)
-  - https://create.roblox.com/docs/scripting/sync
-  - https://create.roblox.com/docs/studio/device-simulator (read 2026-11-03)
-  - https://create.roblox.com/docs/assistant/guide
-  - https://create.roblox.com/docs/assistant/mcp
-  - https://create.roblox.com/docs/assistant/skills
-  - https://create.roblox.com/docs/studio/cli
-  - https://create.roblox.com/docs/generative-AI
-  - https://create.roblox.com/docs/cloud/reference/features/luau-execution
-  - https://github.com/Roblox/studio-rust-mcp-server (archived)
-  - original field notes (2026-10 to 2026-11; local place file and localhost tests on Studio 0.751, 2026-12-25)
 ---
 
 # Studio MCP, Assistant and AI generation
 
 Facts here come from the official creator-docs repository (re-read 2026-12-22). Tool names change; when a call fails with "unknown tool", list the tools the server actually exposes and trust that list over this file.
+
+Last reviewed 2026-12-25. Sources: [references/sources.md](references/sources.md).
 
 ## 1. Connect Claude Code to Studio
 
@@ -80,7 +59,7 @@ Announced on the DevForum on 2026-11-04. Details below come from Roblox's own bu
   | Result | Meaning | Do |
   |---|---|---|
   | "Scope '<scope>' has not been granted" | Toggle off or name misspelled | Ask for that toggle |
-  | 403 or 401 from the endpoint, probe passes | The endpoint does not accept the MCP token | Do not ask again; use a Studio tool or Creator Dashboard (or a script that reads the user's own API key from an environment variable, never from the chat). 401: retry once first, each call gets a fresh token |
+  | 403 or 401 from the endpoint, probe passes | The endpoint does not accept the MCP token | Do not ask again; use a Studio tool or Creator Dashboard (or a script that reads the user's own API key from a file the user names, never from the chat). 401: retry once first, each call gets a fresh token |
   | Business reason (for example no ad account) | The permission worked | Explain what is missing |
   | Data store `502 ... Access forbidden` | Save & load data scope off (reads `universe-datastores.objects:read`, writes `:update`) | Ask for it |
   | Data store 403 "API access is not enabled" | Game setting, not MCP | Game Settings > Security > Enable Studio Access to API Services |
@@ -187,7 +166,7 @@ Built into Studio, full release 2026-06-17 (docs: create.roblox.com/docs/scripti
 
 For CI and automated checks without Studio (stable API, official reference is the OpenAPI spec). Endpoints under `/cloud/v2/universes/{u}/`: `POST places/{p}/luau-execution-session-tasks` (latest version) or `.../versions/{v}/luau-execution-session-tasks` (pinned version); `GET` the task for `state` (QUEUED, PROCESSING, COMPLETE, FAILED, CANCELLED; create does not wait, so poll); `GET .../logs` (FLAT or STRUCTURED).
 
-- Auth: an API key, sent as `x-api-key` by a script that reads it from an environment variable such as `ROBLOX_API_KEY`; never write the key into a command, a file of the repo or the chat. Create needs `universe.place.luau-execution-session:write`; get task and logs accept `:read` or `:write`.
+- Auth: an API key, sent as `x-api-key` by a script that reads it from a file the user names; never write the key into a command, a file of the repo or the chat. Create needs `universe.place.luau-execution-session:write`; get task and logs accept `:read` or `:write`.
 - Body: `script` (up to 4 MB), `timeout` (default and max 5 minutes), optional binary input (presigned upload, up to 100 MiB) and binary output (up to 256 MiB, fetch within 15 minutes).
 - Limits: return value is JSON, up to 4 MB (Instances come back as null); only the last 450 KB of logs are kept; task info lives 24 h; at most 10 unfinished tasks per place (429 after that). Error codes: SCRIPT_ERROR, DEADLINE_EXCEEDED, OUTPUT_SIZE_LIMIT_EXCEEDED.
 - Rate limits per key owner: create task **5 per minute**, binary input 5 per minute, get task 200 per minute, list logs 45 per minute. Batch work into few tasks.

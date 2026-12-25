@@ -1,22 +1,6 @@
 ---
 name: roblox-blender-export
 description: "Use when making Roblox meshes in Blender and getting them into Studio: scale, pivot, axis, FBX export, palette colors, triangle budgets, collision, baking, Blender MCP (also shared by sessions). Also when a mesh is the wrong size, rotated, white or inside out, or flickers where pieces touch."
-last_reviewed: 2026-12-25
-sources:
-  - https://github.com/brain-xiang/grok-studio (skills/blender-assets, reference/roblox_export.py; MIT)
-  - https://github.com/Crazyshermy/-Roblox (.claude/skills/roblox-blender-modelling; no license, facts re-authored)
-  - https://github.com/S4US/Roqer (references/blender.md, modeling.md; AGPL/MIT mix, facts only)
-  - https://github.com/scenario-labs/skills (scenario-roblox-assets gui-paths; MIT)
-  - https://create.roblox.com/docs/art/modeling/specifications
-  - https://create.roblox.com/docs/art/modeling/export-requirements
-  - https://create.roblox.com/docs/art/modeling/texture-specifications
-  - https://create.roblox.com/docs/avatar/character-bodies/specifications
-  - https://create.roblox.com/docs/marketplace/validation-system
-  - https://create.roblox.com/docs/art/modeling/roblox-blender-plugin
-  - https://create.roblox.com/docs/art/modeling/gltf-export
-  - https://create.roblox.com/docs/art/blender
-  - https://github.com/ahujasid/blender-mcp (renamed MCP for Blender)
-  - original field notes (2026-10 to 2026-12)
 ---
 
 # Blender to Roblox
@@ -26,6 +10,8 @@ Pair with `roblox-store-art-pack` (map composition) and `roblox-release-automati
 Blender or Roblox Cube? Static props, furniture, vehicles and simple weapons are often faster and better looking from Cube (Studio MCP `generate_mesh`, see `roblox-pitfalls` section 5). Anything that must animate (monsters, quadrupeds, spiders) still comes from Blender: Cube returns one static mesh with no rig. A stylized humanoid body can start in Cube and be cut into R15 parts (section 12). Go cheap first: Cube, then Blender edits, and a paid AI 3D service only after asking. Before building any pipeline, put the user's reference image next to your first result and judge silhouette and proportions before detail.
 
 One top-tier robot made both ways (field note, 2026-11-11; Blender judged on EEVEE renders, Cube in Studio): Cube was a lottery on concept and strong on finish (4 of 6 top-tier robots passed review, and 3 retries did not change a failed idea), while a scripted Blender build hit the concept, footprint, triangle budget and exact pivots in 3-7 runs and 6-14 minutes with no upload. Use Blender for hero or top-tier hard-surface pieces, anything that aims, and the redo of a failed Cube concept; use Cube to fill a roster and for rounded or organic shapes. Flat-shaded palette meshes look harder and cleaner than Cube's rounded painted ones, so mixing both in one set is a style decision for the user (for example Blender only for the top rarity, so the style step reads as a tier step).
+
+Last reviewed 2026-12-25. Sources: [references/sources.md](references/sources.md).
 
 ## Official rules at a glance (creator-docs, 2026-10-29)
 

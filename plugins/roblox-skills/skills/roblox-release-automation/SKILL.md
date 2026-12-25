@@ -1,20 +1,6 @@
 ---
 name: roblox-release-automation
 description: "Use when releasing or updating a Roblox game: what an agent can publish through Open Cloud (place, passes, products, icon, thumbnails), what the user must do by hand, API key scopes. Also for 'just release it', CI publishing, or a 401, 403 or 429."
-last_reviewed: 2026-12-25
-sources:
-  - https://create.roblox.com/docs/cloud/guides/experience-icons-and-thumbnails (creator-docs 2026-11-07, read 2026-11-11)
-  - https://github.com/Roblox/creator-docs (commit c8f5276, 2026-10-29): content/en-us/reference/cloud/openapi.json, universes-api/v1.json, game-passes-http-service/v1.json, developer-products-api/v1.json
-  - https://create.roblox.com/docs/cloud/guides/usage-place-publishing
-  - https://devforum.roblox.com/t/4975849 (Studio MCP Server Updates: Open Cloud access and asset import, posted 2026-11-04, read 2026-11-05)
-  - https://create.roblox.com/docs/production/publishing/publish-games-and-places (read 2026-11-02)
-  - https://create.roblox.com/docs/production/monetization/immersive-ads (questionnaire resubmission and ads eligibility)
-  - https://devforum.roblox.com/t/new-transaction-refunded-webhook-notifies-when-a-purchase-is-cancelled/4890339
-  - https://devforum.roblox.com/t/update-on-account-bans-alt-detection-and-appeals/4972565
-  - https://devforum.roblox.com/t/unifying-data-stores-open-cloud-and-game-apis-and-increasing-storage-limits/4739240
-  - https://devforum.roblox.com/t/4889837 (Luau Execution limits, community report)
-  - https://create.roblox.com/docs/cloud (legacy APIs are cookie-based)
-  - original (field notes in roblox-pitfalls)
 ---
 
 # Release automation: what the agent does, what the user does
@@ -22,6 +8,8 @@ sources:
 Facts come from the official OpenAPI specs and publishing docs, not memory. Scope names and limits change: if a call fails with an unknown scope, re-read `reference/cloud/openapi.json` in `Roblox/creator-docs`.
 
 **Two routes to the same APIs.** With Studio open and its MCP connected, the Studio MCP tool `open_cloud_invoke` calls Open Cloud with Studio's token and no API key, within the MCP Permissions the user turned on for this game (`roblox-studio-ai-tools` section 1a). Use it for store setup, settings, publish, restart and analytics in a session. Keep an API key (section 2) for CI with no Studio, for endpoints that refuse the Studio token, and for scopes MCP cannot grant (`roblox-studio-ai-tools` section 1a). Legacy scopes (localization, the legacy icon and thumbnail endpoints, activate, badges) were not grantable over MCP until the 2026-12-03 MCP update (DevForum t/5014640; not tested by us). Never switch to a key to get around a permission the user turned off: ask.
+
+Last reviewed 2026-12-25. Sources: [references/sources.md](references/sources.md).
 
 ## 1. The split
 

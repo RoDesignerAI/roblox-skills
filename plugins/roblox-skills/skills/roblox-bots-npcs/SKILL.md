@@ -1,16 +1,11 @@
 ---
 name: roblox-bots-npcs
 description: "Use when a Roblox game needs NPCs, enemies, allies or bots: pathfinding, state machines, spawns, talking NPCs, bot fill for empty servers, server cost. Also when NPCs get stuck, walk through walls, ignore MoveTo or lag the server."
-last_reviewed: 2026-12-22
-sources:
-  - https://create.roblox.com/docs/characters/pathfinding (navigation mesh, agent parameters, modifiers, visualization)
-  - https://create.roblox.com/docs/ui/proximity-prompts and /resources/npc-kit
-  - roblox-pitfalls (anchored NPC poses ignore MoveTo)
-  - roblox-design-and-launch section 1a (solo-viable checklist)
-  - original (design judgment; budgets not measured)
 ---
 
 # NPCs, enemies and bots
+
+Last reviewed 2026-12-22. Sources: [references/sources.md](references/sources.md).
 
 ## 1. Decide the role (planning)
 

@@ -1,18 +1,13 @@
 ---
 name: roblox-cinematics
 description: "Use for cutscenes in a Roblox game: intro, boss reveal, tutorial beat, unlock, ending, trailer-style camera shot. Covers shot lists, skip and safety rules. Also when a cutscene is too long, blocks play or breaks on phones."
-last_reviewed: 2026-12-22
-sources:
-  - roblox-pitfalls (execute_luau resets Scriptable camera; anchored NPC poses)
-  - RoDesigner, relayed 2026-12-03 (Studio 0.749, a Play client, its own film module): the camera type after an `execute_luau` call returns, and the game camera's angle after a film; not tested by us
-  - DevForum community threads on Scriptable camera cutscenes (opinion, not Roblox docs)
-  - original (planning notes; the budgets below are design judgment, not measured)
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
 ---
 
 # Cinematics for Roblox games
 
 Roblox has no official cutscene guide in the creator docs we checked (2026-11-03). Camera and Tween mechanics come from the engine API and community practice; the budgets here are judgment. Say so when advising.
+
+Last reviewed 2026-12-22. Sources: [references/sources.md](references/sources.md).
 
 ## 1. Decide first (ask the developer, one at a time)
 
