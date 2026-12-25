@@ -38,7 +38,7 @@ The plugin has no hooks, no MCP server and nothing that runs by itself. It colle
 
 All other scripts work on local files. The Luau scripts run in your own Roblox Studio. One of them, `ui_style_mock.luau`, turns on the open place's HTTP requests while it loads icons from your computer, then sets them back.
 
-**Actions on your Roblox account.** When you ask for a release or an update, Claude can publish your place, upload images, meshes and sounds, change the game's settings, passes and products, send messages to its live servers and restart them. It does this through Roblox Open Cloud with your API key, through Studio's own connection, or, for thumbnails, in the browser you are signed in to. The skills tell Claude to ask you before it uploads or makes a game public.
+**Actions on your Roblox account.** When you ask for a release or an update, Claude can publish your place, upload images, meshes and sounds, change the game's settings, passes and products, send messages to its live servers and restart them. It does this through Roblox Open Cloud with your API key or through Studio's own connection. The skills tell Claude to ask you before it uploads or makes a game public.
 
 **Pages Claude reads.** The skills point Claude to public pages such as the Roblox docs, the Developer Forum and GitHub. One optional source, RoTerminal, needs your own free account there and gets the game names and words you ask about.
 

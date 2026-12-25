@@ -1,7 +1,7 @@
 ---
 name: roblox-ui-layout
 description: "Use when placing or sizing any Roblox HUD, button, panel or menu for phone, tablet, desktop or console: reserved zones in pixels, safe insets, Scale vs Offset, touch and text floors, gamepad. Also when a button sits under the thumbstick or jump button, or a notch cuts a panel."
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-25
 sources:
   - Roblox client scripts, mirror MaximumADHD/Roblox-Client-Tracker branch roblox at b0b3ae8 (Studio 0.746, 2026-11-03): PlayerModule ControlModule TouchJump.lua, DynamicThumbstick.lua, ClassicThumbstick.lua; CoreScripts BackpackScript, PlayerList, EmotesMenu, TopBar Constants.lua (Studio 0.745 install)
   - https://create.roblox.com/docs (creator-docs main 76167c1, 2026-11-03): ScreenGui, ScreenInsets, SafeAreaCompatibility, GuiService (GetGuiInset, TopbarInset, GetInsetArea, ViewportDisplaySize), UIScale, UISizeConstraint, UITextSizeConstraint, TextLabel.TextScaled, input/mobile, production/publishing/cross-platform, console guidelines, ui/adaptive-design, studio/testing-modes (Device Emulator)
@@ -15,7 +15,7 @@ sources:
   - UIPadding and CanvasSize in a ScrollingFrame measured in Studio 0.747 (Edit), 2026-11-14; https://create.roblox.com/docs/reference/engine/classes/ScrollingFrame (AbsoluteWindowSize, read 2026-11-14); RoDesigner kit lint 0.1.28 rule texts and its comparison with the sweep (relayed by RoDesigner, 2026-11-14)
   - https://create.roblox.com/docs/release-notes/release-notes-742 and -748 (Pending entries, read 2026-11-20); Studio MCP tool list (get_roblox_skill, read 2026-11-20)
   - original (zone map, sizes marked judgment; ui_device_check.luau rewritten as a Device Simulator sweep and tested 2026-11-12 in Studio 0.747, Play and Edit)
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
+  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22; rodesigner.com/updates read 2026-12-25)
   - Roblox Studio Play, one player, 2026-12-15: the PlayerList frame's Children in CoreGui on a 1920x1080 device (viewport 1919x1079) and a custom desktop device of 1288x646 (viewport 1287x645)
 ---
 
@@ -225,7 +225,7 @@ Every change: Samsung Galaxy A06, iPhone 17 Pro and iPad 10th Generation. Before
    - In Edit it checks StarterGui only, with formula zones and a frame 58 px too tall (no top bar): a first pass, not the result.
    - The RoDesigner kit lint follows three of these rules from 0.1.17 (kit-v0.1.17-rc): it reads `SweepIgnore = true` as a skip of the whole subtree (counted in its ESCAPE_MARKS), it counts FredokaOne, LuckiestGuy and Bangers as bold from the same list as the sweep, and it treats an element wholly past the device safe-area cut as hidden while a control cut across that edge gets an OFFSCREEN warning. From 0.1.20 (kit-v0.1.20-rc) it applies the same 12 px rule with the same definitions of bold, stroke and plate: under 12 px stays an error, and 12-13 px text that is bold without a stroke or plate, or stroked without being bold, is a TEXT_SMALL warning. The two tools draw the safe frame differently: the sweep takes the `CoreUISafeInsets` frame below the top bar, the kit lint (0.1.28) the whole viewport and checks the top-bar row only against the strip of the Roblox controls. So game UI drawn in the top-bar row from a default ScreenGui gets a sweep warning (outside or across the safe frame) and no lint finding (seen in one game, relayed by RoDesigner, 2026-11-14). The sweep is the one that follows section 2: that row only in one of the two ways of section 3.
    - Kit lint 0.1.29 (relayed by RoDesigner, 2026-11-16): TAP_THROUGH warns when a tap on an empty part of a panel reaches a button behind it (`roblox-ui-mobile` section 4); NOT_AT_REST says the lint sampled a panel in the middle of its motion, so lint after the open motion ends; SLICE_CRUSHED and the `KitImageSize` attribute: `roblox-store-art-pack` section 4.
-   - With the RoDesigner MCP connected, run KitLint (`get_kit_pack` pack `lint`) beside the sweep on each screen (HUD, each open panel) on its devices (800x360, 874x402, 1180x820, 1920x1080 and, from kit 0.1.115, the small desktop window 1288x646), send the runs with `make_ui` step `lint` and read step `lint_summary` for a missing device; on the top-bar row the sweep's rule stands (above).
+   - With the RoDesigner MCP connected, run KitLint's check of the whole UI (`roblox-ui-mobile` section 7) beside the sweep: the HUD and each window on 800x360, 874x402, 1180x820, 1920x1080 and the small desktop window 1288x646. On the top-bar row the sweep's rule stands (above).
    - Clicks: in the simulator `user_mouse_input` is emulated touch and misses by the left inset, and on a preset with a top inset by that too (20 px up on iPhone 17 Pro), when given an `instance_path` (`roblox-ui-mobile` section 7).
 3. Last, a real phone for thumb reach (`roblox-game-pipeline` verification).
 4. These steps check placement and size, not the look: also run the look check in `roblox-engine-2026` section 2 (UI review, step 4).

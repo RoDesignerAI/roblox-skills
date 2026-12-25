@@ -1,7 +1,7 @@
 ---
 name: roblox-character-motion
 description: "Use when a Roblox character needs a custom animation: attacks, emotes, exercise, sitting, climbing, carrying, using a prop. Also when a motion looks stiff, floats, slides, misses its contact points or hits on the wrong frame, limbs fall off a rig, or an animation plays in Studio but not live."
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-25
 sources:
   - https://create.roblox.com/docs/reference/engine/classes/KeyframeSequenceProvider.md (temporary ids are Studio only)
   - https://create.roblox.com/docs/reference/engine/classes/AnimationClipProvider.md
@@ -20,7 +20,7 @@ sources:
   - RoDesigner skill effect demo, 2026-11-15 (a sword flurry on a code-posed block dummy, judged by the owner on video; relayed by RoDesigner)
   - https://github.com/kociden/sakurai-skill (unofficial AI summary of the Japanese captions of Masahiro Sakurai's YouTube series Masahiro Sakurai on Creating Games, 2022-2025; no licence, rules re-authored, not checked against the videos; read 2026-11-25)
   - original Studio tests 2026-11-25 (AnimationTrack fades, a hit reaction under hit stop; R15 with AnimationConstraint joints)
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
+  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22; rodesigner.com/updates read 2026-12-25)
 ---
 
 # Character motion
@@ -108,7 +108,7 @@ Read it as:
 - **A blob moved by scale does not need the image.** Text alone scored highest and the owner saw no difference between the seven.
 - **Keep the strip plain.** Labels, a second view and arcs did not beat it. The 16-frame grid was worse on the sword combo: loose frame order, a wrong start pose, and every cell stands on its own ground line, so jump height is lost. In-between frames are the engine's job.
 
-**Make the strip.** Render the character itself in a neutral pose and give that render to the image tool as the reference, with the move's name and the key poses listed in order: "same character in every pose, one row, side view, plain background" (16:9 in the test; get the user's yes first). Without the character render the sheet drew a different character. Add time labels afterwards by compositing; the image model drew poses only. RoDesigner's `make_motion` step `clips` writes the clips of its own `make_3d_model` `build` models (`model_task_id`) and draws a pose sheet for a model rigged elsewhere; this strip is for a character with neither (2026-12-22). With the RoDesigner MCP connected, upload the render with `prepare_image_upload` and pass its `public_url` as `image_url` to `make_3d_model` step `image` (`aspect_ratio` 16:9) with the poses listed in order in the description; otherwise another image tool the user has connected, or stills of the user's own reference. A frame of another game or of someone's clip, the RoDesigner library included, never goes to a generator (owner's decision, 2026-12-22; `roblox-game-pipeline` section 3, step 6): write its key poses down in words. The result must not reproduce a reference's characters, names, logos or text.
+**Make the strip.** Render the character itself in a neutral pose and give that render to the image tool as the reference, with the move's name and the key poses listed in order: "same character in every pose, one row, side view, plain background" (16:9 in the test; get the user's yes first). Without the character render the sheet drew a different character. Add time labels afterwards by compositing; the image model drew poses only. RoDesigner's `make_motion` step `clips` plans the moves of a rigged model pose by pose; this strip is for a character without it (2026-12-25). With the RoDesigner MCP connected, upload the render with `prepare_image_upload` and pass its `public_url` as `image_url` to `make_3d_model` step `image` (`aspect_ratio` 16:9) with the poses listed in order in the description; otherwise another image tool the user has connected, or stills of the user's own reference. A frame of another game or of someone's clip, the RoDesigner library included, never goes to a generator (owner's decision, 2026-12-22; `roblox-game-pipeline` section 3, step 6): write its key poses down in words. The result must not reproduce a reference's characters, names, logos or text.
 
 **Check the strip before building from it.** Seen in the test: "side view" came back three-quarter, a "front row" was not a true front view, proportions drifted between poses. Check the pose count and order against the beat list, the same character and the same hand on the weapon in every pose, first and last pose equal for a loop, one ground line across the row when height matters. Tell the builder to match the poses, not the drawing's proportions or camera.
 

@@ -58,13 +58,13 @@ Keep UIShadow instances to about 100 on screen. Check every style on a phone-siz
 
 ### Studio mockup
 
-1. Start the icon server in the background: `python3 -I <skill dir>/scripts/serve_icons.py <skill dir>/assets/ui-styles/icons [<game icon dir>]` (later folders override by name). Icons stay local: Studio loads them over 127.0.0.1 into EditableImages, nothing is uploaded.
+1. Start the icon server in the background: `python3 -I <skill dir>/scripts/serve_icons.py <skill dir>/assets/ui-styles/icons [<game icon dir>]` (later folders override by name). Icons stay local: Studio loads them over `http://localhost` into EditableImages, nothing is uploaded.
 2. Read `scripts/ui_style_mock.luau` and edit only `CONFIG`: `preset` (closest basic style), `override` (palette, font, corners from the brief; keys are those of `PRESETS`, for example `{ font = Font.fromName("LuckiestGuy"), chip = Color3.fromRGB(150, 230, 40) }`), `title`, `currency`, `icons` (menu, settings, coin, title), and `items`, each with `icon = <served name or "rbxassetid://">` or `model = <a Model or Part in the game>`.
 3. Run it with Studio MCP `execute_luau` in Edit mode on the user's game place (never another project's window), then `screen_capture` with `camera_position` and `look_at_position` on a busy, typical spot of the world (trees or buildings on both sides of the panel).
 4. Send the image. For each variant change `override` and run again (it replaces the previous mock).
 5. Afterwards delete `StarterGui.UiStyleMock` and `Lighting.UiStyleMockBlur` and stop the server. The script turns `HttpService.HttpEnabled` on only while it loads icons and restores it.
 
-Tested 2026-11-03 in Studio at 1309x747: all four presets with the bundled icons, a 3D model in a card, `HttpEnabled` restored to off. The `sci-fi` preset was rendered on 2026-11-09 (Studio 0.746, 1309x707, 3D models in the cards): it built without errors and every label used Michroma; its price chips keep the mock's fixed 10 px corners. Since the 2026-11-04 Studio update the local icons need a place saved to Roblox with MCP Permissions > Connect to the internet and `127.0.0.1` allowed (not on a local `.rbxl`, tested 2026-11-05); otherwise pass `rbxassetid://` icons.
+Tested 2026-11-03 in Studio at 1309x747: all four presets with the bundled icons, a 3D model in a card, `HttpEnabled` restored to off. The `sci-fi` preset was rendered on 2026-11-09 (Studio 0.746, 1309x707, 3D models in the cards): it built without errors and every label used Michroma; its price chips keep the mock's fixed 10 px corners. Studio refuses `http://127.0.0.1`, so the script calls `http://localhost`: on a local `.rbxl` with no permission set all 14 icon slots loaded (Studio 0.751, 2026-12-25). A place saved to Roblox needs MCP Permissions > Connect to the internet with `localhost` allowed (docs; not tested with this script); otherwise pass `rbxassetid://` icons.
 
 ### Generated image (any image tool)
 

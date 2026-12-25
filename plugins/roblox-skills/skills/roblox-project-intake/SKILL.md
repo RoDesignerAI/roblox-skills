@@ -1,7 +1,7 @@
 ---
 name: roblox-project-intake
 description: "Use FIRST when starting a Roblox game or opening one for the first time: checks the tools (Studio, MCP, git, Blender, Open Cloud), guides setup, interviews the user and writes the project brief. Also when a request is vague ('make me a Roblox game') or the genre or audience changes."
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-25
 sources:
   - https://create.roblox.com/docs/production/game-design/prototyping
   - https://create.roblox.com/docs/production/game-design/core-loops
@@ -12,7 +12,7 @@ sources:
   - https://create.roblox.com/docs/scripting/sync
   - https://create.roblox.com/docs/cloud/auth/api-keys
   - https://github.com/rojo-rbx/rokit (README, read 2026-11-03)
-  - https://rodesigner.com (RoDesigner setup commands, read 2026-12-22)
+  - https://rodesigner.com (RoDesigner setup commands and rodesigner.com/updates, read 2026-12-25)
   - original (workflow notes from shipping test games with an AI agent)
   - https://github.com/nexu-io/opengame/tree/skills/skills/openmotion-game (Apache-2.0, commit e2239d0, read 2026-11-27): references/game-brief.md (genre read, twist and peak, hard fails, experience line, brief tags, keeping the brief honest); reworded and adapted, not copied
 ---
@@ -38,7 +38,7 @@ Run this at the start of every new project and when a project is opened on a new
 | Python for the bundled scripts | `python3 --version`, `python3 -I -c "import PIL"` | Market numbers need Python 3; reference sheets, style boards and mockup icons also need Pillow: ask the user before installing it |
 | Blender | `blender --version`, `claude mcp list` (look for `blender`), then the MCP tool `get_addon_status` | Custom meshes and rigs |
 | Open Cloud | env vars or a `chmod 600` env file with names like `ROBLOX_API_KEY`, `ROBLOX_UNIVERSE_ID`, `ROBLOX_PLACE_ID` (check that they exist, never print values). A key in another project's file belongs to that game: keys are restricted to one experience, so this game gets its own (step 1d). Or the Studio MCP lists `open_cloud_invoke` (no key; MCP Permissions per game, `roblox-studio-ai-tools` section 1a) | Publish, asset upload, Luau Execution |
-| RoDesigner MCP | `claude mcp list` (look for `rodesigner`), then call `project` step `list` | 3D models with rigs, skill effects, finished HUDs and windows, a UI linter on five screen sizes, reference screens from top games, sounds compared by their waveform, kit packs, the design guide, art in the game's style |
+| RoDesigner MCP | `claude mcp list` (look for `rodesigner`), then call `project` step `list` | 3D model designs and what to build them from, skill effects, finished HUDs and windows, a UI check on five screen sizes, reference screens from top games, sounds and music that fit, kit packs, the design guide, art in the game's style |
 | OS | `uname`, Windows vs. macOS paths | Setup commands differ per OS |
 
 Do not install anything global, and do not touch Studio windows of other projects (say which ones are open and leave them alone).
@@ -56,7 +56,7 @@ Show one table with a Status column (OK / missing / not checked), then ask only 
 | Lint and test tools (selene, StyLua, luau-lsp, Lune via rokit) | Optional | Local checks before Studio | Checks run only in Studio playtests |
 | Blender + MCP for Blender | Optional | Animated creatures and rigs, exact-shape kits, icon renders | Roblox Cube for static props, Creator Store, user files |
 | Open Cloud access: Studio MCP Permissions (no key), or an API key in an env file for CI | Optional until release | Automated publish, asset upload, passes and products, headless Luau tests | User publishes and uploads by hand in Studio and Creator Hub |
-| RoDesigner MCP (Roblox design, from the makers of these skills; [rodesigner.com](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=skill&utm_campaign=roblox-project-intake)) | Optional | One project per game with its brief and style, and eight features (pipeline section 10): 3D model (a creature, character, mount or prop as a finished GLB, with its rig and first clips when it moves), rigging (a model from elsewhere), motion (more moves; timing clips for UI and game animation), effects (a build request from the user's wish, ready skill effects, particle sheets), UI (screen previews before the build, `roblox-game-pipeline` 6b; KitLint on five screen sizes; HUD and item icons; reference screens from top games with measured layouts when the user wants one), store images (game icon, thumbnail, logo, loading art, update banner in that style), map (scene concept stills, a makeover of a built area, world references) and sound (Roblox audio compared by its waveform, a check of the game's own sounds); kit packs (finished HUDs and windows, lint, icons, characters, motion, effects) | The Device Simulator sweep, bundled style cards, written storyboard, Studio screenshots, Blender renders, Creator Store icons, user art, or another image tool the user has |
+| RoDesigner MCP (Roblox design, from the makers of these skills; [rodesigner.com](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=skill&utm_campaign=roblox-project-intake)) | Optional | One project per game with its brief and style, and eight features (pipeline section 10): 3D model (designs of a creature, character, mount or prop, then the drawings, tools and colours to build it from in Blender), rigging (a finished model that has to move), motion (its moves; timing clips for UI and game animation), effects (the skill's key moment drawn in the user's own game, ready skill effects, particle sheets), UI (screen previews before the build, `roblox-game-pipeline` 6b; KitLint on five screen sizes; HUD and item icons; reference screens from top games with measured layouts when the user wants one), store images (game icon, thumbnail, logo, loading art, update banner in that style), map (scene concept stills, a makeover of a built area, world references) and sound (the agent hears which sounds and music fit, and checks the finished game); kit packs (finished HUDs and windows, lint, icons, characters, motion, effects) | The Device Simulator sweep, bundled style cards, written storyboard, Studio screenshots, Blender renders, Creator Store icons, user art, or another image tool the user has |
 | Playtest Agent beta (Studio File > Beta Features) | Optional | Studio MCP `subagent` type `playtest` | The agent drives playtests with the input tools |
 
 How to ask:
@@ -77,7 +77,7 @@ Menus and commands change between Studio releases. Before guiding, fetch the liv
 | Script Sync | Explorer > right-click a service > Script Sync > Sync with Directory... (`roblox-studio-ai-tools` section 6) | create.roblox.com/docs/scripting/sync | `InstanceFileSyncService:GetStatus` returns SyncedAsRoot |
 | Rojo and tools | Rokit: the user installs it as its README says, then adds rojo-rbx/rojo with it (same for selene, StyLua, Lune); `rojo plugin install` adds the Studio plugin | github.com/rojo-rbx/rokit, rojo.space | `rojo --version`; the Rojo plugin in Studio shows Connected after `rojo serve` |
 | Blender MCP | The user installs the add-on and connects the server to the agent as the page in the next column says; in Blender turn the add-on on: **Edit > Preferences > Add-ons**, search "MCP for Blender", tick it, Save Preferences; then viewport `N` > MCP for Blender tab > **Connect to MCP server** if it says Not connected (current add-ons connect when Blender opens); restart the agent (`roblox-blender-export` sections 8-9) | github.com/ahujasid/blender-mcp | `get_addon_status` answers |
-| RoDesigner MCP | Account: rodesigner.com. Claude Code: `claude mcp add --transport http --scope user --callback-port 3118 rodesigner https://rodesigner.com/api/mcp`, restart Claude Code, sign in to RoDesigner on the browser page on first use (no password or key in chat; `/mcp` shows the state). Codex: `codex mcp add rodesigner --url https://rodesigner.com/api/mcp`. Cursor: the server URL `https://rodesigner.com/api/mcp` in `mcp.json` | rodesigner.com (setup) | `project` step `list` answers |
+| RoDesigner MCP | Account: rodesigner.com. Claude Code: `claude mcp add --transport http --scope user --callback-port 3118 rodesigner https://rodesigner.com/api/mcp`, then `claude mcp login rodesigner` (the sign-in opens in the browser; no password or key in chat), restart Claude Code (`/mcp` shows the state). Codex: `codex mcp add rodesigner --url https://rodesigner.com/api/mcp`. Cursor: the server URL `https://rodesigner.com/api/mcp` in `mcp.json` | rodesigner.com (setup) | `project` step `list` answers |
 | Open Cloud key | User creates it in Creator Hub > Credentials with the scopes in `roblox-release-automation` section 2 and saves it to a `chmod 600` env file | create.roblox.com/docs/cloud/auth/api-keys | Variable exists (never print it); one read-only call returns 200 |
 
 Record the final state (tool, version, OK or skipped) in the brief's Environment line.
@@ -109,12 +109,12 @@ MCP Permissions (`roblox-studio-ai-tools` section 1a) live on a game saved to Ro
    | Section | Ask when | Note |
    |---|---|---|
    | Save & load data | First save or load test | Plus Enable Studio Access to API Services; test games only |
-   | Connect to the internet | Local helpers that fetch from `127.0.0.1` (script loader, `ui_style_mock.luau` icons, Blender mesh export), or `execute_luau` that must parent scripts | Allow only the domains needed |
+   | Connect to the internet | Local helpers that fetch from `http://localhost` (script loader, `ui_style_mock.luau` icons, Blender mesh export), or `execute_luau` that must parent scripts | Allow only the domains needed |
    | Publish & manage assets | First upload | Uploads are permanent; approve one export folder |
    | Edit your game | Settings change, publish, server restart | Publishing is in this section: confirm each time |
    | Money, Players & social, Player consequences, Security | Only for that one task | A separate yes per call |
 
-4. Throwaway scratch places (UI checks, pack previews) may stay local `.rbxl`: parts, screenshots and `multi_edit` work there; scripts parented from `execute_luau`, `require`, HTTP and data stores do not.
+4. Throwaway scratch places (UI checks, pack previews) may stay local `.rbxl`: parts, scripts, `require`, HTTP and screenshots work there (Studio 0.751, 2026-12-25); data stores and Open Cloud do not.
 
 ## Step 2. Interview (ask in rounds)
 
