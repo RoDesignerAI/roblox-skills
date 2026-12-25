@@ -5,7 +5,7 @@ description: "Use for sci-fi, military, mech, space, tower defense and shooter U
 
 # Sci-fi and military UI without uploads
 
-`references/hud-shapes-demo.jpg` is our own Studio render of the recipes below (wave strip, build panel, boss banner, resource readout). Icon slots are left empty on purpose: icons come from a store pack.
+references/hud-shapes-demo.jpg is our own Studio render of the recipes below (wave strip, build panel, boss banner, resource readout). Icon slots are left empty on purpose: icons come from a store pack.
 
 Last reviewed 2026-12-22. Sources: [references/sources.md](references/sources.md).
 

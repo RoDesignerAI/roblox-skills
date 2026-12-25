@@ -1,5 +1,7 @@
 """Fail if a SKILL.md front matter holds more than name and description, is not valid YAML or breaks the Agent Skills
-limits, if a skill has no sources file, or if the descriptions together outgrow the skill list."""
+limits, if a skill has no sources file, if the descriptions together outgrow the skill list, or if a text puts the name
+of a bundled picture in backticks."""
+import fnmatch
 import glob
 import os
 import re
@@ -38,6 +40,16 @@ for p in sorted(glob.glob("plugins/roblox-skills/skills/*/SKILL.md")):
     if not 0 < len(desc) <= 1024:
         print(f"{p}: description is {len(desc)} chars (limit 1024)")
         bad += 1
+# The plugin directory reads code in backticks as a command and refuses one that names a picture, also through a wildcard
+# (`Fire*` matched fire_slash_strip.jpg): write the file name plain.
+files = glob.glob("plugins/roblox-skills/**/*", recursive=True)
+pictures = {os.path.basename(p).lower() for p in files if p.endswith((".jpg", ".png"))}
+for p in sorted(p for p in files if p.endswith(".md")):
+    for code in re.findall(r"`([^`\n]+)`", open(p, encoding="utf-8").read()):
+        last = code.split("/")[-1].lower()
+        if last.strip("*") and fnmatch.filter(pictures, last):
+            print(f"{p}: write `{code}` without backticks, it names a bundled picture")
+            bad += 1
 if listed > LIST_LIMIT:
     print(f"all descriptions with their names are {listed} chars (limit {LIST_LIMIT}): shorten some")
     bad += 1
