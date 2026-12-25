@@ -33,7 +33,7 @@ The plugin has no hooks, no MCP server and nothing that runs by itself. It colle
 | Market research, launch benchmarks, reference sheets | Roblox's public web APIs (charts, search, games, badges, passes, products, thumbnails and the images they link to) and rolimons.com | Search words, a random session id, and the ids of games: the ones you named and the ones on the charts |
 | Store icon search | Roblox's public Creator Store search and thumbnails | The search words |
 | UI reference frames | YouTube, through the yt-dlp you installed | The game names you asked about |
-| Translation sync (`l10n_sync.py`) | Roblox Open Cloud and gameinternationalization.roblox.com, for your own game only | Your game's id, and the texts it finds in your scripts with the file and line of each. It picks texts by a rule of thumb: run it with `--dry-run --list` first to read them, which uploads nothing. It takes the key from your `ROBLOX_API_KEY` variable and never prints it |
+| Translation sync (`l10n_sync.py`) | Roblox Open Cloud and gameinternationalization.roblox.com, for your own game only | Your game's id, and the texts it finds in your scripts with the file and line of each. It picks texts by a rule of thumb: run it with `--dry-run --list` first to read them, which uploads nothing. It reads the key from the file you name with `--key-file` and never prints it |
 | Icon preview server | Your own computer (127.0.0.1) | Nothing |
 
 All other scripts work on local files. The Luau scripts run in your own Roblox Studio. One of them, `ui_style_mock.luau`, turns on the open place's HTTP requests while it loads icons from your computer, then sets them back.

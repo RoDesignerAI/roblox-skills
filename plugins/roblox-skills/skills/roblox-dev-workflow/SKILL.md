@@ -1,28 +1,13 @@
 ---
 name: roblox-dev-workflow
 description: "Use to run a Roblox build with an AI agent from idea to live ops: which tool makes which asset (Studio MCP, Assistant, Cube, Blender, Creator Store, Rojo), project structure, testing, the step after a prototype, briefing parallel agents."
-last_reviewed: 2026-12-25
-sources:
-  - https://create.roblox.com/docs/studio/mcp
-  - https://create.roblox.com/docs/assistant/guide
-  - https://create.roblox.com/docs/production/game-design/prototyping
-  - https://create.roblox.com/docs/production/game-design/core-loops
-  - https://create.roblox.com/docs/art/modeling/specifications
-  - https://create.roblox.com/docs/cloud/guides/usage-place-publishing
-  - https://create.roblox.com/docs/llms.txt ("For Code Agents"), /docs/reference/engine/deprecated.md
-  - https://create.roblox.com/docs/projects/collaboration (age check for Team Create)
-  - https://create.roblox.com/docs/production/analytics/event-types (AnalyticsService limits)
-  - https://arxiv.org/abs/2610.02563 (OpenGameEval, Roblox, 2026-10-01)
-  - https://github.com/Roblox/jest-roblox (CHANGELOG 3.20.1), rojo-rbx/rojo and UpliftGames/wally releases (gh api, 2026-11-03)
-  - https://code.claude.com/docs/en/sub-agents and /docs/en/worktrees (the isolation worktree option, worktree.baseRef setting, background permission prompts; read via Context7, 2026-11-03)
-  - https://github.com/Roblox/roblox-api-lints and https://github.com/luau-lang/lute (README read and rules run on our scripts, 2026-12-25)
-  - original (field notes)
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
 ---
 
 # Roblox development workflow (idea to live ops)
 
 Run `roblox-game-pipeline` for the staged flow (questions, working mode, plan). Pair with `roblox-engine-2026` (current code, UI and performance rules), `roblox-project-intake` (start), `roblox-studio-ai-tools` (tool details), `roblox-design-and-launch` (planning and policy), `roblox-market-research` (trends, keywords, competitors), `roblox-data-saves`, `roblox-combat-tools`, `roblox-match-flow` (rounds, teams, teleports), `roblox-bots-npcs`, `roblox-feel-audio-vfx`, `roblox-cinematics`, `roblox-blender-export`, `roblox-store-art-pack`, `roblox-ui-genre-studs` and `roblox-pitfalls`.
+
+Last reviewed 2026-12-25. Sources: [references/sources.md](references/sources.md).
 
 ## 0. Look up before you use (every session)
 
@@ -147,7 +132,7 @@ Rules for all generated assets:
 Repeat per feature, small steps:
 
 1. Write the change (Rojo file, or `multi_edit` in Studio). Before any Studio edit, `inspect_instance` / `script_read` every object the change touches: in Roblox's OpenGameEval benchmark (V, 2026-10) runs that inspected every touched object first passed 13.4 points more often on scene tasks and 9.8 on script tasks, and the best model still solved only about 52% of tasks on one try, so one green run is not proof. After a scripted bulk edit (sed, a Python replace, a generator), check `git diff --stat`.
-2. Static checks: `selene`, `stylua --check`, `luau-lsp analyze`, Lune tests for pure logic. Read the whole output and the exit code; a pipe into `tail` returns tail's exit code, not the check's. For names an agent made up, add Roblox's own rules (github.com/Roblox/roblox-api-lints, MIT): classes, members and enum items that do not exist in the engine, deprecated calls, wrong arguments. Clone it and run `lute lint --no-default-lints -r <clone>/src/rules <paths>` with a lute nightly of 2026-08-20 or newer (github.com/luau-lang/lute). It found 4 of 6 planted mistakes and missed a method on an untyped parameter and a `.Connect` with a dot; `restricted_security` reports on Studio-only scripts are expected (field note, 2026-12-25).
+2. Static checks: `selene`, `stylua --check`, `luau-lsp analyze`, Lune tests for pure logic. Read the whole output and the exit code; a pipe into `tail` returns tail's exit code, not the check's. For names an agent made up, add Roblox's own rules (github.com/Roblox/roblox-api-lints, MIT): classes, members and enum items that do not exist in the engine, deprecated calls, wrong arguments. With the user's OK for a local copy of that repository and a lute nightly of 2026-08-20 or newer (github.com/luau-lang/lute): `lute lint --no-default-lints -r <copy>/src/rules <paths>`. It found 4 of 6 planted mistakes and missed a method on an untyped parameter and a `.Connect` with a dot; `restricted_security` reports on Studio-only scripts are expected (field note, 2026-12-25).
 3. In Studio through MCP: `get_studio_state`, then `execute_luau` probes in Edit mode; `start_stop_play`; read `get_console_output`. Lint does not catch runtime-only errors in UI code (for example a renamed theme key): Play after UI changes and read the console.
 4. Run a bot scenario for the behaviour (the `playtest` subagent, or your own scripted scenario returning PASS/FAIL lines). See `roblox-pitfalls` section 3. For a layout or loop task a passing scenario does not replace walking the player path with real input (`roblox-game-pipeline` section 7).
 4b. For every economy or save feature add a failure path, not only the happy path: try to buy without enough currency, then buy normally, then reset or rejoin, and check the balance, the granted upgrade and persistence against the intended rules. A clean console does not catch a wrong charge or a missing save.

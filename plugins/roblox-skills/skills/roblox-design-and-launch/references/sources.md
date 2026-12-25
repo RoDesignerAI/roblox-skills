@@ -1,0 +1,52 @@
+# Sources of roblox-design-and-launch
+
+- https://create.roblox.com/docs/production/roblox-user-base
+- https://www.gameanalytics.com/reports/2026-roblox-report (vendor report; primary page read 2026-11-03 and 2026-11-26)
+- https://create.roblox.com/docs/discovery-faq and https://create.roblox.com/docs/discovery (read 2026-11-26)
+- https://create.roblox.com/docs/production/analytics/acquisition (Exclude from Recommendations, read 2026-11-26)
+- https://devforum.roblox.com/t/4935276, https://devforum.roblox.com/t/4803386, https://devforum.roblox.com/t/4934938, https://devforum.roblox.com/t/4067565, https://devforum.roblox.com/t/3545483 and https://devforum.roblox.com/t/3587441 (Roblox Staff replies on Recommended For You, 2025-03-31 to 2026-11-04, read 2026-11-26)
+- https://devforum.roblox.com/t/4886771 (bounce benchmark band, staff reply 2026-09-22) and https://devforum.roblox.com/t/4930122 (discovery measurement change, staff post 2026-10-12, with developer replies)
+- https://devforum.roblox.com/t/4942423, https://devforum.roblox.com/t/4743249, https://devforum.roblox.com/t/4186434, https://devforum.roblox.com/t/4244172, https://devforum.roblox.com/t/4663763, https://devforum.roblox.com/t/5000460, https://devforum.roblox.com/t/2947546, https://devforum.roblox.com/t/3155388 and https://devforum.roblox.com/t/3544593 (developer posts with dashboard numbers or screenshots, 2024-04 to 2026-11, read 2026-11-26)
+- https://www.sec.gov/Archives/edgar/data/0001315098/000162828026051059/ex991-robloxq22026earnin.htm (Q2 2026 shareholder letter)
+- https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf
+- https://create.roblox.com/docs/production/monetization/paid-random-items
+- https://create.roblox.com/docs/production/monetization/managed-pricing
+- https://create.roblox.com/docs/production/monetization/tax-information
+- https://create.roblox.com/docs/production/experiments
+- https://create.roblox.com/docs/production/promotion/experience-events
+- https://create.roblox.com/docs/production/promotion/ads-manager
+- https://create.roblox.com/docs/production/publishing/kids-and-select (account tiers, read 2026-11-11)
+- https://devforum.roblox.com/t/4705340 and https://devforum.roblox.com/t/4685932 (games held at 16+ by mistake, CCU drops, self-reported, 2026-06)
+- https://devforum.roblox.com/t/introducing-roblox-wallet-and-card-get-paid-faster/4865505
+- https://devforum.roblox.com/t/new-transaction-refunded-webhook-notifies-when-a-purchase-is-cancelled/4890339
+- https://devforum.roblox.com/t/players-can-now-find-in-game-items-outside-your-game/4888425
+- https://devforum.roblox.com/t/upcoming-friends-list-api-access-changes-for-australian-users-under-16/4850358
+- https://devforum.roblox.com/t/experiments-catch-experiment-regressions-faster-with-early-harm-detection/4907734
+- https://devforum.roblox.com/t/experiments-measure-impact-with-custom-and-rewarded-ad-earning-metrics/4988305 (staff post 2026-11-12; docs page production/experiments read 2026-11-14)
+- https://create.roblox.com/docs/production/promotion/rewarded-video-ads (and rewarded-video-playbook, rewarded-video-optimization; engine reference AdService, ShowAdResult, AdAvailabilityResult, ProductPurchaseChannel; read 2026-11-20)
+- https://devforum.roblox.com/t/4700202 (rewarded video ads no longer auto close, staff reply 2026-09-24, read 2026-11-20)
+- https://devforum.roblox.com/t/4963395 (ads Questionnaire Review resetting from Pending, creator reports 2026-10-28 to 2026-11-17, read 2026-11-20)
+- https://devforum.roblox.com/t/beta-translate-text-in-your-in-game-images-automatically/4984692 (staff post 2026-11-09, read 2026-11-15)
+- https://devforum.roblox.com/t/making-publishing-easier-our-vision-and-whats-coming/4865780
+- https://devforum.roblox.com/t/rdc26-what-we-announced/4865880 (announced, not shipped)
+- https://about.roblox.com/newsroom/2026/07/moments-new-homepage-unlocks-gaming-for-all
+- https://devforum.roblox.com/t/ads-manager-rdc-recap-earnings-roas-reporting-incrementality/4909790 (staff post 2026-10-02, read 2026-11-20)
+- https://devforum.roblox.com/t/4995943 (Introducing Pass Free Trials, staff post 2026-11-18, read 2026-11-20)
+- https://devforum.roblox.com/t/4607091 (US 18+ DevEx rate, staff update 2026-10-12; engine reference Player.AgeChecked and Player:PromptAgeCheck read 2026-11-20)
+- https://devforum.roblox.com/t/4567894 (Introducing Roblox Plus, staff updates 2026-10-30 and 2026-11-12, read 2026-11-20)
+- https://devforum.roblox.com/t/4985897 (IARC age ratings in Australia, staff post 2026-11-10, read 2026-11-20)
+- https://create.roblox.com/docs/production/game-design (core-loops, prototyping, onboarding, onboarding-techniques, ui-ux-design, monetization-foundations, balance-virtual-economies; onboarding-techniques read 2026-11-26)
+- https://create.roblox.com/docs/production/monetization (developer-exchange, 18-plus-devex-rate, subscriptions, immersive-ads, roblox-plus)
+- https://create.roblox.com/docs/creator-rewards
+- https://create.roblox.com/docs/production/promotion/content-ratings
+- https://create.roblox.com/docs/production/publishing/kids-and-select
+- https://create.roblox.com/docs/production/publishing/experience-icons
+- https://create.roblox.com/docs/production/publishing/thumbnails
+- https://create.roblox.com/docs/generative-AI
+- https://create.roblox.com/docs/production/analytics (analytics-dashboard benchmarking section and engagement read 2026-11-26)
+- https://create.roblox.com/docs/production/analytics/event-types (and the economy, funnel, journey, custom-events, custom-fields pages; read 2026-11-06)
+- https://github.com/kociden/sakurai-skill (unofficial AI summary of the Japanese captions of Masahiro Sakurai's YouTube series Masahiro Sakurai on Creating Games, 2022-2025; no licence, rules re-authored, not checked against the videos; read 2026-11-25)
+- original field notes (2026-10 to 2026-11)
+- RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
+- Lazzaro, "Why We Play Games: Four Keys to More Emotion Without Story" (XEODesign, 2004), https://killscreen.com/content/files/xeodesign_whyweplaygames.pdf; Hunicke, LeBlanc and Zubek, "MDA: A Formal Approach to Game Design and Game Research" (2004), https://users.cs.northwestern.edu/~hunicke/MDA.pdf; PLEX playful experiences framework, 22 categories (Lucero et al. 2014), https://users.aalto.fi/~luceroa1/research/plex/ (feeling words in section 1c, read 2026-12-01)
+- https://arxiv.org/abs/2502.04379 ("Can Large Language Models Capture Video Game Engagement?", 2025) and https://arxiv.org/abs/2603.18480 ("Do Vision-Language Models Understand Human Engagement in Games?", 2026) (section 1c audit, read 2026-12-01)

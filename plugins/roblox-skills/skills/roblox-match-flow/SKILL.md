@@ -1,24 +1,13 @@
 ---
 name: roblox-match-flow
 description: "Use when a Roblox game has rounds, matches, lobbies, queues or teams: round state machine, spawns, matchmaking, parties, private matches, teleports, shutdown, results. Also when a round never ends, players wait in an empty lobby, or a teleport fails, loses data or can't be tested."
-last_reviewed: 2026-12-22
-sources:
-  - https://create.roblox.com/docs/projects/teleport (and teleport-private-servers)
-  - https://create.roblox.com/docs/reference/engine/classes/TeleportService (and TeleportOptions)
-  - https://devforum.roblox.com/t/teleports-to-private-vip-servers-are-now-allowed/4963250 (2026-10-28)
-  - https://create.roblox.com/docs/matchmaking (customize-matchmaking, attributes-and-signals)
-  - https://create.roblox.com/docs/production/experiments
-  - https://create.roblox.com/docs/cloud-services/memory-stores (and the MessagingService class page)
-  - https://create.roblox.com/docs/reference/engine/classes/DataModel (BindToClose, ServerRestartScheduled)
-  - https://create.roblox.com/docs/projects/update-games
-  - https://create.roblox.com/docs/players/leaderboards (devforum 4832224)
-  - https://create.roblox.com/docs/studio/testing-modes
-  - original (defaults, state machine and test cases are design judgment)
 ---
 
 # Match flow: rounds, lobbies, teams, teleports
 
 The docs cover the parts (teams, teleports, matchmaking, memory stores). The loop that joins them is our judgment; sections say which is which. Damage and weapon rules live in `roblox-combat-tools`.
+
+Last reviewed 2026-12-22. Sources: [references/sources.md](references/sources.md).
 
 ## 1. Decide first (ask the developer, one at a time)
 

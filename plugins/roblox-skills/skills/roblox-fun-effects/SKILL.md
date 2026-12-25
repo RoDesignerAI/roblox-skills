@@ -1,25 +1,13 @@
 ---
 name: roblox-fun-effects
 description: "Use when deciding what a Roblox effect should reward and how big it gets: rarity tiers, egg hatch and roll reveals, auras, titles, level-up, rebirth, emotes, rare-drop announcements. Also for 'more juice', or when a reveal works but feels like nothing or drags."
-last_reviewed: 2026-12-22
-sources:
-  - https://create.roblox.com/docs/en-us/production/game-design/design-for-roblox.md (fun first; players want their avatars seen)
-  - https://create.roblox.com/docs/en-us/production/game-design/ui-ux-design.md (feedback)
-  - https://create.roblox.com/docs/en-us/production/monetization/paid-random-items.md (updated 2026-11-02)
-  - https://create.roblox.com/docs/en-us/reference/engine/classes/CaptureService.md, SocialService.md, MessagingService.md, ParticleEmitter.md, enums/HapticEffectType.md
-  - https://create.roblox.com/docs/en-us/effects/particle-emitters.md (flipbooks switch off on low memory)
-  - https://create.roblox.com/docs/en-us/resources/modules/emote-bar.md (mega emotes)
-  - community patterns read 2026-11-03 (RNG aura games, mutation games, DevForum feedback threads t/2880624 and t/3424276)
-  - talks Juice it or lose it (Jonasson and Purho) and The art of screenshake (Nijman); Sakurai hitstop column (fan translation)
-  - https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
-  - original Studio test 2026-11-25 (a hit effect frozen, held, slowed or left playing through a 0.14 s hit stop, side by side)
-  - original (tiers, timings and budgets are judgment, not measured)
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
 ---
 
 # Fun effects: reasons, tiers, reveals, showing off
 
 An effect that only works is decoration. Spend effect budget where it rewards something, grows with rarity or effort, can be seen by other players and makes a short clip. Roblox's own design guide puts fun first and notes that players want their avatars to be seen. If the core loop is flat, effects will not save it: prove the loop first (`roblox-game-pipeline` section 6b A). All numbers below are judgment: tune them in a user playtest (`roblox-game-pipeline` section 7a).
+
+Last reviewed 2026-12-22. Sources: [references/sources.md](references/sources.md).
 
 ## 1. Fun card (before building any effect longer than a 0.3 s tick)
 

@@ -1,21 +1,13 @@
 ---
 name: roblox-data-saves
 description: "Use for Roblox player saves: DataStore, ProfileStore, session locking, schema versions, migrations, trading, leaderboards, badges. Also when data is lost, rolled back or duplicated, or an update changes the save shape."
-last_reviewed: 2026-12-22
-sources:
-  - https://create.roblox.com/docs/cloud-services/data-stores/best-practices
-  - https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing (session locking)
-  - https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits
-  - https://madstudioroblox.github.io/ProfileStore/api/ (and ProfileStore.luau source, read 2026-11-03)
-  - https://create.roblox.com/docs/players/leaderboards (read 2026-11-20) and https://devforum.roblox.com/t/4832224 (staff update 2026-09-16, read 2026-11-20)
-  - https://create.roblox.com/docs/production/publishing/badges
-  - https://devforum.roblox.com/t/4739240 (unified Data Stores budget and 500 MB storage, live 2026-07-29)
-  - original (checklists and test cases from our release gates)
 ---
 
 # Player saves
 
 Saves are the highest-consequence part of a release: a bug here loses real players' progress and purchases. A failed or unverified save gate means NOT READY (`roblox-release-automation` section 4a).
+
+Last reviewed 2026-12-22. Sources: [references/sources.md](references/sources.md).
 
 ## 1. Plan the data (planning stage)
 

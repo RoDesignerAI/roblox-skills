@@ -1,20 +1,13 @@
 ---
 name: roblox-combat-tools
 description: "Use for Roblox combat: melee, guns, projectiles, abilities, Tools, hit detection, damage, knockback, PvP and PvE. Also when hits lag or miss, or exploiters one-shot players or spam a fire remote."
-last_reviewed: 2026-12-22
-sources:
-  - https://create.roblox.com/docs/projects/server-authority
-  - https://devforum.roblox.com/t/4727993 (Server Authority full release, 2026-07-09, incl. known issues and FAQ)
-  - https://create.roblox.com/docs/players/tools and https://create.roblox.com/docs/workspace/raycasting
-  - https://create.roblox.com/docs/reference/engine/classes/WorldRoot, datatypes/RaycastParams, datatypes/OverlapParams
-  - https://create.roblox.com/docs/reference/engine/classes/Humanoid (TakeDamage, ForceField), Animator, AnimationTrack
-  - https://create.roblox.com/docs/resources/weapons-kit and https://create.roblox.com/docs/studio/network-simulator
-  - original (judgment: every number marked judgment, the flow, the checklists and tests)
 ---
 
 # Combat and weapons
 
 Combat is where lag and exploiters show up first. One rule: the client shows, the server decides. The docs we checked (2026-11-03) have no lag-compensation guide for classic (non Server Authority) combat, so the numbers in sections 4, 8 and 11 are judgment. Tune them with the tests in section 11.
+
+Last reviewed 2026-12-22. Sources: [references/sources.md](references/sources.md).
 
 ## 1. Decide first (ask the developer, one at a time)
 

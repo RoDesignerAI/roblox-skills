@@ -1,6 +1,6 @@
 # Sources and credits
 
-The skills here are written for this repository. Each `SKILL.md` lists its sources in the front matter. Where a source is a repository, facts and techniques were re-authored in our own words. No text was copied from AGPL or unlicensed sources; a 12-word overlap scan against every cited repository found only API calls and menu names in common.
+The skills here are written for this repository. Each skill lists its sources in its `references/sources.md`. Where a source is a repository, facts and techniques were re-authored in our own words. No text was copied from AGPL or unlicensed sources; a 12-word overlap scan against every cited repository found only API calls and menu names in common.
 
 | Source | License | Used for |
 |---|---|---|

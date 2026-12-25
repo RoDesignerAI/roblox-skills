@@ -46,7 +46,7 @@ Keep UIShadow instances to about 100 on screen. Check every style on a phone-siz
 
 ## How to use
 
-1. Pick the 2-4 styles whose "Fits" column matches the genre and the chosen lane, build a sheet of only those with `python3 -I <skill dir>/scripts/style_board.py ui.png --dir <skill dir>/assets/ui-styles --only soft-dark stud-chunky bright-cards`, and send it. Describe each in one line set in the user's game ("soft dark gym: slate panels, lime buy chips, dumbbell icons").
+1. Pick the 2-4 styles whose "Fits" column matches the genre and the chosen lane, build a sheet of only those with `python3 -I <skill dir>/scripts/style_board.py ui.png --ui --only soft-dark stud-chunky bright-cards`, and send it. Describe each in one line set in the user's game ("soft dark gym: slate panels, lime buy chips, dumbbell icons").
 2. After the pick, ask: "Shall I make a design that matches your game's tone and manner?" Offer the Studio mockup; add the RoDesigner row only when RoDesigner is connected or the user asks for a painted mood image:
 
    | Way | Gives | Best when |
@@ -58,7 +58,7 @@ Keep UIShadow instances to about 100 on screen. Check every style on a phone-siz
 
 ### Studio mockup
 
-1. Start the icon server in the background: `python3 -I <skill dir>/scripts/serve_icons.py <skill dir>/assets/ui-styles/icons [<game icon dir>]` (later folders override by name). Icons stay local: Studio loads them over `http://localhost` into EditableImages, nothing is uploaded.
+1. Start the icon server in the background: `python3 -I <skill dir>/scripts/serve_icons.py [<game icon dir>]` (the bundled icons, then the game's own, which override them by name). Icons stay local: Studio loads them over `http://localhost` into EditableImages, nothing is uploaded.
 2. Read `scripts/ui_style_mock.luau` and edit only `CONFIG`: `preset` (closest basic style), `override` (palette, font, corners from the brief; keys are those of `PRESETS`, for example `{ font = Font.fromName("LuckiestGuy"), chip = Color3.fromRGB(150, 230, 40) }`), `title`, `currency`, `icons` (menu, settings, coin, title), and `items`, each with `icon = <served name or "rbxassetid://">` or `model = <a Model or Part in the game>`.
 3. Run it with Studio MCP `execute_luau` in Edit mode on the user's game place (never another project's window), then `screen_capture` with `camera_position` and `look_at_position` on a busy, typical spot of the world (trees or buildings on both sides of the panel).
 4. Send the image. For each variant change `override` and run again (it replaces the previous mock).

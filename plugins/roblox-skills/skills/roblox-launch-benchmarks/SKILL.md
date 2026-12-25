@@ -1,14 +1,6 @@
 ---
 name: roblox-launch-benchmarks
 description: "Use when setting or checking a Roblox game's store and shop values against live top games: thumbnail count, description length, max players, number and price of passes, like ratio. Also when asked whether a value is normal."
-last_reviewed: 2026-12-22
-sources:
-  - https://apis.roblox.com/explore-api/v1/get-sort-content (Top Playing Now, Top Trending, Up-and-Coming, read 2026-12-22)
-  - https://games.roblox.com/v1/games, https://thumbnails.roblox.com/v1/games/multiget/thumbnails, https://apis.roblox.com/game-passes/v1/universes/{id}/game-passes
-  - https://www.gameanalytics.com/reports/2026-roblox-report (vendor; retention percentiles)
-  - https://create.roblox.com/docs/production/promotion/experience-events (event surfaces)
-  - original (scripts/ in this skill)
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
 ---
 
 # Launch benchmarks from live top-chart games
@@ -16,6 +8,8 @@ sources:
 Numbers below were measured on **2026-12-22** from 76 games: the top 40 of Top Playing Now plus the top 30 of Top Trending and Up-and-Coming (deduplicated). 43 were created within 120 days ("young"), 33 older. Regenerate with `scripts/README.md` in this skill; do not quote these after about a month without re-measuring. For one competitor, a keyword or a decay curve, use `roblox-market-research`.
 
 **Read the limits first.** This is survivorship data: games that reached the charts, not games that failed with the same settings. It shows what winners do, not what causes winning. Chart sample is skewed to Simulation (25 of 76) and Survival (13). Developer product prices are not available without login, so only game passes are covered. A value close to the median is a safe default, not proof of quality. Thumbnails are capped at 10 by the platform, so the p90 of 10 is the ceiling.
+
+Last reviewed 2026-12-22. Sources: [references/sources.md](references/sources.md).
 
 ## Measured values
 

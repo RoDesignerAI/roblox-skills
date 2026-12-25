@@ -1,22 +1,13 @@
 ---
 name: roblox-character-design
 description: "Use when designing how Roblox characters, enemies, bosses, towers, units, pets or mounts look: silhouette, size, role and tier by shape, one roster style, triangle budgets, Cube vs Blender vs image-to-3D. Also when a roster looks alike, small, toy-like, or cute instead of scary."
-last_reviewed: 2026-12-25
-sources:
-  - https://create.roblox.com/docs/studio/avatar-settings (avatar heights)
-  - https://create.roblox.com/docs/reference/engine/classes/Camera (FieldOfView is vertical, default 70)
-  - https://create.roblox.com/docs/reference/engine/classes/ViewportFrame (ImageColor3, Ambient, LightColor)
-  - Studio MCP tool schemas `generate_mesh` and `segment_mesh` (listed 2026-11-08)
-  - roblox-engine-2026 section 3 (triangle and draw-call target), roblox-blender-export sections 1 and 11 (mesh and avatar budgets)
-  - J. Mitchell, M. Francke, D. Eng, "Illustrative Rendering in Team Fortress 2", NPAR 2007 (classes told apart by silhouette)
-  - original field notes (a robot-turret tower defense game, 2026-11-08)
-  - 'https://github.com/nexu-io/opengame/tree/skills/skills/openmotion-game (Apache-2.0, commit e2239d0, read 2026-11-27): references/game-3d-animation.md, its port of the Higgsfield Websites handbook (MIT): image-to-3D input preflight; reworded, not tested by us'
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22; rodesigner.com/updates read 2026-12-25)
 ---
 
 # Character, creature and unit design
 
 How a character looks is decided before any tool runs. This skill covers the look; `roblox-character-motion` covers custom motions, `roblox-blender-export` meshes and rigs, `roblox-fun-effects` section 3 the tier ladder and its effects.
+
+Last reviewed 2026-12-25. Sources: [references/sources.md](references/sources.md).
 
 ## 0. Roster sheet first
 

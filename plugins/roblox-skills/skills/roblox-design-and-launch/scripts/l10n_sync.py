@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 """Push static UI text from a Rojo src tree into the experience's auto-localization table.
 
-  python3 -I l10n_sync.py SRC_DIR [UNIVERSE_ID] [--dry-run] [--list] [--skip GLOB ...]
+  python3 -I l10n_sync.py SRC_DIR UNIVERSE_ID (--key-file FILE | --dry-run) [--list] [--skip GLOB ...]
 
 Why: Creator Hub says Automatic Text Capture can take up to several days to fill the table.
 Strings you add yourself were machine-translated into every enabled language in about a
 minute (peer observation, 2026-11).
-Reads the key from env ROBLOX_API_KEY (scope legacy-universe:manage) and never prints it.
-UNIVERSE_ID (not the place id) defaults to env ROBLOX_UNIVERSE_ID. Only sources missing from
-the table are added, so it is safe to run after every publish and to re-run after a failure.
+--key-file: a file of the user's with an Open Cloud key (scope legacy-universe:manage), alone or as
+the API_KEY line of an env file. Ask the user for it; the script never prints the key.
+UNIVERSE_ID is not the place id. Only sources missing from the table are added, so it is safe to run
+after every publish and to re-run after a failure.
 --dry-run: extract and count only; no key, no writes. --list also prints each string and
 where it was found: read it once, the extractor is a heuristic. --skip GLOB: file names
 to ignore (art, audio and mesh builders whose literals are part and sound names).
 Literals only: runtime-built text never matches an entry. Endpoints are legacy and EXPERIMENTAL
 (checked against the OpenAPI spec 2026-11). Stdlib only.
 """
-import argparse, fnmatch, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+import argparse, fnmatch, json, re, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 BATCH = 50  # 100 per PATCH returned 400 "Maximum entries exceeded" (2026-11), 50 worked
@@ -92,9 +93,15 @@ def extract(src, skip):
     return found
 
 
-def call(method, url, body=None):
+def read_key(path):
+    text = Path(path).expanduser().read_text(encoding="utf-8").strip()
+    line = re.search(r"""^(?:export\s+)?\w*API_KEY=["']?([^"'\s]+)""", text, re.M)
+    return line.group(1) if line else text
+
+
+def call(key, method, url, body=None):
     req = urllib.request.Request(url, method=method, data=None if body is None else json.dumps(body).encode(),
-                                 headers={"x-api-key": os.environ["ROBLOX_API_KEY"], "Content-Type": "application/json"})
+                                 headers={"x-api-key": key, "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             txt = r.read().decode()
@@ -106,13 +113,14 @@ def call(method, url, body=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("src")
-    ap.add_argument("universe", nargs="?", default=os.environ.get("ROBLOX_UNIVERSE_ID"))
+    ap.add_argument("universe")
+    ap.add_argument("--key-file")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--skip", action="append", default=[])
     a = ap.parse_args()
-    if not a.universe:
-        ap.error("give UNIVERSE_ID or set ROBLOX_UNIVERSE_ID")
+    if not a.key_file and not a.dry_run:
+        ap.error("give --key-file (a file with an Open Cloud key, scope legacy-universe:manage) or --dry-run")
     found = extract(a.src, a.skip)
     print(f"{len(found)} source strings in {a.src}")
     if a.list:
@@ -126,12 +134,11 @@ def main():
     print(f"source language: {lang}" + ("" if lang == "en" else "  WARNING: English text under another source language is never translated"))
     if a.dry_run:
         return
-    if not os.environ.get("ROBLOX_API_KEY"):
-        sys.exit("set ROBLOX_API_KEY (scope legacy-universe:manage)")
-    table = call("POST", f"{TABLES}/autolocalization/games/{a.universe}/autolocalizationtable", {})["autoLocalizationTableId"]
+    key = read_key(a.key_file)
+    table = call(key, "POST", f"{TABLES}/autolocalization/games/{a.universe}/autolocalizationtable", {})["autoLocalizationTableId"]
     have, cursor = set(), None
     while True:
-        page = call("GET", f"{TABLES}/localization-table/tables/{table}/entries?gameId={a.universe}"
+        page = call(key, "GET", f"{TABLES}/localization-table/tables/{table}/entries?gameId={a.universe}"
                     + (f"&cursor={urllib.parse.quote(cursor)}" if cursor else ""))
         have.update(e["identifier"]["source"] for e in page["data"])
         cursor = page.get("nextPageCursor")
@@ -141,10 +148,10 @@ def main():
     print(f"table has {len(have)} entries, {len(new)} new")
     for i in range(0, len(new), BATCH):
         entries = [{"identifier": {"source": s, "context": "", "key": ""}, "metadata": {"example": w}} for s, w in new[i:i + BATCH]]
-        call("PATCH", f"{TABLES}/localization-table/tables/{table}?gameId={a.universe}", {"entries": entries})
+        call(key, "PATCH", f"{TABLES}/localization-table/tables/{table}?gameId={a.universe}", {"entries": entries})
         print(f"sent {min(i + BATCH, len(new))}/{len(new)}")  # the reply lists no entries even on success
-    count = call("GET", f"{TABLES}/localization-table/tables/{table}/entry-count?gameId={a.universe}")["entryCount"]
-    langs = call("GET", f"{INTL}/supported-languages/games/{a.universe}/automatic-translation-status")["data"]
+    count = call(key, "GET", f"{TABLES}/localization-table/tables/{table}/entry-count?gameId={a.universe}")["entryCount"]
+    langs = call(key, "GET", f"{INTL}/supported-languages/games/{a.universe}/automatic-translation-status")["data"]
     off = [x["languageCode"] for x in langs if not x["isAutomaticTranslationEnabled"]]
     print(f"entry-count {count}; auto translation on for {len(langs) - len(off)}/{len(langs)} languages" + (f", OFF: {' '.join(off)}" if off else ""))
 
