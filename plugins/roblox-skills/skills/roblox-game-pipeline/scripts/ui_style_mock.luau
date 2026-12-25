@@ -3,8 +3,8 @@
 -- corners, icons and the world behind it are what the game will show.
 -- Use: start `python3 -I serve_icons.py <png dir>` (local icons, nothing is uploaded), edit CONFIG,
 -- run in Edit mode (Studio MCP execute_luau), screen_capture, show the user.
--- Local icons load over 127.0.0.1 into EditableImages; HttpService.HttpEnabled is switched on
--- only while loading and restored. Remove after: StarterGui.UiStyleMock, Lighting.UiStyleMockBlur.
+-- Local icons load over http://localhost into EditableImages (Studio refuses http://127.0.0.1);
+-- HttpService.HttpEnabled is switched on only while loading and restored. Remove after: StarterGui.UiStyleMock, Lighting.UiStyleMockBlur.
 
 local CONFIG = {
 	preset = "soft-dark", -- soft-dark | stud-chunky | bright-cards | dark-flat | sci-fi
@@ -13,7 +13,7 @@ local CONFIG = {
 	currency = "8,423",
 	-- an image is a name served by serve_icons.py or an uploaded "rbxassetid://" id
 	-- bundled names (assets/ui-styles/icons): gem sword egg star coin bag pack gift gear
-	iconServer = "http://127.0.0.1:18765/",
+	iconServer = "http://localhost:18765/",
 	iconSize = 192, -- serve_icons.py output size
 	icons = { menu = { "bag", "pack", "gift" }, settings = "gear", coin = "coin", title = "bag" },
 	items = {
@@ -105,13 +105,13 @@ do
 		needHttp = needHttp or not v:find("^rbxassetid://")
 	end
 	if needHttp then
-		-- since the 2026-11-04 Studio update, HTTP from execute_luau needs MCP Permissions >
-		-- Connect to the internet with 127.0.0.1 allowed, which a local .rbxl cannot have
+		-- in a place saved to Roblox, HTTP from execute_luau needs MCP Permissions > Connect to the
+		-- internet with localhost allowed; a local .rbxl needs nothing (Studio 0.751, 2026-12-25)
 		local readOk, was = pcall(function()
 			return HttpService.HttpEnabled
 		end)
-		assert(readOk, "local icons need HTTP: open a place saved to Roblox with MCP Permissions > "
-			.. "Connect to the internet and 127.0.0.1 allowed, or use rbxassetid:// icons. " .. tostring(was))
+		assert(readOk, "local icons need HTTP: in MCP Permissions turn on Connect to the internet and "
+			.. "allow localhost, or use rbxassetid:// icons. " .. tostring(was))
 		HttpService.HttpEnabled = true
 		local ok, err = pcall(function()
 			local n = CONFIG.iconSize

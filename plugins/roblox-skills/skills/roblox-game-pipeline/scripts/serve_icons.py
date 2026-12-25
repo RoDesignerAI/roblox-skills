@@ -2,7 +2,8 @@
 """Serve PNG icons to Studio for ui_style_mock.luau without uploading them.
 
 Each <name>.png in the given folders becomes <name>.rgba (square, SIZE x SIZE, raw RGBA),
-served on 127.0.0.1. Run in the background, then run the Luau mock; stop it afterwards.
+served to this computer only (bound to 127.0.0.1; Studio must call it http://localhost, it refuses the
+number). Run in the background, then run the Luau mock; stop it afterwards.
 
   python3 -I serve_icons.py <skill dir>/assets/ui-styles/icons [more dirs] [--port 18765] [--size 192]
 
@@ -34,6 +35,6 @@ for d in args.dirs:
         (out / f"{png.stem}.rgba").write_bytes(sq.tobytes())
         names.append(png.stem)
 
-print(f"serving {len(names)} icons at http://127.0.0.1:{args.port}/ : {' '.join(sorted(set(names)))}", flush=True)
+print(f"serving {len(names)} icons at http://localhost:{args.port}/ : {' '.join(sorted(set(names)))}", flush=True)
 handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
 http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler).serve_forever()

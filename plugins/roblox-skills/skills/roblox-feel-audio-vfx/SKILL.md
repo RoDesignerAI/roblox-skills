@@ -1,7 +1,7 @@
 ---
 name: roblox-feel-audio-vfx
 description: "Use when building Roblox effects or tuning game feel: particles, beams, trails, fire slashes, hits, auras, skill cutscenes, camera shake, hit stop, jump feel, lighting. Also when a game feels flat, an effect is invisible or heavy, or a scene looks washed out or dark."
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-25
 sources:
   - https://create.roblox.com/docs/audio (objects, effects, assets)
   - https://create.roblox.com/docs/effects/particle-emitters (Rate limits, fill rate, `LightEmission` 1 hides the dark regions of a texture)
@@ -26,7 +26,7 @@ sources:
   - original Studio tests 2026-11-25 (the default jump and scripts/jump_feel.luau; a hit effect frozen, held, slowed or left playing through a hit stop, side by side; R15, Studio Play on a desktop client at about 15 fps)
   - original (feel checklist and budgets are judgment, not measured)
   - original field notes (2026-10 to 2026-12)
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
+  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22; rodesigner.com/updates read 2026-12-25)
   - 'RoDesigner kit pack `fx`, release 0.1.76: `docs/FX.md` section 0.1 and the function list of `FxLayers` (read 2026-12-02, not run by us); two engine measurements relayed by RoDesigner the same day (a streak''s axis under `VelocityParallel`, a flash cut by the floor)'
   - RoDesigner particle texture effects lab, 2026-12-10 (a rift, a nebula and a sword cut, then a second batch of eight looks with events of plain emitters, on the `ParticleTextureEffects` Studio beta in Studio 0.750, Edit mode and Play, our own pictures painted in Python; the engine facts of section 3o measured there; not run in a live client or on a phone) and DevForum t/5016333 (published games draw the particle without the effects; no client date as of 2026-12-09)
 ---

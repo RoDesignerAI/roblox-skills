@@ -1,7 +1,7 @@
 ---
 name: roblox-character-design
 description: "Use when designing how Roblox characters, enemies, bosses, towers, units, pets or mounts look: silhouette, size, role and tier by shape, one roster style, triangle budgets, Cube vs Blender vs image-to-3D. Also when a roster looks alike, small, toy-like, or cute instead of scary."
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-25
 sources:
   - https://create.roblox.com/docs/studio/avatar-settings (avatar heights)
   - https://create.roblox.com/docs/reference/engine/classes/Camera (FieldOfView is vertical, default 70)
@@ -11,7 +11,7 @@ sources:
   - J. Mitchell, M. Francke, D. Eng, "Illustrative Rendering in Team Fortress 2", NPAR 2007 (classes told apart by silhouette)
   - original field notes (a robot-turret tower defense game, 2026-11-08)
   - 'https://github.com/nexu-io/opengame/tree/skills/skills/openmotion-game (Apache-2.0, commit e2239d0, read 2026-11-27): references/game-3d-animation.md, its port of the Higgsfield Websites handbook (MIT): image-to-3D input preflight; reworded, not tested by us'
-  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22)
+  - RoDesigner tool guide (`design_guide` topic `tools`), kit pack list and rodesigner.com (read 2026-12-22; rodesigner.com/updates read 2026-12-25)
 ---
 
 # Character, creature and unit design
@@ -115,7 +115,7 @@ Run a bake-off before a roster: the same unit from each available tool, one same
 | Studio `generate_avatar` or Avatar Setup | Humanoid R15 NPCs only; `generate_avatar` gave a realistic human look in our run (`roblox-pitfalls` section 5) |
 | Creator Store model | Quarantine first; rarely matches a roster's style (`roblox-store-art-pack` section 3) |
 | RoDesigner characters kit (with the RoDesigner MCP connected: [rodesigner.com](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=skill&utm_campaign=roblox-character-design), the Roblox design MCP from the makers of these skills; `get_kit_pack` pack `characters`) | Block NPC recipes A, B and C with presets, plus Blender and clothing tools; report each character's gate results to the user |
-| RoDesigner 3D models (`make_3d_model` steps `concept` and `build`) | 1-3 designs to pick from (or the user's picture), then a finished textured GLB from its server in one of six styles, with a rig script and first clips when it moves (tool guide, 2026-12-22; not tested by us, so give it one unit in the bake-off first) |
+| RoDesigner 3D models (`make_3d_model` steps `concept` and `build`) | 1-3 designs to pick from (or the user's picture), then the drawings, tools and colours your agent builds the model from in Blender; a character on the standard Roblox body needs no rig and no clips (2026-12-25; not tested by us, so give it one unit in the bake-off first) |
 
 In that bake-off the owner picked Cube for a 30-40 unit roster, although the image-to-3D result looked more premium. Primitive stand-ins are greybox only (`roblox-dev-workflow` section 1).
 
