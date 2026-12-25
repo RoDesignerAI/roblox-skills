@@ -80,7 +80,7 @@ Announced on the DevForum on 2026-11-04. Details below come from Roblox's own bu
   | Result | Meaning | Do |
   |---|---|---|
   | "Scope '<scope>' has not been granted" | Toggle off or name misspelled | Ask for that toggle |
-  | 403 or 401 from the endpoint, probe passes | The endpoint does not accept the MCP token | Do not ask again; use a Studio tool or Creator Dashboard (or an API key if the user has one for this). 401: retry once first, each call gets a fresh token |
+  | 403 or 401 from the endpoint, probe passes | The endpoint does not accept the MCP token | Do not ask again; use a Studio tool or Creator Dashboard (or a script that reads the user's own API key from an environment variable, never from the chat). 401: retry once first, each call gets a fresh token |
   | Business reason (for example no ad account) | The permission worked | Explain what is missing |
   | Data store `502 ... Access forbidden` | Save & load data scope off (reads `universe-datastores.objects:read`, writes `:update`) | Ask for it |
   | Data store 403 "API access is not enabled" | Game setting, not MCP | Game Settings > Security > Enable Studio Access to API Services |
