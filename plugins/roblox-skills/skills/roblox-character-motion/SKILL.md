@@ -5,7 +5,7 @@ description: "Use when a Roblox character needs a custom animation: attacks, emo
 
 # Character motion
 
-Pair with `roblox-feel-audio-vfx` section 3a (loading, priorities, replication), `roblox-fun-effects` (what a motion should reward) and `roblox-blender-export` (rigs and FBX). Show `assets/pushup-contact.jpg` when explaining why a motion looks wrong: same rig, guessed angles against solved contacts, real Studio renders.
+Pair with `roblox-feel-audio-vfx` section 3a (loading, priorities, replication), `roblox-fun-effects` (what a motion should reward) and `roblox-blender-export` (rigs and FBX). Show assets/pushup-contact.jpg when explaining why a motion looks wrong: same rig, guessed angles against solved contacts, real Studio renders.
 
 Last reviewed 2026-12-25. Sources: [references/sources.md](references/sources.md).
 

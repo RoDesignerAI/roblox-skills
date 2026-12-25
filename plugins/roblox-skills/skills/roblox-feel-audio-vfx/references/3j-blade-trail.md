@@ -4,7 +4,7 @@ A fast sword cut sweeps 150-200 degrees in 0.035-0.05 s, two or three drawn fram
 
 Evidence: built in Studio 0.748 Play on 2026-11-20 on a dual-blade combo demo of ours (4.4 s, 15 strike windows on two blades: single cuts, double cuts, a spin and a crossed finisher), first as a pure function of time on the demo's exact poses. The band build was made earlier for a greatsword in another game of ours and approved by the owner there; here its times were scaled to the faster cuts. Fresh judges in two blind rounds (clip order flipped) named its defects: the fixes are the measured rows below, the rest is under Known limits. The owner watched the demo at real speed and asked for it in the product (2026-11-20). It was then ported to `scripts/blade_fan.luau`, which sees only the blade's guard and tip once per drawn frame, and run on the demo's body with 60 and 30 fps game frames emulated in a 0.2x capture and at real speed: no Output errors. At 60 fps it drew the same fans as the approved render at the beats compared (nine cut beats, the spin and the finisher) except the first cut, seen nearly edge-on, and over the whole clip its white and pink pixel shares were within 6 % and 9 % of the approved render's. Numbers are chosen by eye unless marked measured. No real phone, no published game.
 
-Files: `scripts/blade_fan.luau`, one ModuleScript; strip in `assets/vfx-examples/blade_fan_strip.jpg`. Client only.
+Files: `scripts/blade_fan.luau`, one ModuleScript; strip in assets/vfx-examples/blade_fan_strip.jpg. Client only.
 
 ```lua
 local BladeFan = require(ReplicatedStorage.Fx.BladeFan)

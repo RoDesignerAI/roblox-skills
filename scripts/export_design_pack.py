@@ -466,8 +466,8 @@ def style_cards():
     cards = {}
     for line in (UI_STYLES / "README.md").read_text().splitlines():
         cols = [c.strip() for c in line.split("|")]
-        if len(cols) >= 9 and re.fullmatch(r"`[a-z-]+\.jpg`", cols[3]):
-            cards[cols[3].strip("`")[:-4]] = {"name": cols[2], "look": cols[4], "fits": cols[5], "from": cols[6], "font_row": cols[7]}
+        if len(cols) >= 9 and re.fullmatch(r"[a-z-]+\.jpg", cols[3]):
+            cards[cols[3][:-4]] = {"name": cols[2], "look": cols[4], "fits": cols[5], "from": cols[6], "font_row": cols[7]}
     return cards
 
 

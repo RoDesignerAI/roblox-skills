@@ -23,7 +23,7 @@ Docs `production/analytics/event-types` and its economy, funnel, journey, custom
 - Journeys: configure the journey first (Creator Hub > Analytics > Journeys, or a `JourneysConfig` Creator Config through Open Cloud with `universe:write`). Names must match the published config exactly. 2-10 stages of 1-10 nodes. Node names have no commas, quotes or line breaks and do not start with `__`.
 - Funnel and journey progress expires after 180 days without events.
 - Prefer custom fields to more names: one currency `XP` with the class in a field, one event `PlantSeed` with `Plant - Cabbage` in a field. Up to 3 fields, keyed `Enum.AnalyticsCustomFieldKeys.CustomField01.Name` to `03`, string values only.
-- `LogProgressionEvent` and its Start, Complete and Fail variants show in no Roblox chart yet; use a funnel or a custom event for level progress. The `Fire*` methods are deprecated.
+- `LogProgressionEvent` and its Start, Complete and Fail variants show in no Roblox chart yet; use a funnel or a custom event for level progress. The older methods whose names start with `Fire` are deprecated.
 - `GetPlayerSegmentsAsync(player)` (server, may yield) returns coarse buckets for personalizing at runtime: payer status, new, active, lapsed or reactivated, days played in the last 7, acquisition source. With no data it returns `HasData = false` instead of throwing.
 
 **Limits (docs):**

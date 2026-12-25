@@ -176,12 +176,12 @@ Six screenshots in `references/` show the look at work: a simulator HUD with a l
 
 | File | Shows |
 |---|---|
-| `house-ui-hud.jpg` | Full HUD: currency top left, menu column left, offer tiles right, auto-action bar and damage meter bottom |
-| `house-ui-shop.jpg` | Shop panel: title tab with icon, four product cards, small price pills, red close button |
-| `house-ui-rewards.jpg` | Daily rewards: day grid with a highlighted current day, claim buttons, group reward row |
-| `house-ui-quests.jpg` | Quest list: icon, progress bar, reward chip, green claim button |
-| `house-ui-playtime.jpg` | Playtime rewards: 4x3 grid of timed rewards with countdowns |
-| `house-egg-panel-robux.jpg` | World-space egg station label with hatch buttons and a paid hatch option |
+| house-ui-hud.jpg | Full HUD: currency top left, menu column left, offer tiles right, auto-action bar and damage meter bottom |
+| house-ui-shop.jpg | Shop panel: title tab with icon, four product cards, small price pills, red close button |
+| house-ui-rewards.jpg | Daily rewards: day grid with a highlighted current day, claim buttons, group reward row |
+| house-ui-quests.jpg | Quest list: icon, progress bar, reward chip, green claim button |
+| house-ui-playtime.jpg | Playtime rewards: 4x3 grid of timed rewards with countdowns |
+| house-egg-panel-robux.jpg | World-space egg station label with hatch buttons and a paid hatch option |
 
 With the RoDesigner MCP connected, its kit pack `ui-look` (`get_kit_pack`) draws a finished HUD, windows, item cards, icons and 2D UI effects in many looks, toy bricks among them (pack list, 2026-12-23; not run by us): ask the user before you fetch it, run its demo and turn the demo into the game's screens. The older genre UI kit packs are no longer offered. An account that already has the simulator kit (pack `sim`: a sim-studs house style, HUD layouts and extra screens) still gets it from `get_kit_pack`, installed with the `install` pack.
 
