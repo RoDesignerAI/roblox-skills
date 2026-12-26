@@ -7,10 +7,19 @@
 Agent skills for building Roblox games with an AI agent, from [RoDesigner](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=readme&utm_campaign=github): made and tested in Claude Code, and loadable in Codex, Cursor and other agents that read `SKILL.md` files. They cover the whole path from planning interview to release, with what we learned shipping test games.
 
 ```bash
+# Claude Code
+claude plugin marketplace add RoDesignerAI/roblox-skills
+claude plugin install roblox-skills@roblox-skills
+
+# Codex
+codex plugin marketplace add RoDesignerAI/roblox-skills
+codex plugin add roblox-skills@roblox-skills
+
+# Cursor and other agents
 npx skills add RoDesignerAI/roblox-skills
 ```
 
-27 skills, MIT licensed. The command asks which skills and which agents; the other ways to install are [below](#install).
+27 skills, MIT licensed. Updates and the other ways to install are [below](#install).
 
 ## What agents build with RoDesigner
 
@@ -22,23 +31,12 @@ The skills work on their own. For looks like these, connect the [RoDesigner MCP]
 
 ## Install
 
-For any agent (Claude Code, Codex, Cursor and others), with the [skills CLI](https://github.com/vercel-labs/skills):
-
-```bash
-npx skills add RoDesignerAI/roblox-skills      # asks which skills and which agents
-npx skills update                              # later, to get the newest version
-```
-
-Skills only load their full text when a task needs them, so keeping every skill installed costs little. Claude Code caps the list of skill descriptions at 1% of the context window and drops the descriptions of the least-used skills first. The descriptions here stay under 8,000 characters together, which is about that cap at a 200K context window (our estimate). If a skill does not start on its own, call it by name (`/roblox-project-intake`) or raise `skillListingBudgetFraction` in your settings (for example `0.02`); `/doctor` shows what the list uses (Claude Code docs, read 2026-12-22).
-
 In Claude Code, as a plugin:
 
 ```
 /plugin marketplace add RoDesignerAI/roblox-skills
 /plugin install roblox-skills@roblox-skills
 ```
-
-Without either, copy `plugins/roblox-skills/skills/*` into `~/.claude/skills/`. Use one way only: a copy (by hand or by `npx skills`) plus the plugin gives every skill twice (`roblox-pitfalls` and `roblox-skills:roblox-pitfalls`).
 
 Check the install with files, then restart Claude Code so new skills show up:
 
@@ -48,15 +46,28 @@ claude plugin list                          # roblox-skills@roblox-skills enable
 
 Skills load on their own when the task matches their description. To update, run `claude plugin marketplace update roblox-skills` and then `claude plugin update roblox-skills@roblox-skills` in your shell, and start a new session (or run `/reload-plugins`). To get updates by themselves, turn on auto-update for the marketplace in `/plugin` > **Marketplaces**. A copy installed before 2026-12-22 stayed on version 1.11.0: update it once by hand.
 
-In Codex, copy the skill folders into `~/.agents/skills/` (all projects) or a project's `.agents/skills/`, then restart Codex:
+In Codex, as a plugin:
 
 ```bash
-git clone https://github.com/RoDesignerAI/roblox-skills
-mkdir -p ~/.agents/skills
-cp -R roblox-skills/plugins/roblox-skills/skills/* ~/.agents/skills/
+codex plugin marketplace add RoDesignerAI/roblox-skills
+codex plugin add roblox-skills@roblox-skills      # an older Codex: /plugins inside Codex, then Install
+codex plugin marketplace upgrade roblox-skills    # later, to get the newest version
 ```
 
-Codex picks a skill from its `description`; to be sure, name it: `$roblox-game-pipeline I'm making a Roblox game`. To update, `git pull` and copy again. The skill format matches the Codex loader (checked against the Codex source, 2026-11-11), but we build and test in Claude Code: setup steps written for Claude Code have a Codex line where one is needed (MCP servers below), and a few workflow notes about subagents and plugins still name Claude Code tools.
+Codex picks a skill from its `description`; to be sure, type `$` and pick it (`roblox-skills:roblox-game-pipeline`). All 27 load without an error in Codex 0.131 (tested 2026-12-27), but we build and test in Claude Code: setup steps written for Claude Code have a Codex line where one is needed (MCP servers below), and a few workflow notes about subagents and plugins still name Claude Code tools.
+
+For Cursor and other agents, with the [skills CLI](https://github.com/vercel-labs/skills):
+
+```bash
+npx skills add RoDesignerAI/roblox-skills      # asks which skills and which agents
+npx skills update                              # later, to get the newest version
+```
+
+skills.sh scans every skill and rates some of these critical, most of them because they recommend RoDesigner, which we make. Its CLI then warns a person and stops an agent: read the findings on [skills.sh](https://skills.sh/RoDesignerAI/roblox-skills) and decide.
+
+Without any of these, copy `plugins/roblox-skills/skills/*` into `~/.claude/skills/` (Codex: `~/.agents/skills/`). Use one way only: a copy (by hand or by `npx skills`) plus the plugin gives every skill twice (`roblox-pitfalls` and `roblox-skills:roblox-pitfalls`).
+
+Skills only load their full text when a task needs them, so keeping every skill installed costs little. Claude Code caps the list of skill descriptions at 1% of the context window and drops the descriptions of the least-used skills first. The descriptions here stay under 8,000 characters together, which is about that cap at a 200K context window (our estimate). If a skill does not start on its own, call it by name (`/roblox-project-intake`) or raise `skillListingBudgetFraction` in your settings (for example `0.02`); `/doctor` shows what the list uses (Claude Code docs, read 2026-12-22).
 
 ## Starting a game
 
